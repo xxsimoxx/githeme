@@ -4,6 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GiTheme 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
+"POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-11-13 10:07+0100\n"
 "Last-Translator: GiTheme contributors\n"
 "Language-Team: British English\n"
@@ -14,131 +15,132 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: githeme\n"
 
+#: inc/setup.php inc/social-menu.php
+msgid "Social"
+msgstr "Social"
+
 #. Theme Name of the theme
 #: style.css
 msgid "GiTheme"
-msgstr ""
+msgstr "GiTheme"
 
 #. Description of the theme
 #: style.css
 msgid "A lightweight, general-purpose classic theme for ClassicPress."
-msgstr ""
+msgstr "A lightweight, general-purpose classic theme for ClassicPress."
 
 #: 404.php:11
 msgid "Page not found"
-msgstr ""
+msgstr "Page not found"
 
 #: 404.php:12
 msgid "Try searching the site or return to the homepage."
-msgstr ""
+msgstr "Try searching the site or return to the homepage."
 
 #: 404.php:14
 msgid "Go to the homepage"
-msgstr ""
+msgstr "Go to the homepage"
 
-#: category.php:20
-#: index.php:34
+#: category.php:20 index.php:34
 msgid "No content found."
-msgstr ""
+msgstr "No content found."
 
-#: comments.php:12
-#: comments.php:14
+#: comments.php:12 comments.php:14
 msgid "Comments"
-msgstr ""
+msgstr "Comments"
 
 #: comments.php:21
 msgid "Comments are closed."
-msgstr ""
+msgstr "Comments are closed."
 
 #: header.php:19
 msgid "Skip to content"
-msgstr ""
+msgstr "Skip to content"
 
-#: header.php:32
-#: inc/setup.php:16
+#: header.php:32 inc/setup.php:16
 msgid "Primary menu"
-msgstr ""
+msgstr "Primary menu"
 
 #: header.php:33
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: inc/class-githeme-contrast-control.php:31
 msgid "WCAG AA reference for normal-size text. These results do not assess logos, icons, component borders or the whole site."
-msgstr ""
+msgstr "WCAG AA reference for normal-size text. These results do not assess logos, icons, component borders or the whole site."
 
 #: inc/class-githeme-contrast-control.php:43
 msgid "Button text uses whichever of black or white has better contrast. Results are compared before rounding. Link identification, hover states and plugin styles need separate checks. Contrast advice does not block saving."
-msgstr ""
+msgstr "Button text uses whichever of black or white has better contrast. Results are compared before rounding. Link identification, hover states and plugin styles need separate checks. Contrast advice does not block saving."
 
 #: inc/class-githeme-contrast-control.php:44
 msgid "Values shown were calculated when this screen loaded. Reload after saving to check updated results."
-msgstr ""
+msgstr "Values shown were calculated when this screen loaded. Reload after saving to check updated results."
 
 #: inc/class-githeme-featured-posts-widget.php:8
 msgid "GiTheme – Featured Posts"
-msgstr ""
+msgstr "GiTheme – Featured Posts"
 
 #: inc/class-githeme-featured-posts-widget.php:8
 msgid "Post cards selected by date, category, or an ordered list of IDs."
-msgstr ""
+msgstr "Post cards selected by date, category, or an ordered list of IDs."
 
 #: inc/class-githeme-featured-posts-widget.php:108
 #: inc/class-githeme-gallery-slider-widget.php:66
 msgid "Title (optional)"
-msgstr ""
+msgstr "Title (optional)"
 
 #: inc/class-githeme-featured-posts-widget.php:110
 msgid "Selection"
-msgstr ""
+msgstr "Selection"
 
 #: inc/class-githeme-featured-posts-widget.php:112
 msgid "Latest published posts"
-msgstr ""
+msgstr "Latest published posts"
 
 #: inc/class-githeme-featured-posts-widget.php:112
 msgid "Posts in a category"
-msgstr ""
+msgstr "Posts in a category"
 
 #: inc/class-githeme-featured-posts-widget.php:112
 msgid "Manual post IDs"
-msgstr ""
+msgstr "Manual post IDs"
 
 #: inc/class-githeme-featured-posts-widget.php:116
 msgid "Category (category mode)"
-msgstr ""
+msgstr "Category (category mode)"
 
 #: inc/class-githeme-featured-posts-widget.php:117
 msgid "Select a category"
-msgstr ""
+msgstr "Select a category"
 
 #: inc/class-githeme-featured-posts-widget.php:118
 msgid "Number of posts (automatic modes, 1–50)"
-msgstr ""
+msgstr "Number of posts (automatic modes, 1–50)"
 
 #: inc/class-githeme-featured-posts-widget.php:120
 msgid "Post IDs (manual mode)"
-msgstr ""
+msgstr "Post IDs (manual mode)"
 
 #: inc/class-githeme-featured-posts-widget.php:122
 msgid "Comma-separated IDs, displayed in this order. Missing or unpublished posts are skipped; the automatic count is ignored."
-msgstr ""
+msgstr "Comma-separated IDs, displayed in this order. Missing or unpublished posts are skipped; the automatic count is ignored."
 
 #: inc/class-githeme-gallery-slider-widget.php:8
 msgid "GiTheme – Gallery Slider"
-msgstr ""
+msgstr "GiTheme – Gallery Slider"
 
 #: inc/class-githeme-gallery-slider-widget.php:8
 msgid "A native gallery slider using an ordered list of image attachment IDs."
-msgstr ""
+msgstr "A native gallery slider using an ordered list of image attachment IDs."
 
 #: inc/class-githeme-gallery-slider-widget.php:68
 msgid "Image attachment IDs"
-msgstr ""
+msgstr "Image attachment IDs"
 
 #: inc/class-githeme-gallery-slider-widget.php:70
 msgid "Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery."
-msgstr ""
+msgstr "Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery."
 
 #: inc/customizer.php:21
 msgid "Enter a hexadecimal color such as #14569a."
@@ -146,33 +148,33 @@ msgstr "Enter a hexadecimal colour such as #14569a."
 
 #: inc/customizer.php:34
 msgid "Choose one of the available options."
-msgstr ""
+msgstr "Choose one of the available options."
 
 #. translators: 1: minimum value, 2: maximum value, in rem.
 #: inc/customizer.php:50
 msgid "Enter a number from %1$s to %2$s rem."
-msgstr ""
+msgstr "Enter a number from %1$s to %2$s rem."
 
 #. translators: %s: allowed increment in rem.
 #: inc/customizer.php:53
 msgid "Use increments of %s rem."
-msgstr ""
+msgstr "Use increments of %s rem."
 
 #: inc/customizer.php:76
 msgid "Content width must not exceed wide width, and wide width must not exceed maximum layout width."
-msgstr ""
+msgstr "Content width must not exceed wide width, and wide width must not exceed maximum layout width."
 
 #: inc/customizer.php:90
 msgid "Saved widths are invalid. Safe limits are applied only when rendering; saved values have not been changed."
-msgstr ""
+msgstr "Saved widths are invalid. Safe limits are applied only when rendering; saved values have not been changed."
 
 #: inc/customizer.php:94
 msgid "Saved widths are inconsistent. Safe limits are applied only when rendering; saved values have not been changed."
-msgstr ""
+msgstr "Saved widths are inconsistent. Safe limits are applied only when rendering; saved values have not been changed."
 
 #: inc/customizer.php:100
 msgid "Choose whether to display this item."
-msgstr ""
+msgstr "Choose whether to display this item."
 
 #: inc/customizer.php:114
 msgid "Colors"
@@ -204,23 +206,23 @@ msgstr "Link colour"
 
 #: inc/customizer.php:137
 msgid "Header background"
-msgstr ""
+msgstr "Header background"
 
 #: inc/customizer.php:138
 msgid "Footer background"
-msgstr ""
+msgstr "Footer background"
 
 #: inc/customizer.php:156
 msgid "Show site title"
-msgstr ""
+msgstr "Show site title"
 
 #: inc/customizer.php:157
 msgid "Show tagline"
-msgstr ""
+msgstr "Show tagline"
 
 #: inc/customizer.php:162
 msgid "Without a logo, the site title is always displayed."
-msgstr ""
+msgstr "Without a logo, the site title is always displayed."
 
 #: inc/customizer.php:162
 msgid "Visibility is independent of the logo. Existing configured taglines stay enabled until you uncheck this option and publish."
@@ -228,71 +230,71 @@ msgstr "Visibility is independent of the logo. Existing configured taglines stay
 
 #: inc/customizer.php:166
 msgid "Typography"
-msgstr ""
+msgstr "Typography"
 
 #: inc/customizer.php:169
 msgid "Font family"
-msgstr ""
+msgstr "Font family"
 
 #: inc/customizer.php:170
 msgid "System font stack"
-msgstr ""
+msgstr "System font stack"
 
 #: inc/customizer.php:171
 msgid "Included fonts are served locally. Only the selected family is used."
-msgstr ""
+msgstr "Included fonts are served locally. Only the selected family is used."
 
 #: inc/customizer.php:174
 msgid "Base text size (rem)"
-msgstr ""
+msgstr "Base text size (rem)"
 
 #: inc/customizer.php:174
 msgid "1 rem follows the browser default, usually 16 px. Browser zoom and user font preferences remain available."
-msgstr ""
+msgstr "1 rem follows the browser default, usually 16 px. Browser zoom and user font preferences remain available."
 
 #: inc/customizer.php:176
 msgid "Heading scale"
-msgstr ""
+msgstr "Heading scale"
 
 #: inc/customizer.php:178
 msgid "Dimensions are maximums in rem; all containers shrink to the available space. Required order: content ≤ wide ≤ layout."
-msgstr ""
+msgstr "Dimensions are maximums in rem; all containers shrink to the available space. Required order: content ≤ wide ≤ layout."
 
 #: inc/customizer.php:182
 msgid "Widths and layout"
-msgstr ""
+msgstr "Widths and layout"
 
 #: inc/customizer.php:184
 msgid "Content width (rem)"
-msgstr ""
+msgstr "Content width (rem)"
 
 #: inc/customizer.php:186
 msgid "Wide width (rem)"
-msgstr ""
+msgstr "Wide width (rem)"
 
 #: inc/customizer.php:188
 msgid "Maximum layout width (rem)"
-msgstr ""
+msgstr "Maximum layout width (rem)"
 
 #: inc/customizer.php:190
 msgid "Header"
-msgstr ""
+msgstr "Header"
 
 #: inc/customizer.php:192
 msgid "Maximum logo height (rem)"
-msgstr ""
+msgstr "Maximum logo height (rem)"
 
 #: inc/customizer.php:192
 msgid "Original proportions are preserved. Width is limited by the available space."
-msgstr ""
+msgstr "Original proportions are preserved. Width is limited by the available space."
 
 #: inc/customizer.php:194
 msgid "Header arrangement"
-msgstr ""
+msgstr "Header arrangement"
 
 #: inc/customizer.php:194
 msgid "Identity left, navigation right"
-msgstr ""
+msgstr "Identity left, navigation right"
 
 #: inc/customizer.php:194
 msgid "Identity centered, navigation below"
@@ -304,47 +306,43 @@ msgstr "Colour contrast"
 
 #: inc/customizer.php:206
 msgid "Text / background"
-msgstr ""
+msgstr "Text / background"
 
 #: inc/customizer.php:207
 msgid "Links / background"
-msgstr ""
+msgstr "Links / background"
 
 #: inc/customizer.php:208
 msgid "Button text / primary"
-msgstr ""
+msgstr "Button text / primary"
 
-#: inc/customizer.php:209
-#: inc/settings.php:250
+#: inc/customizer.php:209 inc/settings.php:250
 msgid "Header text / background"
-msgstr ""
+msgstr "Header text / background"
 
-#: inc/customizer.php:210
-#: inc/settings.php:251
+#: inc/customizer.php:210 inc/settings.php:251
 msgid "Header links / background"
-msgstr ""
+msgstr "Header links / background"
 
-#: inc/customizer.php:211
-#: inc/settings.php:252
+#: inc/customizer.php:211 inc/settings.php:252
 msgid "Footer text / background"
-msgstr ""
+msgstr "Footer text / background"
 
-#: inc/customizer.php:212
-#: inc/settings.php:253
+#: inc/customizer.php:212 inc/settings.php:253
 msgid "Footer links / background"
-msgstr ""
+msgstr "Footer links / background"
 
 #: inc/customizer.php:213
 msgid "Adequate"
-msgstr ""
+msgstr "Adequate"
 
 #: inc/customizer.php:214
 msgid "Insufficient"
-msgstr ""
+msgstr "Insufficient"
 
 #: inc/customizer.php:215
 msgid "Not calculated"
-msgstr ""
+msgstr "Not calculated"
 
 #: inc/customizer.php:216
 msgid "Enter a valid hexadecimal color (#RGB or #RRGGBB)."
@@ -352,97 +350,96 @@ msgstr "Enter a valid hexadecimal colour (#RGB or #RRGGBB)."
 
 #: inc/customizer.php:217
 msgid "Results update as you edit. Screen reader updates are grouped after a short pause. Contrast advice does not block saving."
-msgstr ""
+msgstr "Results update as you edit. Screen reader updates are grouped after a short pause. Contrast advice does not block saving."
 
 #. translators: 1: contrast pair label, 2: status, 3: formatted contrast ratio or validation help. Keep the numbered placeholders unchanged. Used in JavaScript screen reader announcements.
 #: inc/customizer.php:219
 msgid "%1$s: %2$s. %3$s"
-msgstr ""
+msgstr "%1$s: %2$s. %3$s"
 
 #. translators: 1: contrast ratio, 2: minimum required ratio. Keep the numbered placeholders unchanged. Also used in JavaScript.
 #: inc/customizer.php:221
 msgid "%1$s:1 · minimum %2$s:1"
-msgstr ""
+msgstr "%1$s:1 · minimum %2$s:1"
 
 #. translators: 1: foreground hex color, 2: background hex color. Keep the numbered placeholders unchanged. Also used in JavaScript.
 #: inc/customizer.php:223
 msgid "%1$s on %2$s"
-msgstr ""
+msgstr "%1$s on %2$s"
 
 #: inc/gallery.php:113
 msgid "Previous image"
-msgstr ""
+msgstr "Previous image"
 
 #: inc/gallery.php:114
 msgid "Next image"
-msgstr ""
+msgstr "Next image"
 
 #: inc/gallery.php:124
 msgid "Scrollable image gallery"
-msgstr ""
+msgstr "Scrollable image gallery"
 
 #: inc/page-title.php:13
 msgid "Page title"
-msgstr ""
+msgstr "Page title"
 
 #: inc/page-title.php:21
 msgid "Hide page title"
-msgstr ""
+msgstr "Hide page title"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
 #: inc/settings.php:243
 msgid "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
-msgstr ""
+msgstr "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
 #: inc/settings.php:247
 msgid "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
-msgstr ""
+msgstr "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 
 #. translators: 1: contrast pair, 2: ratio, 3: threshold.
 #: inc/settings.php:258
 msgid "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
-msgstr ""
+msgstr "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 
 #: inc/setup.php:47
 msgid "Homepage Hero"
-msgstr ""
+msgstr "Homepage Hero"
 
 #: inc/setup.php:48
 msgid "Homepage Content"
-msgstr ""
+msgstr "Homepage Content"
 
 #: inc/setup.php:55
 msgid "Optional widgets before the static homepage content. Widgets can use the full available width."
-msgstr ""
+msgstr "Optional widgets before the static homepage content. Widgets can use the full available width."
 
 #: inc/setup.php:56
 msgid "Optional widgets after the static homepage content."
-msgstr ""
+msgstr "Optional widgets after the static homepage content."
 
 #: inc/setup.php:66
 msgid "Footer"
-msgstr ""
+msgstr "Footer"
 
 #: inc/setup.php:68
 msgid "Optional widgets displayed in the site footer."
-msgstr ""
+msgstr "Optional widgets displayed in the site footer."
 
 #. translators: %s: search query.
 #: index.php:15
 msgid "Search results for: %s"
-msgstr ""
+msgstr "Search results for: %s"
 
 #: index.php:21
 msgid "Latest posts"
-msgstr ""
+msgstr "Latest posts"
 
-#: index.php:28
-#: template-parts/content-category-card.php:23
+#: index.php:28 template-parts/content-category-card.php:23
 #: template-parts/content-singular.php:14
 msgid "Untitled"
-msgstr ""
+msgstr "Untitled"
 
 #: template-parts/content-singular.php:27
 msgid "Page sections"
-msgstr ""
+msgstr "Page sections"

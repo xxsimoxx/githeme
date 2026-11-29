@@ -4,6 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GiTheme 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
+"POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-11-12 16:20+0100\n"
 "Last-Translator: GiTheme contributors\n"
 "Language-Team: Italian\n"
@@ -13,6 +14,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: githeme\n"
+
+#: inc/setup.php inc/social-menu.php
+msgid "Social"
+msgstr "Social"
 
 #. Theme Name of the theme
 #: style.css
@@ -36,13 +41,11 @@ msgstr "Prova a cercare nel sito oppure torna alla homepage."
 msgid "Go to the homepage"
 msgstr "Vai alla homepage"
 
-#: category.php:20
-#: index.php:34
+#: category.php:20 index.php:34
 msgid "No content found."
 msgstr "Nessun contenuto trovato."
 
-#: comments.php:12
-#: comments.php:14
+#: comments.php:12 comments.php:14
 msgid "Comments"
 msgstr "Commenti"
 
@@ -54,8 +57,7 @@ msgstr "I commenti sono chiusi."
 msgid "Skip to content"
 msgstr "Salta al contenuto"
 
-#: header.php:32
-#: inc/setup.php:16
+#: header.php:32 inc/setup.php:16
 msgid "Primary menu"
 msgstr "Menu principale"
 
@@ -314,23 +316,19 @@ msgstr "Link / sfondo"
 msgid "Button text / primary"
 msgstr "Testo dei pulsanti / colore primario"
 
-#: inc/customizer.php:209
-#: inc/settings.php:250
+#: inc/customizer.php:209 inc/settings.php:250
 msgid "Header text / background"
 msgstr "Testo della testata / sfondo"
 
-#: inc/customizer.php:210
-#: inc/settings.php:251
+#: inc/customizer.php:210 inc/settings.php:251
 msgid "Header links / background"
 msgstr "Link della testata / sfondo"
 
-#: inc/customizer.php:211
-#: inc/settings.php:252
+#: inc/customizer.php:211 inc/settings.php:252
 msgid "Footer text / background"
 msgstr "Testo del piè di pagina / sfondo"
 
-#: inc/customizer.php:212
-#: inc/settings.php:253
+#: inc/customizer.php:212 inc/settings.php:253
 msgid "Footer links / background"
 msgstr "Link del piè di pagina / sfondo"
 
@@ -437,8 +435,7 @@ msgstr "Risultati della ricerca per: %s"
 msgid "Latest posts"
 msgstr "Ultimi articoli"
 
-#: index.php:28
-#: template-parts/content-category-card.php:23
+#: index.php:28 template-parts/content-category-card.php:23
 #: template-parts/content-singular.php:14
 msgid "Untitled"
 msgstr "Senza titolo"
