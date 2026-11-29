@@ -56,7 +56,7 @@ Supported services are Facebook, Instagram, LinkedIn, YouTube, X/Twitter, Thread
 
 Mastodon instances recognized by default are `mastodon.social`, `mastodon.online`, `mstdn.social`, `mas.to`, `fosstodon.org`, and `hachyderm.io`. Additional instances and services can be added with `githeme_social_links_icons`. Each service rule contains `hosts` (exact lowercase hostnames without `www.`), `icon` (a local SVG basename), and optionally `path_prefix` (case-sensitive, on a path-segment boundary). A child theme can provide SVG files under `assets/icons/social/`; missing icons keep the text label. No remote service discovery is performed.
 
-Social link colors use the configured footer background and link color, falling back to the existing contrasting foreground helper when necessary. Focus uses the theme's contrasting outline calculation. Icons follow `currentColor`; Google Maps uses a generic location pin. Text fallback links have no underline inside Social; hover and keyboard focus remain visible. See the [Social menu developer guide](docs/social-menu.md) for filter examples, child-theme icons and Customizer preview limitations.
+Social link colors use the configured footer background and link color, falling back to the existing contrasting foreground helper when necessary. Focus uses the theme's contrasting outline calculation. Icons follow `currentColor`; Google Maps uses a generic location pin. Text fallback links have no underline inside Social; hover and keyboard focus remain visible. See the [Social menu developer guide](https://github.com/xxsimoxx/githeme/blob/main/docs/social-menu.md) for filter examples, child-theme icons and Customizer preview limitations.
 
 ## Featured Posts widget
 
