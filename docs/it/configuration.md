@@ -1,10 +1,10 @@
 # Configurazione
 
-Materiale tecnico separato dal README; valori verificati nelle definizioni correnti di `inc/settings.php` e `inc/customizer.php`. Per i confini dell'integrazione e l'editor vedere [Architettura](architecture.md); per gli avvisi vedere [Accessibilità](accessibility.md).
+Materiale tecnico separato dal README; valori verificati nelle definizioni correnti di `inc/settings.php`, `inc/customizer.php` e `inc/sticky-header.php`. Per i confini dell'integrazione e l'editor vedere [Architettura](architecture.md); per gli avvisi vedere [Accessibilità](accessibility.md).
 
 ## Impostazioni globali
 
-Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`. Identità del sito conserva i controlli nativi e le due opzioni di visibilità del tema. Registrazione: `githeme_customize_register()`; predefiniti: `githeme_defaults()`.
+Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`. Identità del sito conserva i controlli nativi e le due opzioni di visibilità del tema. Registrazione: `githeme_customize_register()`; registrazione della testata persistente: `githeme_customize_sticky_header()`; predefiniti: `githeme_defaults()`.
 
 | Impostazione | Predefinito | Valori consentiti |
 |---|---|---|
@@ -24,11 +24,27 @@ Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`
 | Larghezza estesa | `68rem` | `48–90rem`, passo `1` |
 | Layout massimo | `76rem` | `60–100rem`, passo `1` |
 | Altezza massima logo | `5rem` | `2–8rem`, passo `0,25` |
-| Header | Identità a sinistra, menu a destra | In linea oppure identità centrata con menu sotto |
+| Disposizione della testata | Identità a sinistra, menu a destra | In linea oppure identità centrata con menu sotto |
+| Comportamento della testata | Standard | Standard, Persistente, Persistente compatta |
+| Testata persistente sui dispositivi mobili | Disabilitata | Booleano; visibile in Persistente e Persistente compatta |
+| Logo compatto | Nessuno | Immagine facoltativa della libreria; visibile solo in Persistente compatta |
+| Altezza massima del logo compatto | `2,5rem` | `1–7,5rem`, passo `0,25`; visibile solo in Persistente compatta |
 
 Le dimensioni restano relative alle preferenze del browser; lo zoom non è limitato. La scala dei titoli usa rapporti coerenti per tutti i livelli, condivisi con l'editor classico. Le larghezze sono massime, non dimensioni fisse: `contenuto ≤ estesa ≤ layout`. Gli elementi diretti del contenuto con classe `alignwide` o `alignfull` possono utilizzare rispettivamente la larghezza estesa o quella disponibile nel layout.
 
 Valori incoerenti delle larghezze generano errori di validazione nel Customizer, anche quando più impostazioni cambiano insieme. Valori preesistenti non validi sono limitati soltanto nel rendering, segnalati nella sezione e nella schermata Temi e **mai riscritti automaticamente**.
+
+## Testata persistente
+
+In **Customizer → Testata → Comportamento della testata**, **Standard** conserva la testata originale e non carica asset frontend aggiuntivi. **Persistente** mantiene visibile la testata espansa durante lo scorrimento. **Persistente compatta** riduce anche padding e altezza del logo dopo circa 96 px CSS di scorrimento; conserva nel flusso lo spazio della testata espansa, evitando di spostare il contenuto successivo durante la contrazione.
+
+Le impostazioni sono `githeme_header_mode` (`standard`, `sticky`, `compact`), `githeme_sticky_mobile` (booleano), `githeme_compact_logo` (ID di un'immagine allegata oppure `0`) e `githeme_compact_logo_height` (numero in rem). Entrambe le disposizioni mantengono un'unica testata e un unico menu. La persistenza fino a `48rem` di larghezza richiede l'abilitazione sui dispositivi mobili. Con altezza della viewport fino a `30rem`, la testata torna nel flusso normale; JavaScript disattiva inoltre la persistenza quando la testata espansa occupa almeno il 65% dell'altezza disponibile. Gli offset della barra di amministrazione seguono i 32/46 px nativi desktop/mobile, compreso lo scorrimento della barra fuori vista sotto 600 px.
+
+La checkbox mobile appare solo in Persistente e Persistente compatta. Logo e altezza compatti appaiono solo in Persistente compatta. La visibilità cambia immediatamente al cambio di modalità; i controlli nascosti non vengono azzerati né disabilitati. L'anteprima utilizza il trasporto `refresh` già adottato dal tema; nascondere un controllo non cancella il valore salvato.
+
+Il logo compatto facoltativo si seleziona dalla libreria multimediale; in sua assenza viene ridimensionato il logo principale. Alternative non valide o eliminate lasciano il logo principale. Senza logo principale, l'alternativa valida appare solo nello stato compatto e il titolo del sito rimane disponibile. Le proporzioni sono conservate. L'altezza compatta è un massimo, limitato anche dall'altezza massima configurata per il logo principale; non impone un ingrandimento. `2.5rem` corrisponde a 40 px con un font radice di 16 px e a 50 px con una radice di 20 px. I rem dipendono dalla dimensione radice del browser, non dalla dimensione del testo del corpo impostata nel Customizer.
+
+Senza JavaScript, o senza IntersectionObserver per la contrazione, la testata persistente resta espansa, nel rispetto delle regole mobile e delle viewport basse. La contrazione non ha animazioni. Per focus, confini implementativi e verifiche manuali vedere [Architettura](architecture.md#testata-persistente-facoltativa) e [Accessibilità](accessibility.md#testata-persistente-e-focus).
 
 ## Proprietà CSS personalizzate pubbliche
 
@@ -77,9 +93,9 @@ Esempio per un componente personalizzato:
 }
 ```
 
-Le **proprietà generate specifiche dei componenti** sono disponibili ma *non* fanno parte di questa interfaccia pubblica generale: `--color-navigation-focus`, `--color-navigation-submenu-focus`, `--color-social-link`, `--color-social-focus`, `--color-header-muted` e `--logo-max-height`. Implementano componenti particolari del tema, anche con scelte di contrasto dipendenti dal contesto, e possono cambiare insieme ai componenti.
+Le **proprietà generate specifiche dei componenti** sono disponibili ma *non* fanno parte di questa interfaccia pubblica generale: `--color-navigation-focus`, `--color-navigation-submenu-focus`, `--color-social-link`, `--color-social-focus`, `--color-header-muted`, `--logo-max-height` e `--compact-logo-height` (massimo del logo compatto, in rem, limitato a `.githeme-sticky-header`). Implementano componenti particolari del tema, anche con scelte di contrasto dipendenti dal contesto, e possono cambiare insieme ai componenti.
 
-Le **proprietà interne** come `--submenu-offset`, `--with-sidebar`, `--space`, `--githeme-prose-h1` … `--githeme-prose-h3`, `--githeme-heading-after` e `--githeme-gallery-*` non sono punti di estensione supportati. La loro presenza nei fogli di stile non le rende un'API stabile. L'elenco pubblico non comprende le variabili dei plugin o dell'interfaccia di amministrazione di ClassicPress.
+Le **proprietà interne** come `--submenu-offset`, `--with-sidebar`, `--space`, `--githeme-prose-h1` … `--githeme-prose-h3`, `--githeme-heading-after` e `--githeme-gallery-*` non sono punti di estensione supportati. La loro presenza nei fogli di stile non le rende un'API stabile. La testata persistente non aggiunge proprietà CSS pubbliche: `--sticky-top`, `--sticky-reserved-height`, `--sticky-surface-height` e `--githeme-sticky-obstruction` sono offset e misure interni, non override supportati. Riutilizza le proprietà pubbliche `--color-header-background` e `--color-border`. L'elenco pubblico non comprende le variabili dei plugin o dell'interfaccia di amministrazione di ClassicPress.
 
 ## Font ed editor classico
 

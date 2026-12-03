@@ -6,6 +6,8 @@
  */
 
 $githeme_static_homepage = is_front_page() && ! is_home();
+$githeme_header_mode = githeme_get_choice( 'githeme_header_mode' );
+$githeme_sticky_header = 'standard' !== $githeme_header_mode;
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -17,10 +19,11 @@ $githeme_static_homepage = is_front_page() && ! is_home();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to content', 'githeme' ); ?></a>
-<header class="site-header">
+<header class="site-header<?php if ( $githeme_sticky_header ) { echo ' githeme-sticky-header' . ( 'compact' === $githeme_header_mode ? ' githeme-sticky-compact' : '' ) . ( true === githeme_sanitize_checkbox( get_theme_mod( 'githeme_sticky_mobile', false ) ) ? ' githeme-sticky-mobile' : '' ); } ?>">
+	<?php if ( $githeme_sticky_header ) : ?><div class="githeme-header-surface"><?php endif; ?>
 	<div class="site-container header-inner">
 		<div class="site-branding">
-			<?php the_custom_logo(); ?>
+			<?php githeme_header_logo(); ?>
 			<?php if ( ! has_custom_logo() || githeme_identity_visible( 'githeme_show_title' ) ) : ?>
 			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a></p>
 			<?php endif; ?>
@@ -45,6 +48,7 @@ $githeme_static_homepage = is_front_page() && ! is_home();
 			</nav>
 		<?php endif; ?>
 	</div>
+	<?php if ( $githeme_sticky_header ) : ?></div><?php endif; ?>
 </header>
 <main id="main-content" class="site-main <?php echo $githeme_static_homepage ? 'site-main-homepage' : 'site-container'; ?>" tabindex="-1">
 <?php

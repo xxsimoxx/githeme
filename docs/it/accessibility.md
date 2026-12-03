@@ -8,6 +8,12 @@ Header/footer semantici, un elemento `main` e skip link verso `#main-content`. I
 
 Il CSS include `:focus-visible`. La verifica manuale deve considerare i contenuti e gli stili espliciti aggiunti dagli autori, oltre ai default del tema. Dimensioni relative e zoom non bloccato; viewport stretta non equivale a zoom reale.
 
+## Testata persistente e focus
+
+La testata persistente facoltativa conserva un'unica testata e un unico menu, i nomi accessibili esistenti e lo skip link. I cambi di stato dovuti allo scorrimento sono rinviati mentre il focus rimane nella testata; una correzione differita ma senza animazione mantiene i target esterni focalizzati da tastiera sotto la superficie visibile. Non sposta il focus e non modifica l'ordine di tabulazione. Sottomenu e menu compatti aperti usano lo scorrimento verticale nativo quando necessario. La contrazione non ha animazioni, anche con movimento ridotto.
+
+La persistenza mobile è disabilitata per default. Le viewport basse riportano la testata nel flusso normale; la protezione basata sulla misura di testate troppo alte richiede JavaScript. Senza script resta il fallback persistente non contratto: testate eccezionalmente alte richiedono comunque una verifica manuale. Controllare zoom reale, menu lunghi/annidati, barra di amministrazione, skip link, focus del logo alternativo ed entrambe le direzioni durante i cambi di modalità e larghezza. Soglie in [Configurazione](configuration.md#testata-persistente), copertura in [Sviluppo](development.md#verifiche-della-testata-persistente); queste verifiche non attestano conformità WCAG.
+
 ## Contrasto e avvisi informativi
 
 Il controllo informativo “Color contrast” in Colors mostra stato testuale, rapporto e soglia per testo/sfondo, link/sfondo, testo normale dei pulsanti/primario e testo/link sugli sfondi di header e footer. Il riferimento 4,5:1 riguarda il testo di dimensione normale: non è una verifica di loghi, icone, bordi dei componenti, stili dei plugin o conformità dell’intero sito. Stati hover/focus e identificazione dei link richiedono verifiche separate. Il confronto usa il rapporto non arrotondato; la visualizzazione mostra due decimali.

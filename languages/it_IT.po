@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: GiTheme 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-12 16:20+0100\n"
+"PO-Revision-Date: 2026-12-03 15:45+0100\n"
 "Last-Translator: GiTheme contributors\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -14,10 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: githeme\n"
-
-#: inc/setup.php inc/social-menu.php
-msgid "Social"
-msgstr "Social"
 
 #. Theme Name of the theme
 #: style.css
@@ -53,15 +49,15 @@ msgstr "Commenti"
 msgid "Comments are closed."
 msgstr "I commenti sono chiusi."
 
-#: header.php:19
+#: header.php:21
 msgid "Skip to content"
 msgstr "Salta al contenuto"
 
-#: header.php:32 inc/setup.php:16
+#: header.php:35 inc/setup.php:18
 msgid "Primary menu"
 msgstr "Menu principale"
 
-#: header.php:33
+#: header.php:36
 msgid "Menu"
 msgstr "Menu"
 
@@ -316,19 +312,19 @@ msgstr "Link / sfondo"
 msgid "Button text / primary"
 msgstr "Testo dei pulsanti / colore primario"
 
-#: inc/customizer.php:209 inc/settings.php:250
+#: inc/customizer.php:209 inc/settings.php:265
 msgid "Header text / background"
 msgstr "Testo della testata / sfondo"
 
-#: inc/customizer.php:210 inc/settings.php:251
+#: inc/customizer.php:210 inc/settings.php:266
 msgid "Header links / background"
 msgstr "Link della testata / sfondo"
 
-#: inc/customizer.php:211 inc/settings.php:252
+#: inc/customizer.php:211 inc/settings.php:267
 msgid "Footer text / background"
 msgstr "Testo del piè di pagina / sfondo"
 
-#: inc/customizer.php:212 inc/settings.php:253
+#: inc/customizer.php:212 inc/settings.php:268
 msgid "Footer links / background"
 msgstr "Link del piè di pagina / sfondo"
 
@@ -388,43 +384,79 @@ msgid "Hide page title"
 msgstr "Nascondi il titolo della pagina"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:243
+#: inc/settings.php:258
 msgid "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Il contrasto tra testo e sfondo è %1$s:1, inferiore all’obiettivo di %2$s:1. Il salvataggio è consentito."
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:247
+#: inc/settings.php:262
 msgid "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Il contrasto tra link e sfondo è %1$s:1, inferiore all’obiettivo di %2$s:1. Il salvataggio è consentito."
 
 #. translators: 1: contrast pair, 2: ratio, 3: threshold.
-#: inc/settings.php:258
+#: inc/settings.php:273
 msgid "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 msgstr "%1$s: contrasto %2$s:1, inferiore a %3$s:1. Il salvataggio è consentito."
 
-#: inc/setup.php:47
+#: inc/setup.php:19 inc/social-menu.php:159
+msgid "Social"
+msgstr "Social"
+
+#: inc/setup.php:53
 msgid "Homepage Hero"
 msgstr "Pagina iniziale – Area introduttiva"
 
-#: inc/setup.php:48
+#: inc/setup.php:54
 msgid "Homepage Content"
 msgstr "Homepage – Contenuto aggiuntivo"
 
-#: inc/setup.php:55
+#: inc/setup.php:61
 msgid "Optional widgets before the static homepage content. Widgets can use the full available width."
 msgstr "Widget facoltativi prima del contenuto della homepage statica. I widget possono utilizzare tutta la larghezza disponibile."
 
-#: inc/setup.php:56
+#: inc/setup.php:62
 msgid "Optional widgets after the static homepage content."
 msgstr "Widget facoltativi dopo il contenuto della homepage statica."
 
-#: inc/setup.php:66
+#: inc/setup.php:72
 msgid "Footer"
 msgstr "Piè di pagina"
 
-#: inc/setup.php:68
+#: inc/setup.php:74
 msgid "Optional widgets displayed in the site footer."
 msgstr "Widget facoltativi visualizzati nel piè di pagina del sito."
+
+#: inc/sticky-header.php:38
+msgid "Header behavior"
+msgstr "Comportamento della testata"
+
+#: inc/sticky-header.php:39
+msgid "Standard"
+msgstr "Standard"
+
+#: inc/sticky-header.php:39
+msgid "Sticky"
+msgstr "Persistente"
+
+#: inc/sticky-header.php:39
+msgid "Compact sticky"
+msgstr "Persistente compatta"
+
+#: inc/sticky-header.php:42
+msgid "Enable sticky header on mobile"
+msgstr "Abilita la testata persistente sui dispositivi mobili"
+
+#: inc/sticky-header.php:44
+msgid "Compact logo"
+msgstr "Logo compatto"
+
+#: inc/sticky-header.php:44
+msgid "Optional. Without an alternative image, the main logo is resized."
+msgstr "Facoltativo. In assenza di un’immagine alternativa, viene ridimensionato il logo principale."
+
+#: inc/sticky-header.php:46
+msgid "Maximum compact logo height (rem)"
+msgstr "Altezza massima del logo compatto (rem)"
 
 #. translators: %s: search query.
 #: index.php:15

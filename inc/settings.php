@@ -27,16 +27,22 @@ function githeme_defaults() {
 		'githeme_width_layout'    => 76,
 		'githeme_logo_height'     => 5,
 		'githeme_header_layout'   => 'inline',
+		'githeme_header_mode'     => 'standard',
+		'githeme_sticky_mobile'   => false,
+		'githeme_compact_logo'    => 0,
+		'githeme_compact_logo_height' => 2.5,
 	);
 }
 
-/** Return the permitted values for the three select controls. */
+/** Return the permitted values for fixed-choice controls. */
 function githeme_setting_choices( $id ) {
 	switch ( $id ) {
 		case 'githeme_font_family':
 			return array( 'system', 'source-sans-3', 'source-serif-4', 'atkinson-hyperlegible-next' );
 		case 'githeme_heading_scale':
 			return array( '1.125', '1.2', '1.25', '1.333' );
+		case 'githeme_header_mode':
+			return array( 'standard', 'sticky', 'compact' );
 		case 'githeme_header_layout':
 			return array( 'inline', 'stacked' );
 	}
@@ -101,6 +107,8 @@ function githeme_number_limits( $id ) {
 			return array( 48, 90, 1 );
 		case 'githeme_width_layout':
 			return array( 60, 100, 1 );
+		case 'githeme_compact_logo_height':
+			return array( 1, 7.5, 0.25 );
 		case 'githeme_logo_height':
 			return array( 2, 8, 0.25 );
 	}

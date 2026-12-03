@@ -107,6 +107,14 @@ These are desktop Firefox viewport and keyboard tests, not real smartphone tests
 
 Use this test when no database modifications are authorized; `navigation-browser.py` instead creates native fixtures and requires explicit authorization.
 
+## Sticky header checks
+
+From the ClassicPress root, run `wp --path=src eval-file src/wp-content/themes/githeme/tests/sticky-header.php`. It checks native registration, conditional callbacks, rem defaults/ranges, invalid inputs, pre-release pixel reads, logo fallbacks, and conditional asset loading with in-memory overrides only. An optional output-directory argument generates PHP-rendered header/control fixtures outside the repository; the directory must already exist.
+
+`tests/sticky-header-browser.py` covers Standard frontend asset exclusion and served sources, plus DOM fixtures for sticky modes, inline/stacked layouts, desktop/mobile widths, RTL, toolbar offsets, repeated menu replacements, focus, no-JavaScript and reduced-motion behavior. `tests/customizer-header-browser.py` checks synchronous visibility, retained checkbox/logo/height values, late mode-field insertion, and rem sizing with 16/20 px root fonts. It embeds bundled fonts only in the test document to avoid opaque-origin font CORS errors.
+
+The Python runners use the existing external environment and fixed artifact locations declared in their sources. Generate matching fixtures with the PHP script before running each browser test; do not assume arbitrary paths or install new tools. Their simulated Selective Refresh events are distinct from native AJAX replacement on an authenticated installation. Browser fixtures do not prove publication or save/reload persistence. Manual review should cover selecting an alternative image, publishing and reopening settings, menu replacement, real touch/zoom, and unusually tall no-script headers. Keep reports/screenshots externally; no full-site performance claim follows from a Lighthouse comparison.
+
 ## Other focused checks
 
 ```sh

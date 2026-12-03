@@ -6,10 +6,12 @@ A classic PHP theme for ClassicPress, without a framework, mandatory build step,
 
 | Path | Responsibility |
 |---|---|
-| `functions.php` | Loads settings, setup, Customizer, galleries, categories, page-title handling, and widgets. |
+| `functions.php` | Loads settings, setup, Customizer, the optional sticky header, galleries, categories, page-title handling, and widgets. |
 | `inc/setup.php` | Theme supports, menus, assets, and widget-area registration. |
 | `inc/settings.php` | Validated values, contrast, fonts, CSS properties, and Classic Editor integration. |
 | `inc/customizer.php` | Registration, validation, warnings, and informational assets. |
+| `inc/sticky-header.php`, `assets/css/sticky-header.css`, `assets/js/sticky-header.js` | Optional header settings, sticky surface, and compact-state enhancement. |
+| `assets/js/customizer-header.js` | Immediate visibility of the theme's three dependent header controls. |
 | `inc/class-githeme-*-control.php` | Customizer controls with their own markup and public binding. |
 | `inc/gallery.php`, `assets/js/gallery-slider.js` | Optional native gallery wrapper and progressive navigation. |
 | `inc/category.php`, `category.php` | Main category query and dedicated grid. |
@@ -46,6 +48,16 @@ The derived surface blends secondary and background (6%/94%). The footer uses it
 Navigation keeps a single list in the DOM, a native button with `aria-expanded` and `aria-controls`, and mouse- and keyboard-accessible submenus. On desktop, panels are out of flow: only top-level items determine required space, not the width of open submenus. Escape closes desktop panels and restores focus to the parent link when focus came from within a panel. Further levels stay nested inside the panel rather than opening offscreen flyouts. The indicator switches from hamburger to close without changing the accessible name “Menu”. Escape closes compact navigation and restores focus to its button. Centered identity with navigation below can use the full row; inline layout also accounts for site-identity width. Without JavaScript, the menu can wrap and every link remains usable.
 
 Recalculations are batched with `requestAnimationFrame`: `ResizeObserver` watches header, identity, and menu, while changes to layout classes and inline variables are detected separately. Completion of local font loading triggers another check even after initial rendering. The script does not observe menu attributes it changes itself.
+
+## Optional sticky header
+
+`githeme_enqueue_sticky_header()` returns immediately for Standard. Other modes enqueue separate CSS and JavaScript with the theme version; the script depends on the existing navigation handle. Only Compact sticky receives the inline rem limit and optional image data. `header.php` adds one `.githeme-header-surface` inside the existing header only in sticky modes; it does not clone branding or navigation. The same image's source attributes are swapped for an alternative, keeping the primary link's accessible name.
+
+CSS supplies `position: sticky`. Compact-state JavaScript uses an absolute 96 px document marker and IntersectionObserver, so contraction cannot move its own threshold. The outer header reserves the measured expanded height; the inner surface can shrink without changing the document position of subsequent content. Transparent reserved space does not intercept pointer events. ResizeObserver and requestAnimationFrame update geometry; there is no continuous scroll listener or contraction animation. Responsive safeguards and fallbacks are described in [Configuration](configuration.md#sticky-header).
+
+`githeme_customize_sticky_header()` registers refresh-based settings and PHP active callbacks. The controls-only `githeme_enqueue_header_controls()` loads `customizer-header.js`, which delegates native change events for the mode field and toggles only the registered controls' stable container IDs. It does not clear, disable, recreate, or save settings, and does not rely on the Customizer proxy. Early development pixel heights (whole numbers 16–120) are interpreted as rem by `githeme_compact_logo_height_rem()` on reads, dividing by 16 without rewriting stored data; current rem values use the shared numeric validation and rendering bounds.
+
+Primary menu Selective Refresh remains owned by core. Navigation reacquires the replacement list; the sticky surface remains in place and its script schedules measurement on `partial-content-rendered`, without adding another set of navigation handlers. The public CSS interface remains unchanged; compact height is component-specific, and reserved-height/obstruction properties are internal measurements. See [Configuration — Public CSS custom properties](configuration.md#public-css-custom-properties).
 
 ## Social menu
 

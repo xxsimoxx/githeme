@@ -8,6 +8,12 @@ Semantic header/footer, a `main` element, and a skip link to `#main-content`. Op
 
 CSS includes `:focus-visible`. Manual testing must consider author-provided content and explicit styles as well as theme defaults. Relative sizing and unrestricted zoom are supported; a narrow viewport is not equivalent to actual browser zoom.
 
+## Sticky header and focus
+
+The optional sticky header keeps one header/menu, existing accessible names, and the skip link. Scroll-driven contraction is deferred while focus remains inside the header; a deferred, immediate scroll correction keeps externally focused keyboard targets below the visible surface. This does not move focus or change tab order. Dropdowns and expanded compact menus use native vertical scrolling when needed. There is no contraction animation, including with reduced motion.
+
+Sticky is off on mobile by default. Short viewports return to normal flow; the measured oversized-header safeguard requires JavaScript. Without scripts, the uncontracted sticky fallback remains: unusually tall headers still need manual review. Check actual browser zoom, long/nested menus, the admin bar, skip links, alternative-logo focus, and both directions across mode/width changes. See [Configuration](configuration.md#sticky-header) for thresholds and [Development](development.md#sticky-header-checks) for coverage; these checks do not establish WCAG conformance.
+
 ## Contrast and informational warnings
 
 The “Color contrast” informational control in Colors displays textual status, ratio, and threshold for text/background, links/background, normal button text/primary, and text/links against header and footer backgrounds. The 4.5:1 reference applies to normal-sized text: it does not verify logos, icons, component borders, plugin styles, or whole-site conformance. Hover/focus states and link identification need separate checks. Comparisons use the unrounded ratio; displayed values have two decimal places.

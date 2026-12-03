@@ -13,10 +13,6 @@ msgstr ""
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: githeme\n"
 
-#: inc/setup.php inc/social-menu.php
-msgid "Social"
-msgstr ""
-
 #. Theme Name of the theme
 #: style.css
 msgid "GiTheme"
@@ -53,16 +49,16 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: header.php:19
+#: header.php:21
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:32
-#: inc/setup.php:16
+#: header.php:35
+#: inc/setup.php:18
 msgid "Primary menu"
 msgstr ""
 
-#: header.php:33
+#: header.php:36
 msgid "Menu"
 msgstr ""
 
@@ -318,22 +314,22 @@ msgid "Button text / primary"
 msgstr ""
 
 #: inc/customizer.php:209
-#: inc/settings.php:250
+#: inc/settings.php:265
 msgid "Header text / background"
 msgstr ""
 
 #: inc/customizer.php:210
-#: inc/settings.php:251
+#: inc/settings.php:266
 msgid "Header links / background"
 msgstr ""
 
 #: inc/customizer.php:211
-#: inc/settings.php:252
+#: inc/settings.php:267
 msgid "Footer text / background"
 msgstr ""
 
 #: inc/customizer.php:212
-#: inc/settings.php:253
+#: inc/settings.php:268
 msgid "Footer links / background"
 msgstr ""
 
@@ -393,42 +389,79 @@ msgid "Hide page title"
 msgstr ""
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:243
+#: inc/settings.php:258
 msgid "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr ""
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:247
+#: inc/settings.php:262
 msgid "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr ""
 
 #. translators: 1: contrast pair, 2: ratio, 3: threshold.
-#: inc/settings.php:258
+#: inc/settings.php:273
 msgid "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 msgstr ""
 
-#: inc/setup.php:47
+#: inc/setup.php:19
+#: inc/social-menu.php:159
+msgid "Social"
+msgstr ""
+
+#: inc/setup.php:53
 msgid "Homepage Hero"
 msgstr ""
 
-#: inc/setup.php:48
+#: inc/setup.php:54
 msgid "Homepage Content"
 msgstr ""
 
-#: inc/setup.php:55
+#: inc/setup.php:61
 msgid "Optional widgets before the static homepage content. Widgets can use the full available width."
 msgstr ""
 
-#: inc/setup.php:56
+#: inc/setup.php:62
 msgid "Optional widgets after the static homepage content."
 msgstr ""
 
-#: inc/setup.php:66
+#: inc/setup.php:72
 msgid "Footer"
 msgstr ""
 
-#: inc/setup.php:68
+#: inc/setup.php:74
 msgid "Optional widgets displayed in the site footer."
+msgstr ""
+
+#: inc/sticky-header.php:38
+msgid "Header behavior"
+msgstr ""
+
+#: inc/sticky-header.php:39
+msgid "Standard"
+msgstr ""
+
+#: inc/sticky-header.php:39
+msgid "Sticky"
+msgstr ""
+
+#: inc/sticky-header.php:39
+msgid "Compact sticky"
+msgstr ""
+
+#: inc/sticky-header.php:42
+msgid "Enable sticky header on mobile"
+msgstr ""
+
+#: inc/sticky-header.php:44
+msgid "Compact logo"
+msgstr ""
+
+#: inc/sticky-header.php:44
+msgid "Optional. Without an alternative image, the main logo is resized."
+msgstr ""
+
+#: inc/sticky-header.php:46
+msgid "Maximum compact logo height (rem)"
 msgstr ""
 
 #. translators: %s: search query.

@@ -20,6 +20,12 @@ The Customizer provides a shared visual system for the site, including primary a
 
 An informational contrast checker evaluates seven text/background combinations and provides feedback without silently changing the colors you choose. The classic editor also receives corresponding typography and color settings.
 
+## Optional sticky header
+
+Under **Customizer → Header → Header behavior**, choose **Standard** (the unchanged default), **Sticky**, or **Compact sticky**. Sticky keeps the full header visible while scrolling; Compact sticky reduces its padding and logo height after scrolling. An optional image from the media library can replace the main logo in the compact state; otherwise the main logo is resized. The maximum compact logo height defaults to 2.5 rem and follows the browser’s root text size.
+
+Sticky behavior on mobile is disabled by default and can be enabled separately. The relevant controls appear only for the selected mode. Extra header assets load only in sticky modes. Without JavaScript, the header remains sticky without contracting. Short viewports use normal document flow; JavaScript also falls back to normal flow when the header would occupy most of the viewport. The compact state reserves the expanded header's space to avoid moving subsequent content, keeps the current state during keyboard interaction inside the header, and uses no contraction animation.
+
 ## Optional FX Shortcodes integration
 
 `githeme` provides theme-aware styling for five [FX Shortcodes](https://getbutterfly.com/classicpress-plugins/fx-shortcodes/) components: **Button, Card, Cover, Details, and Separator**.

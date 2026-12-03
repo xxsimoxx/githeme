@@ -6,10 +6,12 @@ Tema classico PHP per ClassicPress, senza framework, build obbligatoria, Gutenbe
 
 | Percorso | Responsabilità |
 |---|---|
-| `functions.php` | Carica impostazioni, setup, Customizer, gallerie, categorie, controllo del titolo e widget. |
+| `functions.php` | Carica impostazioni, setup, Customizer, testata persistente facoltativa, gallerie, categorie, controllo del titolo e widget. |
 | `inc/setup.php` | Supporti del tema, menu, asset e registrazione delle aree widget. |
 | `inc/settings.php` | Valori validati, contrasto, font, proprietà CSS ed editor classico. |
 | `inc/customizer.php` | Registrazione, validazione, avvisi e asset informativi. |
+| `inc/sticky-header.php`, `assets/css/sticky-header.css`, `assets/js/sticky-header.js` | Impostazioni facoltative della testata, superficie persistente e stato compatto. |
+| `assets/js/customizer-header.js` | Visibilità immediata dei tre controlli dipendenti della testata. |
 | `inc/class-githeme-*-control.php` | Controlli Customizer con markup proprio e binding pubblico. |
 | `inc/gallery.php`, `assets/js/gallery-slider.js` | Wrapper opzionale della galleria nativa e navigazione progressiva. |
 | `inc/category.php`, `category.php` | Query principale delle categorie e griglia dedicata. |
@@ -46,6 +48,16 @@ La superficie derivata usa secondario e sfondo (6%/94%). Il footer utilizza inve
 Il menu conserva un unico elenco nel DOM, il pulsante nativo con `aria-expanded` e `aria-controls`, e i sottomenu disponibili con mouse e tastiera. Su desktop i pannelli sono fuori dal flusso: soltanto le voci principali determinano lo spazio necessario, non la larghezza dei sottomenu aperti. Escape chiude anche un pannello desktop e riporta il focus al collegamento genitore quando proviene dal pannello. I livelli ulteriori restano annidati nel pannello, senza flyout fuori schermo. L’indicatore passa da hamburger a chiusura senza modificare il nome accessibile “Menu”. Escape chiude la navigazione compatta e riporta il focus al pulsante. Il layout centrato con menu sotto considera disponibile l’intera riga; quello in linea considera anche lo spazio dell’identità del sito. Senza JavaScript il menu può andare a capo e tutti i collegamenti restano utilizzabili.
 
 I ricalcoli sono raggruppati tramite `requestAnimationFrame`: `ResizeObserver` osserva header, identità e menu, mentre le variazioni delle classi di layout e delle variabili inline vengono rilevate separatamente. Il completamento del caricamento dei font locali richiede un nuovo controllo anche dopo il rendering iniziale. Non vengono osservati gli attributi che lo script stesso modifica nel menu.
+
+## Testata persistente facoltativa
+
+`githeme_enqueue_sticky_header()` termina subito in Standard. Le altre modalità accodano CSS e JavaScript separati con la versione del tema; lo script dipende dall'handle di navigazione esistente. Solo Persistente compatta riceve il limite inline in rem e i dati dell'eventuale immagine alternativa. `header.php` inserisce una sola `.githeme-header-surface` nell'header esistente soltanto nelle modalità persistenti; non duplica identità o menu. L'alternativa sostituisce gli attributi sorgente della stessa immagine, conservando il nome accessibile del collegamento principale.
+
+Il CSS fornisce `position: sticky`. Lo script dello stato compatto usa un marcatore assoluto a 96 px nel documento e IntersectionObserver: la contrazione non può spostare la propria soglia. L'header esterno riserva l'altezza espansa misurata; la superficie interna può ridursi senza cambiare la posizione documentale del contenuto successivo. Lo spazio trasparente riservato non intercetta i puntatori. ResizeObserver e requestAnimationFrame aggiornano la geometria; non ci sono listener continui di scroll né animazioni di contrazione. Protezioni responsive e fallback sono descritti in [Configurazione](configuration.md#testata-persistente).
+
+`githeme_customize_sticky_header()` registra impostazioni con refresh e callback PHP di attivazione. `githeme_enqueue_header_controls()`, limitata al pannello, carica `customizer-header.js`: delega gli eventi change nativi del campo modalità e modifica soltanto la visibilità dei contenitori con ID stabili dei controlli registrati. Non azzera, disabilita, ricrea o salva impostazioni e non dipende dal proxy del Customizer. Le altezze in pixel delle prime prove (interi 16–120) sono interpretate in rem da `githeme_compact_logo_height_rem()` in lettura, dividendole per 16 senza riscrivere i dati salvati; i valori rem attuali usano validazione numerica e limiti di rendering condivisi.
+
+Il Selective Refresh del menu principale rimane gestito dal core. La navigazione riacquisisce l'elenco sostituito; la superficie persistente rimane presente e il suo script programma una misura su `partial-content-rendered`, senza aggiungere altri handler di navigazione. L'interfaccia CSS pubblica non cambia: l'altezza compatta è specifica del componente, mentre le proprietà di altezza riservata e ostruzione sono misure interne. Vedere [Configurazione — Proprietà CSS personalizzate pubbliche](configuration.md#proprietà-css-personalizzate-pubbliche).
 
 ## Menu Social
 

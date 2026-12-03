@@ -115,6 +115,14 @@ nessuna configurazione degli strumenti viene modificata.
 Usare questo test quando non è autorizzata alcuna modifica al database; il precedente
 `navigation-browser.py` crea invece fixture native e richiede autorizzazione esplicita.
 
+## Verifiche della testata persistente
+
+Dalla radice ClassicPress eseguire `wp --path=src eval-file src/wp-content/themes/githeme/tests/sticky-header.php`. Verifica registrazione nativa, callback condizionali, default/intervalli rem, input non validi, lettura dei pixel delle prime prove, fallback del logo e caricamento condizionale degli asset con soli override in memoria. Un argomento facoltativo con la directory di output genera fixture PHP di testata e controlli fuori dal repository; la directory deve già esistere.
+
+`tests/sticky-header-browser.py` controlla sul frontend Standard l'assenza degli asset aggiuntivi e i sorgenti serviti, oltre alle fixture DOM per modalità persistenti, disposizioni inline/stacked, larghezze desktop/mobile, RTL, offset della barra, sostituzioni ripetute del menu, focus, JavaScript disabilitato e movimento ridotto. `tests/customizer-header-browser.py` verifica visibilità sincrona, conservazione di checkbox/logo/altezza, inserimento tardivo del campo modalità e dimensioni rem con font radice di 16/20 px. Incorpora i font del tema soltanto nel documento di prova, evitando errori CORS dei font dovuti all'origine opaca delle fixture.
+
+I runner Python usano l'ambiente esterno esistente e percorsi degli artefatti fissati nei sorgenti. Generare le fixture corrispondenti con lo script PHP prima di ogni test browser; non presumere percorsi arbitrari né installare nuovi strumenti. Gli eventi simulati di Selective Refresh sono distinti dalla sostituzione AJAX nativa su un'installazione autenticata. Le fixture non dimostrano pubblicazione o persistenza dopo salvataggio/ricaricamento. La verifica manuale deve comprendere scelta del logo alternativo, pubblicazione e riapertura delle impostazioni, sostituzione del menu, touch/zoom reali e testate senza script eccezionalmente alte. Conservare report/screenshot all'esterno; un confronto Lighthouse non dimostra le prestazioni dell'intero sito.
+
 ## Altri controlli mirati
 
 ```sh

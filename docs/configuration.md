@@ -1,10 +1,10 @@
 # Configuration
 
-Technical reference separate from the README; values checked against current definitions in `inc/settings.php` and `inc/customizer.php`. See [Architecture](architecture.md) for integration boundaries and editor behavior, and [Accessibility](accessibility.md) for warnings.
+Technical reference separate from the README; values checked against current definitions in `inc/settings.php`, `inc/customizer.php`, and `inc/sticky-header.php`. See [Architecture](architecture.md) for integration boundaries and editor behavior, and [Accessibility](accessibility.md) for warnings.
 
 ## Global settings
 
-The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. Site Identity retains native controls and the theme's two visibility options. Registration: `githeme_customize_register()`; defaults: `githeme_defaults()`.
+The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. Site Identity retains native controls and the theme's two visibility options. Registration: `githeme_customize_register()`; sticky-header registration: `githeme_customize_sticky_header()`; defaults: `githeme_defaults()`.
 
 | Setting | Default | Allowed values |
 |---|---|---|
@@ -24,11 +24,27 @@ The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. 
 | Wide width | `68rem` | `48–90rem`, step `1` |
 | Maximum layout | `76rem` | `60–100rem`, step `1` |
 | Maximum logo height | `5rem` | `2–8rem`, step `0.25` |
-| Header | Identity left, menu right | Inline, or centered identity with menu below |
+| Header arrangement | Identity left, menu right | Inline, or centered identity with menu below |
+| Header behavior | Standard | Standard, Sticky, Compact sticky |
+| Enable sticky header on mobile | Disabled | Boolean; visible in Sticky and Compact sticky |
+| Compact logo | None | Optional image attachment; visible only in Compact sticky |
+| Maximum compact logo height | `2.5rem` | `1–7.5rem`, step `0.25`; visible only in Compact sticky |
 
 Sizes remain relative to browser preferences; zoom is unrestricted. Heading scale uses consistent ratios across all levels, shared with the Classic Editor. Widths are maximums, not fixed dimensions: `content ≤ wide ≤ layout`. Direct content elements with `alignwide` or `alignfull` can use the wide width or available layout width respectively.
 
 Inconsistent width values trigger Customizer validation errors, including when multiple settings change together. Previously saved invalid values are bounded only during rendering, reported in the section and Themes screen, and **never rewritten automatically**.
+
+## Sticky header
+
+Use **Customizer → Header → Header behavior**. **Standard** preserves the original header and loads no sticky frontend assets. **Sticky** keeps the expanded header visible while scrolling. **Compact sticky** also reduces its padding and logo height after scrolling approximately 96 CSS px; it reserves the expanded header's space so contraction does not move subsequent content.
+
+The settings are `githeme_header_mode` (`standard`, `sticky`, `compact`), `githeme_sticky_mobile` (boolean), `githeme_compact_logo` (image attachment ID or `0`), and `githeme_compact_logo_height` (number in rem). Both header arrangements keep a single header and menu. Mobile sticky behavior is opt-in at widths up to `48rem`. At viewport heights up to `30rem`, the header returns to normal flow; JavaScript also disables sticky when the expanded header occupies at least 65% of the viewport height. Admin-bar offsets follow the native 32/46 px desktop/mobile behavior, including the bar scrolling away below 600 px.
+
+The mobile checkbox appears only in Sticky and Compact sticky. The compact logo and height appear only in Compact sticky. Visibility changes immediately when the mode changes; hidden controls are neither reset nor disabled. Preview uses the theme's existing `refresh` transport; hiding a control does not clear its saved value.
+
+Choose an optional compact logo from the media library; without one, the main logo is resized. Invalid or deleted alternatives fall back to the main logo. If no main logo exists, a valid alternative appears only when compact, while the site title remains available. Image proportions are preserved. The compact height is a maximum, also capped by the main logo's configured maximum; it does not force enlargement. `2.5rem` equals 40 px with a 16 px root font and 50 px with a 20 px root font. The browser's root size, rather than the Customizer's body-text size, determines rem dimensions.
+
+Without JavaScript, or without IntersectionObserver for contraction, sticky remains expanded, subject to mobile and short-viewport rules. Contraction has no animation. See [Architecture](architecture.md#optional-sticky-header) and [Accessibility](accessibility.md#sticky-header-and-focus) for focus, implementation boundaries, and manual checks.
 
 ## Public CSS custom properties
 
@@ -77,9 +93,9 @@ Example for a custom component:
 }
 ```
 
-**Component-specific generated properties** are available but are *not* part of this general-purpose public interface: `--color-navigation-focus`, `--color-navigation-submenu-focus`, `--color-social-link`, `--color-social-focus`, `--color-header-muted`, and `--logo-max-height`. They implement particular theme components, including context-dependent contrast decisions, and may change as those components evolve.
+**Component-specific generated properties** are available but are *not* part of this general-purpose public interface: `--color-navigation-focus`, `--color-navigation-submenu-focus`, `--color-social-link`, `--color-social-focus`, `--color-header-muted`, `--logo-max-height`, and `--compact-logo-height` (the compact logo maximum, scoped to `.githeme-sticky-header`, in rem). They implement particular theme components, including context-dependent contrast decisions, and may change as those components evolve.
 
-**Internal implementation properties** such as `--submenu-offset`, `--with-sidebar`, `--space`, `--githeme-prose-h1` … `--githeme-prose-h3`, `--githeme-heading-after`, and `--githeme-gallery-*` are not supported extension points. Their presence in stylesheets does not make them a stable API. The public list above does not include variables owned by plugins or the ClassicPress admin interface.
+**Internal implementation properties** such as `--submenu-offset`, `--with-sidebar`, `--space`, `--githeme-prose-h1` … `--githeme-prose-h3`, `--githeme-heading-after`, and `--githeme-gallery-*` are not supported extension points. Their presence in stylesheets does not make them a stable API. The sticky header adds no public CSS property: `--sticky-top`, `--sticky-reserved-height`, `--sticky-surface-height`, and `--githeme-sticky-obstruction` are internal offsets and measurements, not supported overrides. It reuses public `--color-header-background` and `--color-border`. The public list above does not include variables owned by plugins or the ClassicPress admin interface.
 
 ## Fonts and Classic Editor
 
