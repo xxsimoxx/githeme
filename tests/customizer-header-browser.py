@@ -39,6 +39,24 @@ with tempfile.TemporaryDirectory(prefix='sticky-controls-', dir=ROOT / 'tmp') as
     errors = []
     driver.script.add_javascript_error_handler(lambda e: errors.append(str(e.text)))
     try:
+        unsaved = (ART / 'controls-unsaved.html').read_text().replace('</body>', '<script>' + source + '</script></body>')
+        driver.get('data:text/html;charset=utf-8,' + quote(unsaved))
+        initial = driver.execute_async_script('''
+            const done = arguments[0];
+            const list = document.querySelector('template').content.firstElementChild;
+            const section = document.body.appendChild(document.createElement('ul'));
+            section.append(list.firstElementChild);
+            // The Customizer can embed the select and its dependent controls separately.
+            requestAnimationFrame(() => {
+                section.append(...list.children);
+                requestAnimationFrame(() => done({
+                    mode: section.querySelector('select').value,
+                    hidden: [...section.children].slice(1).map(control => getComputedStyle(control).display === 'none')
+                }));
+            });
+        ''')
+        check(initial['mode'] == 'standard', 'Unsaved mode selects Standard')
+        check(initial['hidden'] == [True, True, True], 'All late controls hidden on initial Standard load without a change event')
         for width in (1440, 320):
             driver.browsing_context.set_viewport(context=driver.current_window_handle, viewport={'width': width, 'height': 900})
             driver.get('data:text/html;charset=utf-8,' + quote(controls))

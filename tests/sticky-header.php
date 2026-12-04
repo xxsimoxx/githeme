@@ -12,11 +12,16 @@ $check = static function ( $ok, $label ) use ( &$count ) {
 };
 $option = 'theme_mods_' . get_stylesheet();
 $original = get_option( $option );
+$dir = $args[0] ?? '';
+if ( $dir && ! is_dir( $dir ) ) {
+	throw new RuntimeException( 'Create the external artifacts directory first.' );
+}
 $_SERVER['SERVER_NAME'] = wp_parse_url( home_url(), PHP_URL_HOST );
 $_SERVER['HTTPS'] = 'on';
 $mods = array();
-$override = static function () use ( $original, &$mods ) {
-	return array_merge( (array) $original, $mods );
+$stored = (array) $original;
+$override = static function () use ( &$stored, &$mods ) {
+	return array_merge( $stored, $mods );
 };
 add_filter( 'pre_option_' . $option, $override );
 try {
@@ -25,11 +30,25 @@ try {
 	$manager = new WP_Customize_Manager();
 	do_action( 'customize_register', $manager );
 	$check( 'standard' === githeme_defaults()['githeme_header_mode'] && false === githeme_defaults()['githeme_sticky_mobile'] && 2.5 === githeme_defaults()['githeme_compact_logo_height'], 'Safe defaults' );
-	foreach ( array( 'githeme_header_mode', 'githeme_sticky_mobile', 'githeme_compact_logo', 'githeme_compact_logo_height' ) as $id ) {
+	$header_settings = array( 'githeme_header_mode', 'githeme_sticky_mobile', 'githeme_compact_logo', 'githeme_compact_logo_height' );
+	foreach ( $header_settings as $id ) {
 		$setting = $manager->get_setting( $id );
 		$check( $setting && 'theme_mod' === $setting->type && 'refresh' === $setting->transport, 'Native refresh setting' );
 		$check( 'githeme_header' === $manager->get_control( $id )->section, 'Header section' );
+		unset( $stored[ $id ] );
 	}
+	$check( 'standard' === $manager->get_setting( 'githeme_header_mode' )->value() && 'standard' === githeme_get_choice( 'githeme_header_mode' ), 'Unsaved mode is Standard in the Customizer and on the frontend' );
+	foreach ( array_slice( $header_settings, 1 ) as $id ) {
+		$check( ! $manager->get_control( $id )->active(), 'Unsaved mode deactivates ' . $id );
+	}
+	if ( $dir ) {
+		$controls = '';
+		foreach ( $header_settings as $id ) {
+			$controls .= $manager->get_control( $id )->get_content();
+		}
+		file_put_contents( $dir . '/controls-unsaved.html', '<!doctype html><meta charset="utf-8"><body><template><ul>' . $controls . '</ul></template></body>' );
+	}
+	$stored = (array) $original;
 	foreach ( array( 'standard', 'sticky', 'compact' ) as $mode ) {
 		$setting = $manager->get_setting( 'githeme_header_mode' );
 		$check( $mode === $setting->sanitize( $mode ) && ! is_wp_error( $setting->validate( $mode ) ), 'Accept known modes' );
@@ -94,12 +113,10 @@ try {
 	githeme_enqueue_sticky_header();
 	$check( str_contains( implode( '', (array) wp_styles()->get_data( 'githeme-sticky-header', 'after' ) ), '--compact-logo-height:2.5rem;' ), 'Inline compact height uses rem' );
 	$mods = array();
-	if ( ! empty( $args[0] ) ) {
-		$dir = $args[0];
-		if ( ! is_dir( $dir ) ) { throw new RuntimeException( 'Create the external artifacts directory first.' ); }
+	if ( $dir ) {
 		$mods = array( 'githeme_header_mode' => 'standard', 'githeme_sticky_mobile' => true, 'githeme_compact_logo' => $images[0], 'githeme_compact_logo_height' => 3.25 );
 		$controls = '';
-		foreach ( array( 'githeme_header_mode', 'githeme_sticky_mobile', 'githeme_compact_logo', 'githeme_compact_logo_height' ) as $id ) {
+		foreach ( $header_settings as $id ) {
 			$controls .= $manager->get_control( $id )->get_content();
 		}
 		file_put_contents( $dir . '/controls.html', '<!doctype html><html lang="en"><meta charset="utf-8"><body><ul>' . $controls . '</ul></body></html>' );
