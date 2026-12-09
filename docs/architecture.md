@@ -84,3 +84,9 @@ Code is GPL-3.0-or-later, as stated in [LICENSE](../LICENSE). Fonts retain SIL O
 Featured Posts uses the same template and styles as categories; only the query, IDs, and card heading level depend on context. Gallery Slider invokes the normal gallery shortcode once, without a second implementation. The `shortcode_atts_gallery` filter supplies `large` only to sliders without a `size`; `do_shortcode_tag` preserves native HTML and wraps it only when recognizable. Without DOM or with incompatible output, native rendering remains.
 
 Editorial typography shares a CSS block between frontend and editor, with a 48rem breakpoint and values derived from existing variables; widget and component headings retain their own rules. `githeme-wide` expands only containers with explicitly enabled Default rows and preserves the editorial width of other rows. No new Customizer JavaScript APIs or plugin dependencies are introduced.
+
+## Gallery lightbox
+
+The native gallery adapter in `inc/gallery.php` preserves the gallery fragment and passes verified media URLs and attachment IDs to the shared renderer in `inc/lightbox.php`. Gallery Slider goes through the same shortcode pipeline. Each wrapper scopes its own links and inert HTML templates. The optional gallery name is passed to the [public content filter](configuration.md#custom-lightbox-content). A future gallery renderer can use the same wrapper with its own image links and attachment map.
+
+On the frontend, an eligible gallery enqueues a single CSS and vanilla JavaScript asset pair. A delegated handler opens one native dialog per page and loads the full image only when shown. Server-rendered, sanitized templates provide the content without a separate AJAX request. A Customizer preview that starts without an eligible gallery can load the assets when a partial replacement adds one. Preview click handling may still block interaction, so use the frontend for functional verification.

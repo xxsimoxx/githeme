@@ -38,6 +38,12 @@ Navigation does not depend on animation. The optional FX stylesheet removes butt
 
 The native slider uses Scroll Snap and horizontal scrolling without autoplay. JavaScript adds labeled buttons and adjusts visibility of focused images; reduced-motion settings make button-triggered movement immediate. Without scripts, links and native scrolling remain: Firefox may leave a focused image partly visible until the user scrolls. Offscreen images are not hidden from assistive technology.
 
+## Gallery lightbox
+
+Activate an eligible image link to open the named modal dialog. Previous and Next, or the horizontal arrow keys, move within the current gallery. In RTL the arrow directions reverse. The position is announced through a live status and the selected image reuses the thumbnail’s alternative text. Close the dialog with Escape, the Close button, or the backdrop. Focus returns to the opening link if it remains in the page.
+
+The viewer has no autoplay or image transitions. It uses the theme’s visible focus styles and supports reduced motion. Without JavaScript or native dialog support, eligible links still open their media files. Review alternative text, captions, and the contrast and keyboard behavior of any [custom content](configuration.md#custom-lightbox-content) on the frontend.
+
 ## Checks requiring human review
 
 - Activation, pages/posts, listings, search, 404 pages, and password-protected content.

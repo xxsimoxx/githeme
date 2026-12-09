@@ -38,6 +38,12 @@ Non sono necessarie animazioni per usare la navigazione. Il foglio opzionale FX 
 
 Lo slider nativo usa Scroll Snap e scorrimento orizzontale senza autoplay. Con JavaScript aggiunge pulsanti nominati e corregge la visibilità delle immagini focalizzate; il movimento ridotto rende immediati gli spostamenti dei pulsanti. Senza script restano link e scorrimento nativo: Firefox può lasciare un'immagine focalizzata parzialmente visibile finché l'utente non scorre. Le immagini fuori schermo non vengono nascoste alle tecnologie assistive.
 
+## Lightbox delle gallerie
+
+Attiva il link di un’immagine idonea per aprire il dialogo modale con un nome accessibile. Precedente e Successiva, oppure le frecce orizzontali, consentono di spostarsi nella galleria corrente. In RTL la direzione delle frecce si inverte. Lo stato della posizione viene annunciato tramite una live region e l’immagine selezionata riutilizza il testo alternativo della miniatura. Chiudi il dialogo con Esc, il pulsante di chiusura o un clic sullo sfondo. Il focus torna al link di apertura se è ancora nella pagina.
+
+Il visualizzatore non usa riproduzione automatica o transizioni tra immagini. Usa gli indicatori di focus del tema e rispetta la preferenza di movimento ridotto. Senza JavaScript o supporto per il dialogo nativo, i link idonei continuano ad aprire i file multimediali. Verifica sul frontend testi alternativi, didascalie, contrasto e uso da tastiera di eventuali [contenuti personalizzati](configuration.md#contenuto-personalizzato-del-lightbox).
+
 ## Verifiche che richiedono una persona
 
 - Attivazione, pagine/articoli, elenchi, ricerca, 404 e contenuti protetti da password.

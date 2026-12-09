@@ -154,3 +154,44 @@ Non viene aggiunto `front-page.php`: restano valide la gerarchia nativa e i temp
 Il [README](../../README.md) descrive i widget nativi GiTheme – Featured Posts e GiTheme – Gallery Slider, le modalità di selezione, gli archivi di categoria a 12 articoli per pagina e lo shortcode `[gallery layout="slider"]`. I widget riutilizzano card e gallerie esistenti, senza opzioni estetiche aggiuntive. Le righe Default di FX Builder possono usare `githeme-wide` per raggiungere `--width-layout`; non cambia la larghezza `--width-wide` né il rendering Full Width del plugin.
 
 “Hide page title” usa il post meta `_githeme_hide_page_title` soltanto sulle pagine. Non altera titolo salvato, document title o heading del contenuto; autosave e revisioni non riscrivono la preferenza. La tipografia editoriale responsive e i margini condivisi con il Classic Editor rispettano la dimensione base e la scala configurate, senza cambiare i livelli semantici.
+
+## Lightbox delle gallerie
+
+Attiva il visualizzatore per una singola galleria con `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. L’attributo `lightbox` è disattivato per impostazione predefinita e funziona sia con la griglia nativa sia con `layout="slider"`. Quando il lightbox è attivo e `link` è omesso, lo shortcode collega le immagini ai file multimediali. Anche `link="file"` funziona. I link espliciti alla pagina dell’allegato e `link="none"` mantengono il comportamento nativo. Il lightbox si applica ai soli link ai file di immagini che ClassicPress riesce a ricondurre a un allegato.
+
+Nel widget **GiTheme – Gallery Slider**, seleziona **Attiva lightbox** e inserisci, se necessario, un **Nome della galleria**. L’attributo `name` e il campo del widget forniscono lo stesso nome semantico alle integrazioni. I nomi possono essere omessi o ripetuti. Precedente e Successiva operano all’interno della galleria che ha aperto il visualizzatore.
+
+Il visualizzatore eredita automaticamente palette, tipografia e stili dei pulsanti di GiTheme. Il Customizer non ha impostazioni dedicate al lightbox. Durante la modifica, l’anteprima del Customizer può intercettare i clic sulla galleria o lasciare il visualizzatore non interattivo. Verifica apertura e navigazione sul frontend. Con JavaScript disattivato o senza supporto per il dialogo nativo, i link originali ai file restano disponibili.
+
+### Contenuto personalizzato del lightbox
+
+Il filtro pubblico viene eseguito lato server per ogni immagine idonea.
+
+```php
+apply_filters( 'githeme_lightbox_content', $content, $attachment_id, $gallery_name )
+```
+
+| Parametro | Significato |
+|---|---|
+| `$content` | Stringa HTML inizializzata con la didascalia dell’allegato o vuota se la didascalia manca. Restituisci una stringa HTML per integrare o sostituire il contenuto. |
+| `$attachment_id` | ID intero dell’allegato immagine. |
+| `$gallery_name` | Nome semantico sanitizzato proveniente dallo shortcode o dal widget, oppure stringa vuota se omesso. |
+
+GiTheme sanitizza il risultato con `wp_kses()` e un elenco esplicito di elementi e attributi ammessi. Sono consentiti paragrafi, titoli da `h2` a `h4`, enfasi nel testo, elenchi, citazioni, link e pulsanti. Gli elementi ammessi possono avere classi CSS. I link possono includere `href` e `download`. Script, gestori di eventi e stili inline, moduli, immagini e contenuti incorporati vengono rimossi, così come gli schemi URL non sicuri. Un risultato diverso da una stringa lascia vuota l’area del contenuto. Per scaricare un file, usa un link con l’attributo `download`. Il browser e il server determinano comunque se scaricare o aprire il file.
+
+L’esempio aggiunge un link di download a una galleria identificata dal nome. Inseriscilo in un plugin del sito o in un tema child.
+
+```php
+add_filter( 'githeme_lightbox_content', static function ( $content, $attachment_id, $gallery_name ) {
+	if ( 'my-gallery' !== $gallery_name ) {
+		return $content;
+	}
+	$url = wp_get_attachment_url( $attachment_id );
+	if ( ! $url ) {
+		return $content;
+	}
+	return $content . '<p><a href="' . esc_url( $url ) . '" download>Scarica immagine</a></p>';
+}, 10, 3 );
+```
+
+Vedi [Architettura](architecture.md#lightbox-delle-gallerie) e [Accessibilità](accessibility.md#lightbox-delle-gallerie) per i dettagli sul rendering e sull’interazione.

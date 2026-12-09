@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: GiTheme 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-03 15:45+0100\n"
+"PO-Revision-Date: 2026-12-09 16:14+0100\n"
 "Last-Translator: GiTheme contributors\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -82,7 +82,7 @@ msgid "Post cards selected by date, category, or an ordered list of IDs."
 msgstr "Schede di articoli selezionati per data, categoria o elenco ordinato di ID."
 
 #: inc/class-githeme-featured-posts-widget.php:108
-#: inc/class-githeme-gallery-slider-widget.php:66
+#: inc/class-githeme-gallery-slider-widget.php:74
 msgid "Title (optional)"
 msgstr "Titolo (facoltativo)"
 
@@ -130,13 +130,21 @@ msgstr "GiTheme – Galleria a scorrimento"
 msgid "A native gallery slider using an ordered list of image attachment IDs."
 msgstr "Una galleria nativa a scorrimento basata su un elenco ordinato di ID degli allegati immagine."
 
-#: inc/class-githeme-gallery-slider-widget.php:68
+#: inc/class-githeme-gallery-slider-widget.php:76
 msgid "Image attachment IDs"
 msgstr "ID degli allegati immagine"
 
-#: inc/class-githeme-gallery-slider-widget.php:70
+#: inc/class-githeme-gallery-slider-widget.php:78
 msgid "Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery."
 msgstr "ID degli allegati separati da virgole, visualizzati nell’ordine indicato. Gli allegati mancanti, eliminati o diversi dalle immagini vengono ignorati. Con una sola immagine la galleria rimane statica."
+
+#: inc/class-githeme-gallery-slider-widget.php:80
+msgid "Enable lightbox"
+msgstr "Attiva lightbox"
+
+#: inc/class-githeme-gallery-slider-widget.php:81
+msgid "Gallery name (optional)"
+msgstr "Nome della galleria (facoltativo)"
 
 #: inc/customizer.php:21
 msgid "Enter a hexadecimal color such as #14569a."
@@ -363,17 +371,31 @@ msgstr "%1$s:1 · minimo %2$s:1"
 msgid "%1$s on %2$s"
 msgstr "%1$s su %2$s"
 
-#: inc/gallery.php:113
+#: inc/gallery.php:157 inc/lightbox.php:18
 msgid "Previous image"
 msgstr "Immagine precedente"
 
-#: inc/gallery.php:114
+#: inc/gallery.php:158 inc/lightbox.php:19
 msgid "Next image"
 msgstr "Immagine successiva"
 
-#: inc/gallery.php:124
+#: inc/gallery.php:168
 msgid "Scrollable image gallery"
 msgstr "Galleria di immagini a scorrimento"
+
+#: inc/lightbox.php:16
+msgid "Image viewer"
+msgstr "Visualizzatore di immagini"
+
+#: inc/lightbox.php:17
+msgid "Close image viewer"
+msgstr "Chiudi il visualizzatore di immagini"
+
+#. translators: %1$s: current image number; %2$s: total images in the gallery.
+#: inc/lightbox.php:21
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr "Immagine %1$s di %2$s"
 
 #: inc/page-title.php:13
 msgid "Page title"

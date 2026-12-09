@@ -141,3 +141,44 @@ No `front-page.php` is added: native hierarchy and assigned page templates using
 The [README](../README.md) describes the native GiTheme – Featured Posts and GiTheme – Gallery Slider widgets, selection modes, category archives with 12 posts per page, and `[gallery layout="slider"]` shortcode. Widgets reuse existing cards and galleries without additional visual options. FX Builder Default rows can use `githeme-wide` to reach `--width-layout`; this does not change `--width-wide` or the plugin's Full Width rendering.
 
 “Hide page title” uses the `_githeme_hide_page_title` post meta only for pages. It does not change the saved title, document title, or content headings; autosaves and revisions do not rewrite the preference. Responsive editorial typography and margins shared with the Classic Editor respect configured base size and scale without changing semantic heading levels.
+
+## Gallery lightbox
+
+Enable the image viewer per gallery with `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. The `lightbox` attribute defaults to off and works with the native grid or `layout="slider"`. With the lightbox enabled and `link` omitted, the shortcode links images to their media files. An explicit `link="file"` also works. Explicit attachment-page links and `link="none"` keep their native behavior. Only image attachment file links that ClassicPress can resolve are enhanced.
+
+In **GiTheme – Gallery Slider**, select **Enable lightbox** and optionally enter a **Gallery name**. The `name` attribute and the widget field supply the same semantic label to integrations. Names can be omitted or repeated. Previous and Next stay within the gallery that opened the viewer.
+
+The viewer inherits GiTheme’s palette, typography, and button styling automatically. The Customizer has no separate lightbox settings. The Customizer preview may suppress gallery clicks or leave the viewer non-interactive during editing. Check opening and navigation on the frontend. With JavaScript disabled or without native dialog support, the original media links remain available.
+
+### Custom lightbox content
+
+The public filter runs on the server for each eligible image.
+
+```php
+apply_filters( 'githeme_lightbox_content', $content, $attachment_id, $gallery_name )
+```
+
+| Parameter | Meaning |
+|---|---|
+| `$content` | HTML string initialized with the attachment caption, or an empty string when there is no caption. Return an HTML string to append or replace the content. |
+| `$attachment_id` | Integer ID of the image attachment. |
+| `$gallery_name` | Sanitized semantic name from the shortcode or widget, or an empty string if omitted. |
+
+GiTheme sanitizes the result with `wp_kses()` and an explicit allowlist. It permits paragraphs, headings from `h2` to `h4`, inline emphasis, lists, quotations, links and buttons. Classes are allowed on permitted elements. Links may include `href` and `download`. Scripts, inline event handlers and styles, forms, images, and embeds are stripped, and unsafe URL schemes are removed. A non-string result leaves the content area empty. For a file download, use a link with the `download` attribute. The browser and the server still determine whether the file downloads or opens.
+
+This example appends a download link to a named gallery. Add it in a site plugin or child theme.
+
+```php
+add_filter( 'githeme_lightbox_content', static function ( $content, $attachment_id, $gallery_name ) {
+	if ( 'my-gallery' !== $gallery_name ) {
+		return $content;
+	}
+	$url = wp_get_attachment_url( $attachment_id );
+	if ( ! $url ) {
+		return $content;
+	}
+	return $content . '<p><a href="' . esc_url( $url ) . '" download>Download image</a></p>';
+}, 10, 3 );
+```
+
+See [Architecture](architecture.md#gallery-lightbox) and [Accessibility](accessibility.md#gallery-lightbox) for rendering and interaction details.

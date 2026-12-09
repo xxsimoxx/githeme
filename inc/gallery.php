@@ -17,8 +17,17 @@ function githeme_gallery_slider_default_size( $out, $pairs, $attributes ) {
 // Ordinary plugin filters at priority 10 retain the final choice.
 add_filter( 'shortcode_atts_gallery', 'githeme_gallery_slider_default_size', 0, 3 );
 
+/** An opted-in gallery defaults to media files when no link mode was supplied. */
+function githeme_gallery_lightbox_default_link( $out, $pairs, $attributes ) {
+	if ( ! is_feed() && githeme_lightbox_enabled( $attributes['lightbox'] ?? false ) && ! array_key_exists( 'link', $attributes ) && '' === ( $out['link'] ?? null ) ) {
+		$out['link'] = 'file';
+	}
+	return $out;
+}
+add_filter( 'shortcode_atts_gallery', 'githeme_gallery_lightbox_default_link', 0, 3 );
+
 /** Inspect a native-shaped gallery without serializing or repairing its output. */
-function githeme_gallery_item_count( $html, &$dimensions = null ) {
+function githeme_gallery_item_count( $html, &$dimensions = null, ?array &$media_links = null ) {
 	$dimensions = null;
 	if ( ! class_exists( 'DOMDocument' ) ) {
 		return 0;
@@ -82,6 +91,16 @@ function githeme_gallery_item_count( $html, &$dimensions = null ) {
 			return 0;
 		}
 		$image = $icon->getElementsByTagName( 'img' )->item( 0 );
+		if ( null !== $media_links ) {
+			for ( $link = $image->parentNode; $link !== $icon; $link = $link->parentNode ) {
+				if ( $link instanceof DOMElement && 'a' === $link->tagName ) {
+					if ( ! $link->hasAttribute( 'download' ) && in_array( $link->getAttribute( 'target' ), array( '', '_self' ), true ) ) {
+						$media_links[] = $link->getAttribute( 'href' );
+					}
+					break;
+				}
+			}
+		}
 		$width = $image->getAttribute( 'width' );
 		$height = $image->getAttribute( 'height' );
 		if ( preg_match( '/^[1-9][0-9]{0,6}$/', $width ) && preg_match( '/^[1-9][0-9]{0,6}$/', $height ) ) {
@@ -98,14 +117,39 @@ function githeme_gallery_item_count( $html, &$dimensions = null ) {
 	return $count;
 }
 
-/** Add only an accessible scrollport around recognizable, explicitly opted-in HTML. */
+/** Enhance recognizable opt-in galleries without rewriting the native fragment. */
 function githeme_gallery_slider( $output, $tag, $attributes ) {
-	if ( 'gallery' !== $tag || ! is_array( $attributes ) || 'slider' !== ( $attributes['layout'] ?? null ) || ! is_string( $output ) || '' === trim( $output ) || is_feed() ) {
+	if ( 'gallery' !== $tag || ! is_array( $attributes ) || ! is_string( $output ) || '' === trim( $output ) || is_feed() ) {
 		return $output;
 	}
-	if ( githeme_gallery_item_count( $output, $dimensions ) < 2 ) {
+	$slider   = 'slider' === ( $attributes['layout'] ?? null );
+	$lightbox = githeme_lightbox_enabled( $attributes['lightbox'] ?? false )
+		&& ( ! array_key_exists( 'link', $attributes ) || 'file' === $attributes['link'] );
+	if ( ! $slider && ! $lightbox ) {
 		return $output;
 	}
+	$links = $lightbox ? array() : null;
+	$count = githeme_gallery_item_count( $output, $dimensions, $links );
+	if ( $slider && $count >= 2 ) {
+		$output = githeme_gallery_slider_wrap( $output, $dimensions );
+	}
+	if ( $lightbox && $count && $links ) {
+		$attachments = array();
+		foreach ( array_unique( $links ) as $href ) {
+			$id = $href ? attachment_url_to_postid( $href ) : 0;
+			if ( $id && wp_attachment_is_image( $id ) && $href === esc_url_raw( wp_get_attachment_url( $id ) ) ) {
+				$attachments[ $href ] = $id;
+			}
+		}
+		$name = is_string( $attributes['name'] ?? null ) ? html_entity_decode( $attributes['name'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+		$output = githeme_lightbox_wrap( $output, $attachments, $name );
+	}
+	return $output;
+}
+add_filter( 'do_shortcode_tag', 'githeme_gallery_slider', 10, 3 );
+
+/** Add an accessible scrollport around the original gallery fragment. */
+function githeme_gallery_slider_wrap( $output, $dimensions ) {
 	// Rendering may happen in content or widgets, after wp_enqueue_scripts.
 	wp_enqueue_script( 'githeme-gallery-slider', get_template_directory_uri() . '/assets/js/gallery-slider.js', array(), wp_get_theme( get_template() )->get( 'Version' ), true );
 	if ( ! wp_scripts()->get_data( 'githeme-gallery-slider', 'data' ) ) {
@@ -123,4 +167,3 @@ function githeme_gallery_slider( $output, $tag, $attributes ) {
 	$id = wp_unique_id( 'githeme-gallery-slider-' );
 	return '<div class="githeme-gallery-slider"' . $presentation . '><div id="' . esc_attr( $id ) . '" class="githeme-gallery-slider__viewport" role="group" aria-label="' . esc_attr__( 'Scrollable image gallery', 'githeme' ) . '" tabindex="0">' . $output . '</div></div>';
 }
-add_filter( 'do_shortcode_tag', 'githeme_gallery_slider', 10, 3 );

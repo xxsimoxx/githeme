@@ -27,6 +27,8 @@ class Githeme_Gallery_Slider_Widget extends WP_Widget {
 		return array(
 			'title' => is_scalar( $instance['title'] ?? null ) ? sanitize_text_field( (string) $instance['title'] ) : '',
 			'ids' => implode( ',', array_unique( $ids ) ),
+			'lightbox' => githeme_lightbox_enabled( $instance['lightbox'] ?? false ),
+			'name' => is_string( $instance['name'] ?? null ) ? sanitize_text_field( $instance['name'] ) : '',
 		);
 	}
 
@@ -47,7 +49,13 @@ class Githeme_Gallery_Slider_Widget extends WP_Widget {
 			return;
 		}
 		// Use the complete shortcode pipeline, including the existing do_shortcode_tag enhancement.
-		$html = do_shortcode( '[gallery layout="slider" ids="' . implode( ',', $ids ) . '"]' );
+		$options = '';
+		if ( $instance['lightbox'] ) {
+			// Encode shortcode delimiters and backslashes as well as HTML metacharacters.
+			$name = strtr( htmlspecialchars( $instance['name'], ENT_QUOTES, 'UTF-8' ), array( '[' => '&#91;', ']' => '&#93;', '\\' => '&#92;' ) );
+			$options = ' lightbox="true" name="' . $name . '"';
+		}
+		$html = do_shortcode( '[gallery layout="slider" ids="' . implode( ',', $ids ) . '"' . $options . ']' );
 		if ( '' === trim( $html ) ) {
 			return;
 		}
@@ -68,6 +76,10 @@ class Githeme_Gallery_Slider_Widget extends WP_Widget {
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'ids' ) ); ?>"><?php esc_html_e( 'Image attachment IDs', 'githeme' ); ?></label>
 		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'ids' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'ids' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['ids'] ); ?>" aria-describedby="<?php echo esc_attr( $this->get_field_id( 'ids-help' ) ); ?>">
 		<small id="<?php echo esc_attr( $this->get_field_id( 'ids-help' ) ); ?>"><?php esc_html_e( 'Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery.', 'githeme' ); ?></small></p>
+		<p><input id="<?php echo esc_attr( $this->get_field_id( 'lightbox' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'lightbox' ) ); ?>" type="checkbox" value="1" <?php checked( $instance['lightbox'] ); ?>>
+		<label for="<?php echo esc_attr( $this->get_field_id( 'lightbox' ) ); ?>"><?php esc_html_e( 'Enable lightbox', 'githeme' ); ?></label></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'name' ) ); ?>"><?php esc_html_e( 'Gallery name (optional)', 'githeme' ); ?></label>
+		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'name' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'name' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['name'] ); ?>"></p>
 		<?php
 	}
 }
