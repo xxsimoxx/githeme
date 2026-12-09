@@ -12,6 +12,7 @@
 - **Progressive enhancement.** Navigation remains usable when JavaScript is disabled; scripts enhance behavior rather than provide the only route to content.
 - **Native customization.** Adjust colors, typography, layout widths, header arrangement, logo presentation, and header/footer backgrounds through the ClassicPress Customizer.
 - **ClassicPress-first architecture.** Traditional PHP templates, the classic editor, native menus, comments, and widget areas; no built-in page builder or block-editor dependency.
+- **Native gallery enhancements.** Opt-in horizontal sliders and an image lightbox, with no gallery plugin required.
 - **Optional plugin styling.** When FX Shortcodes is active, selected components inherit the theme’s visual language without changing the plugin’s rendering or overriding explicit shortcode styling.
 
 ## Customize your site
@@ -116,9 +117,25 @@ Add **GiTheme – Gallery Slider** through **Appearance → Widgets**, then ente
 
 The widget renders the same native `[gallery layout="slider"]` shortcode described above: large images by default, shared responsive layout, keyboard enhancement, previous/next controls, reduced-motion support, and native scrolling without JavaScript. Missing, deleted, duplicate, and non-image IDs are skipped. Empty selections produce no widget output; a single valid image stays a static native gallery. Slider JavaScript is enqueued only when the existing renderer enhances a gallery, once per page even with multiple widgets. Native Gallery widgets and ordinary gallery shortcodes remain unchanged.
 
+Select **Enable lightbox** to open images in the [gallery lightbox](#gallery-lightbox). Enter an optional **Gallery name** if an integration needs to identify the gallery by name.
+
+## Gallery lightbox
+
+Add `lightbox="true"` to a native gallery shortcode in the classic editor or a **Text** widget. The option works with both the standard grid and `layout="slider"`:
+
+```text
+[gallery ids="12,34,56" lightbox="true" name="my-gallery"]
+```
+
+The lightbox is off by default. When enabled without a `link` attribute, the gallery links to the media files. Explicit attachment-page links and `link="none"` keep their native behavior. The optional `name` is available to integrations; navigation stays within the gallery that opened the viewer.
+
+The viewer inherits the theme’s palette, typography, and button styling. Use the labeled buttons or horizontal arrow keys to browse images, and Escape or the Close button to dismiss the viewer and return focus to the opening link. The lightbox loads its assets only when needed and requests each full-size image when shown. Without JavaScript or native dialog support, the original media links remain usable.
+
+The public `githeme_lightbox_content` filter can replace or extend the caption with sanitized HTML, such as a download link. See the [Gallery lightbox configuration guide](https://github.com/xxsimoxx/githeme/blob/main/docs/configuration.md#gallery-lightbox) for shortcode options and a filter example.
+
 ## Compatibility and accessibility
 
-Minimum requirements: **ClassicPress 2.7** and **PHP 8.2**. Gallery slider enhancement additionally needs PHP’s DOM extension; without it, galleries retain native rendering.
+Minimum requirements: **ClassicPress 2.7** and **PHP 8.2**. The gallery slider and lightbox enhancements additionally need PHP’s DOM extension; without it, galleries retain native rendering. Check lightbox interaction on the frontend, since the Customizer preview may intercept gallery clicks.
 
 Development and regression testing have been carried out with **PHP 8.2** and a **ClassicPress 2.7.4+dev** checkout containing the Customizer changes intended for ClassicPress 2.8. These describe the automated test environment, not a complete compatibility matrix. The maintainer also manually verified Customizer controls on ClassicPress 2.7; this is separate from automated coverage and does not imply that every feature was tested on that version.
 
