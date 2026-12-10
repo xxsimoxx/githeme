@@ -142,6 +142,21 @@ The [README](../README.md) describes the native GiTheme – Featured Posts and G
 
 “Hide page title” uses the `_githeme_hide_page_title` post meta only for pages. It does not change the saved title, document title, or content headings; autosaves and revisions do not rewrite the preference. Responsive editorial typography and margins shared with the Classic Editor respect configured base size and scale without changing semantic heading levels.
 
+## Gallery Slider widget
+
+Set **Selection** in **GiTheme – Gallery Slider** from Widgets or the Customizer.
+
+| Mode | Settings and behavior |
+|---|---|
+| **Manual image attachment IDs** | Enter comma-separated IDs in the order you want them shown. Duplicate, missing, deleted, and non-image attachments are skipped. |
+| **Images from a category** | Select a **Media category** from the ClassicPress media library. The widget includes all eligible image attachments from that category and its subcategories. Adding or removing images updates the gallery automatically. |
+
+Category mode offers **Title ascending** (default), **Title descending**, **Date ascending**, and **Date descending**. Equal titles or dates are ordered by ascending attachment ID.
+
+Existing widgets and unrecognized selection modes use manual mode with their saved IDs. No migration is required. Switching modes retains the values of hidden fields, and **Gallery name** is shown only when **Enable lightbox** is checked.
+
+An empty or deleted selection produces no widget output. This also applies when category mode is selected but ClassicPress’s Media categories are unavailable. Manual mode remains available. A single eligible image stays a static gallery and can still use the lightbox. These settings apply to the widget. The gallery shortcode retains its existing attributes.
+
 ## Gallery lightbox
 
 Enable the image viewer per gallery with `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. The `lightbox` attribute defaults to off and works with the native grid or `layout="slider"`. With the lightbox enabled and `link` omitted, the shortcode links images to their media files. An explicit `link="file"` also works. Explicit attachment-page links and `link="none"` keep their native behavior. Only image attachment file links that ClassicPress can resolve are enhanced.

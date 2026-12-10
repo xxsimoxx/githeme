@@ -18,6 +18,7 @@ Tema classico PHP per ClassicPress, senza framework, build obbligatoria, Gutenbe
 | `template-parts/content-category-card.php` | Card condivise fra archivi e Featured Posts. |
 | `inc/page-title.php` | Meta box e preferenza del titolo delle sole pagine. |
 | `inc/class-githeme-*-widget.php` | Widget nativi Featured Posts e Gallery Slider. |
+| `inc/gallery-selection.php` | Selezione condivisa degli allegati per i renderer delle gallerie. |
 | `header.php`, `footer.php` | Header/footer condivisi e inserimento condizionale delle aree homepage. |
 | `page.php`, `single.php` | Rendering dei contenuti singoli tramite `template-parts/content-singular.php`. |
 | `index.php`, `404.php`, `comments.php` | Elenchi, archivi/ricerca, pagina mancante e commenti. |
@@ -88,6 +89,12 @@ Il codice è GPL-3.0-or-later, come indicato in [LICENSE](../../LICENSE). I font
 Featured Posts usa lo stesso template e gli stessi stili delle categorie; soltanto query, ID e livello del titolo della card dipendono dal contesto. Gallery Slider invoca una volta il normale shortcode gallery, senza una seconda implementazione. Il filtro `shortcode_atts_gallery` fornisce `large` solo agli slider privi di `size`; `do_shortcode_tag` conserva l'HTML nativo e lo avvolge soltanto se riconoscibile. In assenza di DOM o con output incompatibile resta il rendering nativo.
 
 La tipografia editoriale ha un blocco CSS condiviso fra frontend ed editor, con breakpoint a 48rem e valori derivati dalle variabili esistenti; titoli di widget e componenti mantengono le proprie regole. `githeme-wide` amplia solo i contenitori con righe Default esplicitamente abilitate e conserva la larghezza editoriale delle altre righe. Non vengono introdotte API JavaScript del Customizer o dipendenze dai plugin.
+
+## Selezione degli allegati della galleria
+
+`githeme_gallery_attachment_ids( array $settings )` in `inc/gallery-selection.php` restituisce un elenco ordinato di ID degli allegati immagine. Accetta `mode`, `ids`, `category` e `order`. La modalità manuale rispetta l’ordine degli ID forniti. La modalità categoria interroga la tassonomia gerarchica `media_category` di ClassicPress includendo le sottocategorie. La query restituisce tutti i risultati e usa l’ID crescente dell’allegato per risolvere le parità. Se la tassonomia non è disponibile o il termine non è valido, in modalità categoria il resolver restituisce un elenco vuoto.
+
+Gallery Slider passa gli ID al percorso esistente dello shortcode. Una futura Masonry Gallery potrà riutilizzare il resolver con il proprio renderer. La visibilità dei campi è gestita dai form generati lato server e da uno script caricato solo nella schermata Widget e nel pannello del Customizer. Vedi [Widget Galleria a scorrimento](configuration.md#widget-galleria-a-scorrimento) per le impostazioni e i valori predefiniti.
 
 ## Lightbox delle gallerie
 

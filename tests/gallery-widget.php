@@ -16,7 +16,7 @@ try{
  $check('githeme-gallery-slider'!==$widget->id_base,'Native sidebar instance IDs use a prefix distinct from slider viewport IDs');
  $check(isset($GLOBALS['wp_widget_factory']->widgets['Githeme_Featured_Posts_Widget'],$GLOBALS['wp_widget_factory']->widgets['WP_Widget_Media_Gallery']),'Featured Posts and native Gallery remain registered');
  $widget->get_settings();$check($state()===$initial,'Registration/settings read does not initialize or change options');
- $check(array('title'=>'','ids'=>'','lightbox'=>false,'name'=>'')===$widget::settings(null),'Empty defaults');
+ $check(array('title'=>'','lightbox'=>false,'name'=>'','mode'=>'manual','ids'=>'','category'=>0,'order'=>'title_asc')===$widget::settings(null),'Empty defaults');
  $clean=$widget->update(array('title'=>'<b>A & B</b>','ids'=>' 0012,0,-9,13,12,14x,<b>15</b>,99999999999999999999999'),array());
  $check('A & B'===$clean['title']&&'12,13'===$clean['ids'],'Canonical ordered IDs and sanitized title');
  $check($clean===unserialize(serialize($clean),array('allowed_classes'=>false)),'Settings survive native serialized-option format');

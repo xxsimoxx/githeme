@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: GiTheme 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-09 16:14+0100\n"
+"PO-Revision-Date: 2026-12-10 11:52+0100\n"
 "Last-Translator: GiTheme contributors\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -82,11 +82,12 @@ msgid "Post cards selected by date, category, or an ordered list of IDs."
 msgstr "Beitragskarten, ausgewählt nach Datum, Kategorie oder einer geordneten Liste von IDs."
 
 #: inc/class-githeme-featured-posts-widget.php:108
-#: inc/class-githeme-gallery-slider-widget.php:74
+#: inc/class-githeme-gallery-slider-widget.php:60
 msgid "Title (optional)"
 msgstr "Titel (optional)"
 
 #: inc/class-githeme-featured-posts-widget.php:110
+#: inc/class-githeme-gallery-slider-widget.php:62
 msgid "Selection"
 msgstr "Auswahl"
 
@@ -107,6 +108,7 @@ msgid "Category (category mode)"
 msgstr "Kategorie (Kategoriemodus)"
 
 #: inc/class-githeme-featured-posts-widget.php:117
+#: inc/class-githeme-gallery-slider-widget.php:74
 msgid "Select a category"
 msgstr "Kategorie auswählen"
 
@@ -127,22 +129,58 @@ msgid "GiTheme – Gallery Slider"
 msgstr "GiTheme – Bilder-Slider"
 
 #: inc/class-githeme-gallery-slider-widget.php:8
-msgid "A native gallery slider using an ordered list of image attachment IDs."
-msgstr "Ein nativer Galerie-Slider mit einer geordneten Liste von Bild-Anhangs-IDs."
+msgid "A native gallery slider with images selected by category or attachment IDs."
+msgstr "Ein nativer Galerie-Slider mit Bildern nach Kategorie oder Anhangs-ID."
 
-#: inc/class-githeme-gallery-slider-widget.php:76
+#: inc/class-githeme-gallery-slider-widget.php:64
+msgid "Manual image attachment IDs"
+msgstr "Bildanhangs-IDs manuell eingeben"
+
+#: inc/class-githeme-gallery-slider-widget.php:64
+msgid "Images from a category"
+msgstr "Bilder aus einer Kategorie"
+
+#: inc/class-githeme-gallery-slider-widget.php:68
 msgid "Image attachment IDs"
 msgstr "Bild-Anhangs-IDs"
 
-#: inc/class-githeme-gallery-slider-widget.php:78
+#: inc/class-githeme-gallery-slider-widget.php:70
 msgid "Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery."
 msgstr "Kommagetrennte Anhangs-IDs, angezeigt in dieser Reihenfolge. Fehlende und gelöschte Anhänge sowie Anhänge, die keine Bilder sind, werden übersprungen. Bei einem einzelnen Bild bleibt die Galerie statisch."
 
-#: inc/class-githeme-gallery-slider-widget.php:80
+#: inc/class-githeme-gallery-slider-widget.php:73
+msgid "Media category"
+msgstr "Medienkategorie"
+
+#: inc/class-githeme-gallery-slider-widget.php:76
+msgid "Media categories are unavailable."
+msgstr "Medienkategorien sind nicht verfügbar."
+
+#: inc/class-githeme-gallery-slider-widget.php:79
+msgid "Image order"
+msgstr "Bildreihenfolge"
+
+#: inc/class-githeme-gallery-slider-widget.php:81
+msgid "Title ascending"
+msgstr "Titel aufsteigend"
+
+#: inc/class-githeme-gallery-slider-widget.php:81
+msgid "Title descending"
+msgstr "Titel absteigend"
+
+#: inc/class-githeme-gallery-slider-widget.php:81
+msgid "Date ascending"
+msgstr "Datum aufsteigend"
+
+#: inc/class-githeme-gallery-slider-widget.php:81
+msgid "Date descending"
+msgstr "Datum absteigend"
+
+#: inc/class-githeme-gallery-slider-widget.php:87
 msgid "Enable lightbox"
 msgstr "Lightbox aktivieren"
 
-#: inc/class-githeme-gallery-slider-widget.php:81
+#: inc/class-githeme-gallery-slider-widget.php:88
 msgid "Gallery name (optional)"
 msgstr "Galeriename (optional)"
 

@@ -18,6 +18,7 @@ A classic PHP theme for ClassicPress, without a framework, mandatory build step,
 | `template-parts/content-category-card.php` | Cards shared by archives and Featured Posts. |
 | `inc/page-title.php` | Page-only meta box and title preference. |
 | `inc/class-githeme-*-widget.php` | Native Featured Posts and Gallery Slider widgets. |
+| `inc/gallery-selection.php` | Shared attachment selection for gallery renderers. |
 | `header.php`, `footer.php` | Shared header/footer and conditional homepage widget areas. |
 | `page.php`, `single.php` | Singular content through `template-parts/content-singular.php`. |
 | `index.php`, `404.php`, `comments.php` | Listings, archives/search, missing page, and comments. |
@@ -84,6 +85,12 @@ Code is GPL-3.0-or-later, as stated in [LICENSE](../LICENSE). Fonts retain SIL O
 Featured Posts uses the same template and styles as categories; only the query, IDs, and card heading level depend on context. Gallery Slider invokes the normal gallery shortcode once, without a second implementation. The `shortcode_atts_gallery` filter supplies `large` only to sliders without a `size`; `do_shortcode_tag` preserves native HTML and wraps it only when recognizable. Without DOM or with incompatible output, native rendering remains.
 
 Editorial typography shares a CSS block between frontend and editor, with a 48rem breakpoint and values derived from existing variables; widget and component headings retain their own rules. `githeme-wide` expands only containers with explicitly enabled Default rows and preserves the editorial width of other rows. No new Customizer JavaScript APIs or plugin dependencies are introduced.
+
+## Gallery attachment selection
+
+`githeme_gallery_attachment_ids( array $settings )` in `inc/gallery-selection.php` returns ordered image attachment IDs. It accepts `mode`, `ids`, `category`, and `order`. Manual mode preserves the supplied ID order. Category mode queries the hierarchical ClassicPress `media_category` taxonomy with descendants included. The query has no result limit and uses ascending attachment IDs to break ties. If the taxonomy is unavailable or the term is invalid, the resolver returns an empty list in category mode.
+
+Gallery Slider passes the IDs to the existing shortcode pipeline. A future Masonry Gallery can reuse the resolver with its own renderer. Form visibility is handled separately by server-rendered fields and an admin-only script for Widgets and the Customizer controls. See [Gallery Slider widget](configuration.md#gallery-slider-widget) for the available settings and defaults.
 
 ## Gallery lightbox
 

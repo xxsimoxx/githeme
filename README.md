@@ -113,11 +113,16 @@ Slider enhancement requires PHP’s DOM extension and recognizable native galler
 
 ## Gallery Slider widget
 
-Add **GiTheme – Gallery Slider** through **Appearance → Widgets**, then enter an optional title and comma-separated **image attachment IDs** in the desired order. It works in any registered widget area without requiring a builder plugin and can be used alongside FX Builder Widgets.
+Add **GiTheme – Gallery Slider** through **Appearance → Widgets**, enter an optional title, and choose a selection mode. It works in any registered widget area without requiring a builder plugin and can be used alongside FX Builder Widgets.
 
-The widget renders the same native `[gallery layout="slider"]` shortcode described above: large images by default, shared responsive layout, keyboard enhancement, previous/next controls, reduced-motion support, and native scrolling without JavaScript. Missing, deleted, duplicate, and non-image IDs are skipped. Empty selections produce no widget output; a single valid image stays a static native gallery. Slider JavaScript is enqueued only when the existing renderer enhances a gallery, once per page even with multiple widgets. Native Gallery widgets and ordinary gallery shortcodes remain unchanged.
+- **Manual image attachment IDs** (default) uses comma-separated IDs in the order entered. Existing widgets keep their saved IDs and settings.
+- **Images from a category** includes images from the selected Media category and its subcategories. Sort by title or date in either direction. The default is **Title ascending**. The gallery updates as images are added to or removed from the category.
+
+The widget uses the native `[gallery layout="slider"]` shortcode described above. Empty selections produce no widget output, including when a selected Media category is missing or Media categories are unavailable. Manual selection remains available. A single valid image stays a static native gallery.
 
 Select **Enable lightbox** to open images in the [gallery lightbox](#gallery-lightbox). Enter an optional **Gallery name** if an integration needs to identify the gallery by name.
+
+See the [Gallery Slider widget configuration guide](https://github.com/xxsimoxx/githeme/blob/main/docs/configuration.md#gallery-slider-widget) for selection and ordering details.
 
 ## Gallery lightbox
 

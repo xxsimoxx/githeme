@@ -155,6 +155,21 @@ Il [README](../../README.md) descrive i widget nativi GiTheme – Featured Posts
 
 “Hide page title” usa il post meta `_githeme_hide_page_title` soltanto sulle pagine. Non altera titolo salvato, document title o heading del contenuto; autosave e revisioni non riscrivono la preferenza. La tipografia editoriale responsive e i margini condivisi con il Classic Editor rispettano la dimensione base e la scala configurate, senza cambiare i livelli semantici.
 
+## Widget Galleria a scorrimento
+
+Imposta **Selezione** nel widget **GiTheme – Galleria a scorrimento** dalla schermata Widget o dal Customizer.
+
+| Modalità | Impostazioni e comportamento |
+|---|---|
+| **ID degli allegati immagine (manuale)** | Inserisci gli ID separati da virgole nell’ordine desiderato. Gli allegati duplicati, mancanti, eliminati o diversi dalle immagini vengono ignorati. |
+| **Immagini di una categoria** | Seleziona una **Categoria media** della libreria di ClassicPress. Il widget include tutti gli allegati immagine idonei della categoria e delle sue sottocategorie. La galleria si aggiorna automaticamente quando si aggiungono o si rimuovono immagini. |
+
+In modalità categoria puoi scegliere **Titolo crescente** (predefinito), **Titolo decrescente**, **Data crescente** e **Data decrescente**. A parità di titolo o di data, gli allegati sono ordinati per ID crescente.
+
+I widget esistenti e quelli con una modalità non riconosciuta usano la modalità manuale con gli ID già salvati. Non serve alcuna migrazione. Cambiando modalità, i campi nascosti conservano i valori. Il **Nome della galleria** compare solo quando **Attiva lightbox** è selezionato.
+
+Una selezione vuota o una categoria eliminata non produce output. Lo stesso vale se è selezionata la modalità categoria ma le categorie media di ClassicPress non sono disponibili. La modalità manuale resta disponibile. Una sola immagine idonea rimane una galleria statica e può comunque usare il lightbox. Queste impostazioni si applicano al widget. Gli attributi dello shortcode gallery restano invariati.
+
 ## Lightbox delle gallerie
 
 Attiva il visualizzatore per una singola galleria con `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. L’attributo `lightbox` è disattivato per impostazione predefinita e funziona sia con la griglia nativa sia con `layout="slider"`. Quando il lightbox è attivo e `link` è omesso, lo shortcode collega le immagini ai file multimediali. Anche `link="file"` funziona. I link espliciti alla pagina dell’allegato e `link="none"` mantengono il comportamento nativo. Il lightbox si applica ai soli link ai file di immagini che ClassicPress riesce a ricondurre a un allegato.
