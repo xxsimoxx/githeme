@@ -31,6 +31,7 @@ function githeme_gallery_attachment_ids( array $settings ) {
 			return array();
 		}
 		list( $field, $direction ) = explode( '_', $settings['order'] );
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Required for native hierarchical media category selection.
 		$query = new WP_Query( array(
 			'post_type'      => 'attachment',
 			'post_status'    => $statuses,
