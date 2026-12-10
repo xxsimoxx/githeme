@@ -72,8 +72,12 @@ $thumbnail = static function ( $attr ) use ( $thumb ) {
 	return $attr;
 };
 add_filter( 'wp_get_attachment_image_attributes', $thumbnail );
-$first = $gallery( 'lightbox="true" name="shared"', array_slice( $ids, 0, 2 ) );
-$second = $gallery( 'lightbox="true" name="shared" link="file"', array_slice( $ids, 1 ) );
+$layout = in_array( 'masonry', $args ?? array(), true ) ? ' layout="masonry"' : '';
+$first = $gallery( 'lightbox="true" name="shared"' . $layout, array_slice( $ids, 0, 2 ) );
+$second = $gallery( 'lightbox="true" name="shared" link="file"' . $layout, array_slice( $ids, 1 ) );
+if ( $layout ) {
+	$check( str_contains( $first, 'class="githeme-gallery-masonry"' ) && str_contains( $second, 'class="githeme-gallery-masonry"' ), 'Masonry gallery fixtures use the native shortcode pipeline' );
+}
 $single = $gallery( 'lightbox="true"', array( $ids[2] ) );
 $check( array( array( $ids[0], 'shared' ), array( $ids[1], 'shared' ), array( $ids[1], 'shared' ), array( $ids[2], 'shared' ), array( $ids[2], '' ) ) === $seen, 'Filter gets actual attachments and semantic names' );
 $check( str_contains( $first, ' download' ) && str_contains( $first, '<button>' ) && ! str_contains( $first, 'javascript:' ) && ! str_contains( $first, 'onclick' ) && ! str_contains( $first, '<script' ) && ! str_contains( $first, '<iframe' ) && ! str_contains( $first, '/tracking' ), 'Safe HTML, links and buttons kept; executable and fetching markup removed' );

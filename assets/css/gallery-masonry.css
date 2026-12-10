@@ -1,0 +1,47 @@
+.githeme-gallery-masonry {
+	--githeme-masonry-columns: 3;
+	--githeme-masonry-gap: 1rem;
+	--githeme-masonry-min: 11.5rem;
+	min-inline-size: 0;
+}
+
+.githeme-gallery-masonry > .gallery {
+	--githeme-masonry-item-gap: var(--githeme-masonry-gap);
+	display: block;
+	column-width: var(--githeme-masonry-min);
+	column-count: var(--githeme-masonry-columns);
+	column-gap: var(--githeme-masonry-gap);
+}
+
+.githeme-gallery-masonry > .gallery > .gallery-item {
+	/* Override the optional native gallery_style rules scoped by gallery ID. */
+	float: none !important;
+	width: auto !important;
+	margin-top: 0 !important;
+	min-inline-size: 0;
+	margin: 0;
+	margin-block-end: var(--githeme-masonry-item-gap);
+	break-inside: avoid;
+}
+
+.githeme-gallery-masonry .gallery-icon a { display: block; }
+.githeme-gallery-masonry .gallery-icon img { max-inline-size: 100%; block-size: auto; }
+.githeme-gallery-masonry .gallery-caption { margin: .4rem 0 0; overflow-wrap: anywhere; }
+
+@supports (display: grid-lanes) {
+	.githeme-gallery-masonry > .gallery {
+		--githeme-masonry-item-gap: 0px;
+		display: grid-lanes;
+		column-width: auto;
+		column-count: auto;
+		grid-template-columns: repeat(auto-fill, minmax(
+			max(
+				min(100%, var(--githeme-masonry-min)),
+				calc((100% + var(--githeme-masonry-gap)) / var(--githeme-masonry-columns) - var(--githeme-masonry-gap))
+			),
+			1fr
+		));
+		gap: var(--githeme-masonry-gap);
+		align-items: start;
+	}
+}

@@ -83,12 +83,12 @@ msgid "Post cards selected by date, category, or an ordered list of IDs."
 msgstr ""
 
 #: inc/class-githeme-featured-posts-widget.php:108
-#: inc/class-githeme-gallery-slider-widget.php:60
+#: inc/class-githeme-gallery-widget.php:62
 msgid "Title (optional)"
 msgstr ""
 
 #: inc/class-githeme-featured-posts-widget.php:110
-#: inc/class-githeme-gallery-slider-widget.php:62
+#: inc/class-githeme-gallery-widget.php:64
 msgid "Selection"
 msgstr ""
 
@@ -109,7 +109,7 @@ msgid "Category (category mode)"
 msgstr ""
 
 #: inc/class-githeme-featured-posts-widget.php:117
-#: inc/class-githeme-gallery-slider-widget.php:74
+#: inc/class-githeme-gallery-widget.php:76
 msgid "Select a category"
 msgstr ""
 
@@ -125,64 +125,76 @@ msgstr ""
 msgid "Comma-separated IDs, displayed in this order. Missing or unpublished posts are skipped; the automatic count is ignored."
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:8
+#: inc/class-githeme-gallery-slider-widget.php:10
 msgid "GiTheme – Gallery Slider"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:8
+#: inc/class-githeme-gallery-slider-widget.php:10
 msgid "A native gallery slider with images selected by category or attachment IDs."
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:64
+#: inc/class-githeme-gallery-widget.php:66
 msgid "Manual image attachment IDs"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:64
+#: inc/class-githeme-gallery-widget.php:66
 msgid "Images from a category"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:68
+#: inc/class-githeme-gallery-widget.php:70
 msgid "Image attachment IDs"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:70
+#: inc/class-githeme-gallery-widget.php:72
 msgid "Comma-separated attachment IDs, displayed in this order. Missing, deleted, and non-image attachments are skipped. One image remains a static gallery."
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:73
+#: inc/class-githeme-gallery-widget.php:75
 msgid "Media category"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:76
+#: inc/class-githeme-gallery-widget.php:78
 msgid "Media categories are unavailable."
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:79
+#: inc/class-githeme-gallery-widget.php:81
 msgid "Image order"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:81
+#: inc/class-githeme-gallery-widget.php:83
 msgid "Title ascending"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:81
+#: inc/class-githeme-gallery-widget.php:83
 msgid "Title descending"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:81
+#: inc/class-githeme-gallery-widget.php:83
 msgid "Date ascending"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:81
+#: inc/class-githeme-gallery-widget.php:83
 msgid "Date descending"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:87
+#: inc/class-githeme-gallery-widget.php:97
 msgid "Enable lightbox"
 msgstr ""
 
-#: inc/class-githeme-gallery-slider-widget.php:88
+#: inc/class-githeme-gallery-widget.php:98
 msgid "Gallery name (optional)"
+msgstr ""
+
+#: inc/class-githeme-gallery-widget.php:89
+msgid "Maximum columns"
+msgstr ""
+
+#: inc/class-githeme-masonry-gallery-widget.php:12
+msgid "GiTheme – Masonry Gallery"
+msgstr ""
+
+#: inc/class-githeme-masonry-gallery-widget.php:15
+msgid "A masonry gallery with images selected by category or attachment IDs."
 msgstr ""
 
 #: inc/customizer.php:21
@@ -414,15 +426,17 @@ msgstr ""
 msgid "%1$s on %2$s"
 msgstr ""
 
-#: inc/gallery.php:157 inc/lightbox.php:18
+#: inc/lightbox.php:18
+#: inc/gallery.php:174
 msgid "Previous image"
 msgstr ""
 
-#: inc/gallery.php:158 inc/lightbox.php:19
+#: inc/lightbox.php:19
+#: inc/gallery.php:175
 msgid "Next image"
 msgstr ""
 
-#: inc/gallery.php:168
+#: inc/gallery.php:185
 msgid "Scrollable image gallery"
 msgstr ""
 

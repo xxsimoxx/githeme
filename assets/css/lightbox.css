@@ -2,8 +2,8 @@
 	box-sizing: border-box;
 	inline-size: min(96vw, 75rem);
 	max-inline-size: 96vw;
-	max-block-size: 94vh;
-	max-block-size: 94dvh;
+	block-size: min(94vh, 58rem);
+	block-size: min(94dvh, 58rem);
 	margin: auto;
 	padding: clamp(.5rem, 2vw, 1rem);
 	overflow: auto;
@@ -13,33 +13,58 @@
 	border: 1px solid var(--color-border);
 	border-radius: .4rem;
 }
+.githeme-lightbox[open] {
+	display: grid;
+	grid-template-rows: auto minmax(0, 3fr) minmax(0, 1fr);
+}
 .githeme-lightbox::backdrop { background: rgb(0 0 0 / .8); }
 .githeme-lightbox__toolbar {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
 	align-items: center;
 	gap: .4rem;
 	margin-block-end: .5rem;
 }
+.githeme-lightbox__toolbar [role="status"] {
+	grid-column: 2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.githeme-lightbox__toolbar [data-action="previous"] { grid-column: 1; }
+.githeme-lightbox__toolbar [data-action="next"] { grid-column: 3; }
+.githeme-lightbox__toolbar [data-action="close"] { grid-column: 4; }
+.githeme-lightbox__toolbar > * { grid-row: 1; }
 .githeme-lightbox button[data-action] {
 	min-inline-size: 44px;
 	padding: 0 .45rem;
 	font-size: 1.5rem;
 }
 .githeme-lightbox button[aria-disabled="true"] { border: 1px dashed currentColor; cursor: default; }
-.githeme-lightbox button[data-action="close"] { margin-inline-start: auto; }
 .githeme-lightbox:dir(rtl) :is([data-action="previous"], [data-action="next"]) { transform: scaleX(-1); }
+.githeme-lightbox__stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
 .githeme-lightbox__image {
 	display: block;
 	max-inline-size: 100%;
-	max-block-size: 72vh;
-	max-block-size: 72dvh;
+	max-block-size: 100%;
 	inline-size: auto;
 	block-size: auto;
-	margin-inline: auto;
 	object-fit: contain;
 }
-.githeme-lightbox__content:not(:empty) { margin-block-start: .75rem; overflow-wrap: anywhere; }
+.githeme-lightbox__content {
+	margin-block-start: .75rem;
+	overflow: auto;
+	overflow-wrap: anywhere;
+	overscroll-behavior: contain;
+}
+.githeme-lightbox__content:empty { visibility: hidden; }
+.githeme-lightbox__content > :first-child { margin-block-start: 0; }
 @media (prefers-reduced-motion: reduce) {
 	.githeme-lightbox { scroll-behavior: auto; }
 }

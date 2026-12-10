@@ -12,7 +12,7 @@
 - **Progressive enhancement.** Navigation remains usable when JavaScript is disabled; scripts enhance behavior rather than provide the only route to content.
 - **Native customization.** Adjust colors, typography, layout widths, header arrangement, logo presentation, and header/footer backgrounds through the ClassicPress Customizer.
 - **ClassicPress-first architecture.** Traditional PHP templates, the classic editor, native menus, comments, and widget areas; no built-in page builder or block-editor dependency.
-- **Native gallery enhancements.** Opt-in horizontal sliders and an image lightbox, with no gallery plugin required.
+- **Native gallery enhancements.** Opt-in horizontal sliders, masonry galleries, and an image lightbox, with no gallery plugin required.
 - **Optional plugin styling.** When FX Shortcodes is active, selected components inherit the theme’s visual language without changing the plugin’s rendering or overriding explicit shortcode styling.
 
 ## Customize your site
@@ -124,9 +124,23 @@ Select **Enable lightbox** to open images in the [gallery lightbox](#gallery-lig
 
 See the [Gallery Slider widget configuration guide](https://github.com/xxsimoxx/githeme/blob/main/docs/configuration.md#gallery-slider-widget) for selection and ordering details.
 
+## Masonry Gallery
+
+Use the native gallery shortcode in the classic editor or a **Text** widget:
+
+```text
+[gallery ids="12,34,56,78" layout="masonry" columns="3"]
+```
+
+The gallery uses up to three columns by default and adapts to the available space. Multi-column CSS is the baseline, and browsers with Grid Lanes use it automatically. Images retain their proportions without upscaling. The layout needs only a conditionally loaded stylesheet. Galleries without intrinsic image dimensions retain the native layout.
+
+Add **GiTheme – Masonry Gallery** through **Appearance → Widgets**. Enter an optional title, choose ordered attachment IDs or a Media category with its subcategories, and set a maximum of one to six columns. Category selection shares the Gallery Slider ordering options. **Enable lightbox** opens images in the shared viewer, and **Gallery name** is optional.
+
+See the [Masonry Gallery configuration guide](https://github.com/xxsimoxx/githeme/blob/main/docs/configuration.md#masonry-gallery) for shortcode attributes and widget settings, and [Accessibility](https://github.com/xxsimoxx/githeme/blob/main/docs/accessibility.md#masonry-gallery) for reading and keyboard order.
+
 ## Gallery lightbox
 
-Add `lightbox="true"` to a native gallery shortcode in the classic editor or a **Text** widget. The option works with both the standard grid and `layout="slider"`:
+Add `lightbox="true"` to a native gallery shortcode in the classic editor or a **Text** widget. The option works with the standard grid, `layout="slider"`, and `layout="masonry"`:
 
 ```text
 [gallery ids="12,34,56" lightbox="true" name="my-gallery"]
@@ -134,13 +148,13 @@ Add `lightbox="true"` to a native gallery shortcode in the classic editor or a *
 
 The lightbox is off by default. When enabled without a `link` attribute, the gallery links to the media files. Explicit attachment-page links and `link="none"` keep their native behavior. The optional `name` is available to integrations; navigation stays within the gallery that opened the viewer.
 
-The viewer inherits the theme’s palette, typography, and button styling. Use the labeled buttons or horizontal arrow keys to browse images, and Escape or the Close button to dismiss the viewer and return focus to the opening link. The lightbox loads its assets only when needed and requests each full-size image when shown. Without JavaScript or native dialog support, the original media links remain usable.
+The viewer inherits the theme’s palette, typography, and button styling. Use the labeled buttons or horizontal arrow keys to browse images, and Escape or the Close button to dismiss the viewer and return focus to the opening link. The dialog and controls stay in place as images change. Long captions and other editorial content scroll in a reserved area. The lightbox loads its assets only when needed and requests each full-size image when shown. Without JavaScript or native dialog support, the original media links remain usable.
 
 The public `githeme_lightbox_content` filter can replace or extend the caption with sanitized HTML, such as a download link. See the [Gallery lightbox configuration guide](https://github.com/xxsimoxx/githeme/blob/main/docs/configuration.md#gallery-lightbox) for shortcode options and a filter example.
 
 ## Compatibility and accessibility
 
-Minimum requirements: **ClassicPress 2.7** and **PHP 8.2**. The gallery slider and lightbox enhancements additionally need PHP’s DOM extension; without it, galleries retain native rendering. Check lightbox interaction on the frontend, since the Customizer preview may intercept gallery clicks.
+Minimum requirements: **ClassicPress 2.7** and **PHP 8.2**. The gallery slider, masonry, and lightbox enhancements additionally need PHP’s DOM extension; without it, galleries retain native rendering. Check lightbox interaction on the frontend, since the Customizer preview may intercept gallery clicks.
 
 Development and regression testing have been carried out with **PHP 8.2** and a **ClassicPress 2.7.4+dev** checkout containing the Customizer changes intended for ClassicPress 2.8. These describe the automated test environment, not a complete compatibility matrix. The maintainer also manually verified Customizer controls on ClassicPress 2.7; this is separate from automated coverage and does not imply that every feature was tested on that version.
 

@@ -38,9 +38,15 @@ Navigation does not depend on animation. The optional FX stylesheet removes butt
 
 The native slider uses Scroll Snap and horizontal scrolling without autoplay. JavaScript adds labeled buttons and adjusts visibility of focused images; reduced-motion settings make button-triggered movement immediate. Without scripts, links and native scrolling remain: Firefox may leave a focused image partly visible until the user scrolls. Offscreen images are not hidden from assistive technology.
 
+## Masonry Gallery
+
+Masonry keeps attachment order in the DOM. Screen readers, Tab navigation, and the lightbox follow that order. In the Multi-column fallback, Tab moves down each column before returning to the top of the next. In RTL the columns start on the right. Grid Lanes places cards into available space, so keyboard focus can move between columns at uneven heights. Captions stay with their images and links remain usable without JavaScript.
+
 ## Gallery lightbox
 
 Activate an eligible image link to open the named modal dialog. Previous and Next, or the horizontal arrow keys, move within the current gallery. In RTL the arrow directions reverse. The position is announced through a live status and the selected image reuses the thumbnail’s alternative text. Close the dialog with Escape, the Close button, or the backdrop. Focus returns to the opening link if it remains in the page.
+
+The dialog and its controls stay in place as images load and the counter changes. The image is centered in its reserved area. The editorial area keeps its space even when empty. When it contains long text, Tab to the area to scroll with the keyboard, then continue to any links or buttons. Scrolling returns to the start when the image changes.
 
 The viewer has no autoplay or image transitions. It uses the theme’s visible focus styles and supports reduced motion. Without JavaScript or native dialog support, eligible links still open their media files. Review alternative text, captions, and the contrast and keyboard behavior of any [custom content](configuration.md#custom-lightbox-content) on the frontend.
 

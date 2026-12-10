@@ -13,12 +13,15 @@ from selenium.webdriver.support.ui import Select, WebDriverWait
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fixture', type=Path)
+parser.add_argument('--masonry', action='store_true', help='Exercise the shared form in the Masonry widget')
 args = parser.parse_args()
 root = Path('/Volumes/Simo/Development/codex-browser-tools')
 if not os.path.ismount('/Volumes/Simo') or Path(os.environ.get('TMPDIR', '')).resolve() != root / 'tmp':
     raise SystemExit('Source the existing Simo browser environment.')
 theme = Path(__file__).resolve().parents[1]
 fixture = json.loads(args.fixture.read_text())
+if args.masonry:
+    fixture.update(fixture['masonry'])
 source = (theme / 'assets/js/gallery-widget-controls.js').read_text()
 selector = '[data-githeme-gallery-widget-form]'
 checks = 0
@@ -59,6 +62,12 @@ with tempfile.TemporaryDirectory(prefix='gallery-category-', dir=root / 'tmp') a
 
             check(visible(first) == [True, False, False], f'{context} initial legacy form')
             check(visible(second) == [False, True, True], f'{context} initial category form')
+            if args.masonry:
+                first_columns = Select(first.find_element(By.CSS_SELECTOR, 'select[name$="[columns]"]'))
+                second_columns = Select(second.find_element(By.CSS_SELECTOR, 'select[name$="[columns]"]'))
+                check(first_columns.first_selected_option.get_attribute('value') == '3'
+                      and second_columns.first_selected_option.get_attribute('value') == '4', f'{context} default and saved Masonry columns')
+                first_columns.select_by_value('6')
             Select(field(first, 'mode')).select_by_value('category')
             dropdown, order = field(first, 'category').find_elements(By.TAG_NAME, 'select')
             Select(dropdown).select_by_value(fixture['categoryId'])
@@ -72,6 +81,8 @@ with tempfile.TemporaryDirectory(prefix='gallery-category-', dir=root / 'tmp') a
             Select(field(first, 'mode')).select_by_value('manual')
             field(first, 'lightbox').click()
             check(visible(first) == [True, False, False], f'{context} hides inactive fields')
+            if args.masonry:
+                check(first_columns.first_selected_option.get_attribute('value') == '6', f'{context} mode switches retain Masonry columns')
             check(visible(second) == [False, True, True], f'{context} second widget is independent')
             values = driver.execute_script('''
                 const form = arguments[0];

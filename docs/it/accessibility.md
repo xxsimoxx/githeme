@@ -38,9 +38,15 @@ Non sono necessarie animazioni per usare la navigazione. Il foglio opzionale FX 
 
 Lo slider nativo usa Scroll Snap e scorrimento orizzontale senza autoplay. Con JavaScript aggiunge pulsanti nominati e corregge la visibilità delle immagini focalizzate; il movimento ridotto rende immediati gli spostamenti dei pulsanti. Senza script restano link e scorrimento nativo: Firefox può lasciare un'immagine focalizzata parzialmente visibile finché l'utente non scorre. Le immagini fuori schermo non vengono nascoste alle tecnologie assistive.
 
+## Galleria Masonry
+
+La galleria Masonry conserva l’ordine degli allegati nel DOM. Lettori di schermo, navigazione con Tab e lightbox seguono tale ordine. Nel fallback Multi-column, Tab scende lungo ogni colonna e poi risale all’inizio della successiva. In RTL le colonne partono da destra. Grid Lanes dispone le schede negli spazi disponibili, perciò il focus può passare tra colonne ad altezze diverse. Le didascalie restano abbinate alle immagini e i link funzionano senza JavaScript.
+
 ## Lightbox delle gallerie
 
 Attiva il link di un’immagine idonea per aprire il dialogo modale con un nome accessibile. Precedente e Successiva, oppure le frecce orizzontali, consentono di spostarsi nella galleria corrente. In RTL la direzione delle frecce si inverte. Lo stato della posizione viene annunciato tramite una live region e l’immagine selezionata riutilizza il testo alternativo della miniatura. Chiudi il dialogo con Esc, il pulsante di chiusura o un clic sullo sfondo. Il focus torna al link di apertura se è ancora nella pagina.
+
+Il dialogo e i controlli mantengono la posizione mentre si caricano le immagini e quando cambia il contatore. L’immagine è centrata nella propria area. L’area editoriale conserva il suo spazio anche quando è vuota. Se il testo è lungo, raggiungi l’area con Tab per scorrerla da tastiera, poi prosegui verso eventuali link o pulsanti. Lo scorrimento riparte dall’inizio al cambio di immagine.
 
 Il visualizzatore non usa riproduzione automatica o transizioni tra immagini. Usa gli indicatori di focus del tema e rispetta la preferenza di movimento ridotto. Senza JavaScript o supporto per il dialogo nativo, i link idonei continuano ad aprire i file multimediali. Verifica sul frontend testi alternativi, didascalie, contrasto e uso da tastiera di eventuali [contenuti personalizzati](configuration.md#contenuto-personalizzato-del-lightbox).
 

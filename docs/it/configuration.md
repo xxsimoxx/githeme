@@ -170,13 +170,48 @@ I widget esistenti e quelli con una modalità non riconosciuta usano la modalit�
 
 Una selezione vuota o una categoria eliminata non produce output. Lo stesso vale se è selezionata la modalità categoria ma le categorie media di ClassicPress non sono disponibili. La modalità manuale resta disponibile. Una sola immagine idonea rimane una galleria statica e può comunque usare il lightbox. Queste impostazioni si applicano al widget. Gli attributi dello shortcode gallery restano invariati.
 
+## Galleria Masonry
+
+Usa lo shortcode nativo in un articolo, in una pagina o in un widget Testo:
+
+```text
+[gallery ids="12,34,56,78" layout="masonry" columns="3"]
+```
+
+| Attributo | Comportamento |
+|---|---|
+| `layout="masonry"` | Attiva il layout Masonry. |
+| `ids` | ID degli allegati immagine separati da virgole. La galleria nativa gestisce selezione e ordine, tenendo conto anche degli altri attributi nativi pertinenti. |
+| `columns` | Numero massimo di colonne. Il valore predefinito è 3 e gli interi sono limitati all’intervallo 1–6. I contenitori stretti usano meno colonne. |
+| `size` | Dimensione dell’immagine, `large` per impostazione predefinita. I valori espliciti vengono passati a ClassicPress. |
+| `link` | Modalità nativa di collegamento. Usa `file` per i link ai file multimediali o `none` per immagini senza link. I link alla pagina dell’allegato mantengono il comportamento nativo. |
+| `lightbox`, `name` | [Lightbox condiviso](#lightbox-delle-gallerie) e nome semantico facoltativi per le integrazioni. |
+
+In **GiTheme – Galleria Masonry**, imposta un **Titolo** facoltativo e scegli **Selezione**. La modalità manuale usa gli **ID degli allegati immagine** nell’ordine inserito. **Immagini di una categoria** usa la **Categoria media** scelta, comprese le sottocategorie. **Ordinamento delle immagini** permette di scegliere titolo o data, in ordine crescente o decrescente. L’impostazione predefinita è per titolo crescente. A parità di titolo o di data si usa l’ID crescente. **Numero massimo di colonne** offre valori da uno a sei, con tre preselezionato. **Attiva lightbox** è disattivato per impostazione predefinita e mostra il campo facoltativo **Nome della galleria**. Per la selezione e le categorie vuote, vedi [Widget Galleria a scorrimento](#widget-galleria-a-scorrimento), che condivide gli stessi controlli.
+
+Multi-column funziona senza JavaScript. I browser compatibili passano automaticamente a Grid Lanes. Le immagini mantengono le proporzioni originali e non vengono ingrandite oltre le dimensioni intrinseche. Una sola immagine o una galleria priva di dimensioni affidabili conserva il layout nativo. Vedi [Accessibilità della galleria Masonry](accessibility.md#galleria-masonry) e [Architettura della galleria](architecture.md#galleria-masonry).
+
 ## Lightbox delle gallerie
 
-Attiva il visualizzatore per una singola galleria con `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. L’attributo `lightbox` è disattivato per impostazione predefinita e funziona sia con la griglia nativa sia con `layout="slider"`. Quando il lightbox è attivo e `link` è omesso, lo shortcode collega le immagini ai file multimediali. Anche `link="file"` funziona. I link espliciti alla pagina dell’allegato e `link="none"` mantengono il comportamento nativo. Il lightbox si applica ai soli link ai file di immagini che ClassicPress riesce a ricondurre a un allegato.
+Attiva il visualizzatore per una singola galleria con `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. L’attributo `lightbox` è disattivato per impostazione predefinita e funziona con la griglia nativa, `layout="slider"` e `layout="masonry"`. Quando il lightbox è attivo e `link` è omesso, lo shortcode collega le immagini ai file multimediali. Anche `link="file"` funziona. I link espliciti alla pagina dell’allegato e `link="none"` mantengono il comportamento nativo. Il lightbox si applica ai soli link ai file di immagini che ClassicPress riesce a ricondurre a un allegato.
 
 Nel widget **GiTheme – Gallery Slider**, seleziona **Attiva lightbox** e inserisci, se necessario, un **Nome della galleria**. L’attributo `name` e il campo del widget forniscono lo stesso nome semantico alle integrazioni. I nomi possono essere omessi o ripetuti. Precedente e Successiva operano all’interno della galleria che ha aperto il visualizzatore.
 
 Il visualizzatore eredita automaticamente palette, tipografia e stili dei pulsanti di GiTheme. Il Customizer non ha impostazioni dedicate al lightbox. Durante la modifica, l’anteprima del Customizer può intercettare i clic sulla galleria o lasciare il visualizzatore non interattivo. Verifica apertura e navigazione sul frontend. Con JavaScript disattivato o senza supporto per il dialogo nativo, i link originali ai file restano disponibili.
+
+### Layout del lightbox
+
+L’altezza del dialogo è limitata dalla viewport. I controlli e l’area dell’immagine restano stabili durante la navigazione, anche mentre l’immagine si carica e quando il contatore aggiunge una cifra. L’immagine è centrata senza ritagli né ingrandimenti. L’area editoriale riservata scorre in modo indipendente quando la didascalia o il [contenuto personalizzato](#contenuto-personalizzato-del-lightbox) sono lunghi.
+
+Per cambiare le altezze relative in un tema child, usa il selettore `.githeme-lightbox[open]`. Le tre righe della griglia sono la barra dei controlli, `.githeme-lightbox__stage` per l’immagine e `.githeme-lightbox__content` per l’area editoriale a scorrimento indipendente. Il valore predefinito è `auto minmax(0, 3fr) minmax(0, 1fr)`. Per esempio, applica questa regola dopo gli stili del lightbox per dare più spazio all’area editoriale:
+
+```css
+.githeme-lightbox[open] {
+  grid-template-rows: auto minmax(0, 2fr) minmax(0, 1fr);
+}
+```
+
+Questi selettori appartengono al componente. Il lightbox non aggiunge variabili CSS pubbliche o impostazioni nel Customizer.
 
 ### Contenuto personalizzato del lightbox
 

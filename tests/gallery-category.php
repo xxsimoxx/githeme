@@ -109,6 +109,13 @@ try {
 	}
 	$single = $render( array( 'category' => $grandchild ) + $category );
 	$check( ! str_contains( $single, 'githeme-gallery-slider__viewport' ) && 1 === substr_count( $single, 'data-githeme-lightbox-file' ), 'Single image remains static with optional lightbox' );
+	$masonry = new Githeme_Masonry_Gallery_Widget();
+	$seen = array();
+	ob_start();
+	$masonry->widget( array( 'before_widget' => '<section>', 'after_widget' => '</section>' ), array( 'columns' => '4', 'order' => 'date_asc' ) + $category );
+	$masonry_html = ob_get_clean();
+	$check( str_contains( $masonry_html, '--githeme-masonry-columns:4' ) && ! str_contains( $masonry_html, 'githeme-gallery-slider__viewport' ), 'Masonry uses shared category selection and its own renderer' );
+	$check( $seen === array_map( static fn( $id ) => array( $id, 'Lightbox demo' ), array( $b, $c, $a ) ), 'Masonry lightbox receives the category result in the selected order' );
 	remove_filter( 'githeme_lightbox_content', $filter, 10 );
 
 	$check( ! wp_script_is( 'githeme-gallery-widget-controls' ), 'Controls are absent from frontend rendering' );
@@ -123,6 +130,14 @@ try {
 	$manual_form = $form( array( 'lightbox' => false ) + $legacy );
 	$widget->_set( 3 );
 	$category_form = $form( array( 'order' => 'date_desc' ) + $category );
+	ob_start();
+	$masonry->_set( 2 );
+	$masonry->form( array( 'lightbox' => false ) + $legacy );
+	$masonry_manual_form = ob_get_clean();
+	ob_start();
+	$masonry->_set( 3 );
+	$masonry->form( array( 'order' => 'date_desc', 'columns' => 4 ) + $category );
+	$masonry_category_form = ob_get_clean();
 	$check( str_contains( $manual_form, 'data-gallery-category hidden' ) && str_contains( $manual_form, 'data-gallery-name hidden' ), 'Legacy initial visibility rendered server-side' );
 	$check( str_contains( $category_form, 'data-gallery-manual hidden' ) && ! str_contains( $category_form, 'data-gallery-name hidden' ), 'Category and lightbox initial visibility rendered server-side' );
 	$updated = $widget->update( array( 'mode' => 'manual', 'ids' => "$b,$a", 'category' => $parent, 'order' => 'date_desc', 'name' => 'Lightbox demo' ), $category );
@@ -146,7 +161,15 @@ try {
 	}
 }
 if ( in_array( 'json', $args ?? array(), true ) ) {
-	echo wp_json_encode( array( 'checks' => $count, 'manual' => $manual_form, 'category' => $category_form, 'categoryId' => (string) $parent, 'ids' => "$b,$a", 'legacyIds' => "$b,$pdf,$a" ) );
+	echo wp_json_encode( array(
+		'checks' => $count,
+		'manual' => $manual_form,
+		'category' => $category_form,
+		'categoryId' => (string) $parent,
+		'ids' => "$b,$a",
+		'legacyIds' => "$b,$pdf,$a",
+		'masonry' => array( 'manual' => $masonry_manual_form, 'category' => $masonry_category_form ),
+	) );
 } else {
 	WP_CLI::success( $count . ' gallery category checks passed.' );
 }

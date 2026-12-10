@@ -18,8 +18,10 @@
 				<button type="button" data-action="next"></button>
 				<button type="button" data-action="close" autofocus></button>
 			</div>
-			<img class="githeme-lightbox__image" decoding="async" alt="">
-			<div class="githeme-lightbox__content"></div>`;
+			<div class="githeme-lightbox__stage">
+				<img class="githeme-lightbox__image" decoding="async" alt="">
+			</div>
+			<div class="githeme-lightbox__content" tabindex="0"></div>`;
 		const previous = dialog.querySelector('[data-action="previous"]');
 		const next = dialog.querySelector('[data-action="next"]');
 		const close = dialog.querySelector('[data-action="close"]');
@@ -74,6 +76,7 @@
 		viewer.image.alt = thumbnail.alt;
 		viewer.image.src = link.href;
 		viewer.content.replaceChildren(template.content.cloneNode(true));
+		viewer.content.scrollTop = 0;
 		viewer.previous.hidden = viewer.next.hidden = entries.length === 1;
 		viewer.previous.setAttribute('aria-disabled', String(index === 0));
 		viewer.next.setAttribute('aria-disabled', String(index === entries.length - 1));

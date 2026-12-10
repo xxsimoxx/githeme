@@ -157,13 +157,48 @@ Existing widgets and unrecognized selection modes use manual mode with their sav
 
 An empty or deleted selection produces no widget output. This also applies when category mode is selected but ClassicPress’s Media categories are unavailable. Manual mode remains available. A single eligible image stays a static gallery and can still use the lightbox. These settings apply to the widget. The gallery shortcode retains its existing attributes.
 
+## Masonry Gallery
+
+Use the native shortcode in a post, page, or Text widget:
+
+```text
+[gallery ids="12,34,56,78" layout="masonry" columns="3"]
+```
+
+| Attribute | Behavior |
+|---|---|
+| `layout="masonry"` | Enables the masonry layout. |
+| `ids` | Comma-separated image attachment IDs. The native gallery resolves the selection and order, including its other selection and ordering attributes. |
+| `columns` | Maximum number of columns. Defaults to 3, with integers limited to 1–6. Narrow containers use fewer columns. |
+| `size` | Image size, defaulting to `large`. Explicit values are passed to ClassicPress. |
+| `link` | The native link mode. Use `file` for direct media links or `none` for unlinked images. Attachment-page links keep their native behavior. |
+| `lightbox`, `name` | Optional [shared lightbox](#gallery-lightbox) and semantic name for integrations. |
+
+In **GiTheme – Masonry Gallery**, set an optional **Title**, then choose **Selection**. Manual selection uses **Image attachment IDs** in the order entered. **Images from a category** uses the chosen **Media category**, including its subcategories, and **Image order** offers title or date in either direction. The default is title ascending, with ascending attachment ID breaking ties. **Maximum columns** offers one to six, with three preselected. **Enable lightbox** is off by default and reveals the optional **Gallery name**. For selection behavior and empty categories, see [Gallery Slider widget](#gallery-slider-widget), which shares the same controls.
+
+Multi-column is available without JavaScript. Supporting browsers switch to Grid Lanes automatically. Images retain their original proportions and are not enlarged beyond their intrinsic dimensions. A single image or a gallery missing reliable image dimensions keeps the native layout. See [Masonry accessibility](accessibility.md#masonry-gallery) and [Gallery architecture](architecture.md#masonry-gallery).
+
 ## Gallery lightbox
 
-Enable the image viewer per gallery with `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. The `lightbox` attribute defaults to off and works with the native grid or `layout="slider"`. With the lightbox enabled and `link` omitted, the shortcode links images to their media files. An explicit `link="file"` also works. Explicit attachment-page links and `link="none"` keep their native behavior. Only image attachment file links that ClassicPress can resolve are enhanced.
+Enable the image viewer per gallery with `[gallery ids="12,34,56" lightbox="true" name="my-gallery"]`. The `lightbox` attribute defaults to off and works with the native grid, `layout="slider"`, and `layout="masonry"`. With the lightbox enabled and `link` omitted, the shortcode links images to their media files. An explicit `link="file"` also works. Explicit attachment-page links and `link="none"` keep their native behavior. Only image attachment file links that ClassicPress can resolve are enhanced.
 
 In **GiTheme – Gallery Slider**, select **Enable lightbox** and optionally enter a **Gallery name**. The `name` attribute and the widget field supply the same semantic label to integrations. Names can be omitted or repeated. Previous and Next stay within the gallery that opened the viewer.
 
 The viewer inherits GiTheme’s palette, typography, and button styling automatically. The Customizer has no separate lightbox settings. The Customizer preview may suppress gallery clicks or leave the viewer non-interactive during editing. Check opening and navigation on the frontend. With JavaScript disabled or without native dialog support, the original media links remain available.
+
+### Lightbox layout
+
+The viewport limits the dialog height. The controls and image area stay stable during navigation, including while the image loads and when the counter gains a digit. The image is centered without cropping or enlargement. The reserved editorial area scrolls independently when a caption or [custom content](#custom-lightbox-content) runs long.
+
+To change the relative heights in a child theme, target `.githeme-lightbox[open]`. Its three Grid rows are the toolbar, `.githeme-lightbox__stage` for the image, and `.githeme-lightbox__content` for the independently scrollable editorial area. The default is `auto minmax(0, 3fr) minmax(0, 1fr)`. For example, use the following override after the theme’s lightbox styles to give the editorial area more space:
+
+```css
+.githeme-lightbox[open] {
+  grid-template-rows: auto minmax(0, 2fr) minmax(0, 1fr);
+}
+```
+
+These selectors belong to the component. The lightbox adds no public CSS variables or Customizer settings.
 
 ### Custom lightbox content
 
