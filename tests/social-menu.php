@@ -45,7 +45,13 @@ function add_editor_style( ...$args ) {}
 function add_query_arg( ...$args ) { return ''; }
 function get_template() { return 'githeme'; }
 function get_nav_menu_locations() { return $GLOBALS['assigned'] ? array( 'social' => $GLOBALS['test_menu_id'] ?? 100 ) : array(); }
-function wp_get_nav_menu_items( $id, $args = array() ) { return $GLOBALS['items']; }
+function wp_get_nav_menu_items( $id, $args = array() ) {
+	return match ( $id ) {
+		100 => $GLOBALS['items'],
+		101 => $GLOBALS['reassigned_items'],
+		default => array(),
+	};
+}
 function current_user_can( $capability ) { return false; }
 function wp_hash( $data ) { return hash_hmac( 'md5', $data, 'isolated-fixture-key' ); }
 function wp_json_encode( $data ) { return json_encode( $data, JSON_THROW_ON_ERROR ); }
@@ -54,10 +60,13 @@ function wp_nav_menu( $args ) {
 	++$GLOBALS['nav_calls'];
 	$args = apply_filters( 'wp_nav_menu_args', $args );
 	$GLOBALS['last_menu_args'] = $args;
-	if ( ! $GLOBALS['items'] ) { return false; }
+	$locations = get_nav_menu_locations();
+	$menu_id = $locations[ $args['theme_location'] ?? '' ] ?? 0;
+	$menu_items = wp_get_nav_menu_items( $menu_id );
+	if ( ! $menu_items ) { return false; }
 	$walker_args = (object) array_merge( array( 'before' => '', 'after' => '', 'link_before' => '', 'link_after' => '' ), $args );
 	$walker = new Walker_Nav_Menu();
-	$html = $walker->walk( $GLOBALS['items'], 0, $walker_args );
+	$html = $walker->walk( $menu_items, 0, $walker_args );
 	$html = '<nav class="' . esc_attr( $args['container_class'] ) . '" aria-label="' . esc_attr( $args['container_aria_label'] ) . '"><ul class="' . esc_attr( $args['menu_class'] ) . '">' . $html . '</ul></nav>';
 	$html = apply_filters( 'wp_nav_menu', $html, (object) $args );
 	if ( $args['echo'] ) { echo $html; }
@@ -195,13 +204,17 @@ $manager = (object) array( 'selective_refresh' => new class {
 	public function add_partial( $id, $args ) { $this->partials[ $id ] = $args; }
 } );
 $native_menus = new WP_Customize_Nav_Menus( $manager );
+$reassigned_items = array( githeme_social_test_item( 21, 'https://github.com/reassigned', 'Reassigned social link' ) );
 $assigned = true;
 $native_menus->customize_preview_init();
 $preview_menu = githeme_get_social_links_menu();
 githeme_social_check( true === $last_menu_args['can_partial_refresh'] && str_contains( $preview_menu, 'data-customize-partial-id=' ), 'Actual core preview filter accepts buffered echo and marks the native menu placement' );
 $partial = end( $manager->selective_refresh->partials );
-githeme_social_check( is_array( $partial['settings'] ) && array_is_list( $partial['settings'] ), 'Native menu partial exports settings as a JSON array, not an object/string' );
-githeme_social_check( in_array( 'nav_menu_locations[social]', $partial['settings'], true ) && in_array( 'nav_menu_item[11]', $partial['settings'], true ), 'Core partial observes location assignment and existing item changes' );
+if ( false !== $partial ) {
+	githeme_social_check( is_array( $partial['settings'] ) && array_is_list( $partial['settings'] ), 'Native menu partial exports settings as a JSON array, not an object/string' );
+	githeme_social_check( in_array( 'nav_menu_locations[social]', $partial['settings'], true ) && in_array( 'nav_menu_item[11]', $partial['settings'], true ), 'Core partial observes location assignment and existing item changes' );
+}
+githeme_social_check( str_contains( $preview_menu, '>Our photographs</span>' ) && ! str_contains( $preview_menu, '>Reassigned social link</span>' ), 'Preview initially renders the original menu' );
 $old_args = $last_menu_args;
 $old_args['echo'] = false;
 $old_args = $native_menus->filter_wp_nav_menu_args( $old_args );
@@ -222,8 +235,21 @@ if ( false === $native_roundtrip ) {
 	githeme_social_check( str_contains( $native_roundtrip, '<svg ' ), 'Core roundtrip renders theme icons when its context is accepted' );
 }
 $test_menu_id = 101;
-githeme_get_social_links_menu();
-githeme_social_check( 101 === $last_menu_args['customize_preview_nav_menus_args']['menu_id'], 'Reassigned location resolves its current preview menu' );
+$reassigned_menu = githeme_get_social_links_menu();
+$reassigned_context = $last_menu_args['customize_preview_nav_menus_args'];
+$reassigned_partial = end( $manager->selective_refresh->partials );
+// ClassicPress 2.7 can render dynamic menu partials without registering settings here.
+if ( false !== $partial ) {
+	$settings = $reassigned_partial['settings'];
+	githeme_social_check( in_array( 'nav_menu[101]', $settings, true ) && ! in_array( 'nav_menu[100]', $settings, true ), 'Native partial observes the reassigned menu' );
+	githeme_social_check( in_array( 'nav_menu_item[21]', $settings, true ) && ! in_array( 'nav_menu_item[11]', $settings, true ), 'Native partial observes the reassigned menu items' );
+}
+githeme_social_check( str_contains( $reassigned_menu, 'href="https://github.com/reassigned"' ) && str_contains( $reassigned_menu, '>Reassigned social link</span>' ) && ! str_contains( $reassigned_menu, '>Our photographs</span>' ), 'Preview switches to the reassigned menu content' );
+$reassigned_render = $native_menus->render_nav_menu_partial( null, $reassigned_context );
+if ( $customizer_diagnosis['native_partial_roundtrip'] ) {
+	githeme_social_check( $reassigned_menu === $reassigned_render, 'Native partial renders the reassigned menu content' );
+}
+$test_menu_id = 100;
 $original_item = $items[0];
 $items[0] = githeme_social_test_item( 11, 'tel:+1-202-555-0123', 'Call the team' );
 $changed_menu = githeme_get_social_links_menu();
@@ -234,7 +260,7 @@ githeme_social_check( '' === githeme_get_social_links_menu(), 'Clearing assignme
 remove_filter( 'wp_nav_menu_args', array( $native_menus, 'filter_wp_nav_menu_args' ), 1000 );
 remove_filter( 'wp_nav_menu', array( $native_menus, 'filter_wp_nav_menu' ), 10 );
 if ( in_array( '--json', $argv, true ) ) {
-	echo json_encode( array( 'checks' => $checks, 'fixtures' => $fixtures, 'palettes' => $palettes, 'customizer' => $customizer_diagnosis, 'menu_partial_settings' => $partial['settings'], 'css' => file_get_contents( $theme . '/style.css' ) ), JSON_THROW_ON_ERROR );
+	echo json_encode( array( 'checks' => $checks, 'fixtures' => $fixtures, 'palettes' => $palettes, 'customizer' => $customizer_diagnosis, 'menu_partial_settings' => $partial['settings'] ?? array(), 'css' => file_get_contents( $theme . '/style.css' ) ), JSON_THROW_ON_ERROR );
 } else {
 	echo $checks . " social menu checks passed (isolated native walker/KSES, no database).\n";
 	echo json_encode( $customizer_diagnosis ) . "\n";
