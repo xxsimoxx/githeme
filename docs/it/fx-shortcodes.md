@@ -1,6 +1,6 @@
 # Integrazione opzionale con FX Shortcodes
 
-Il tema continua a funzionare senza il plugin. `githeme_enqueue_fx_shortcodes_style()` carica `assets/css/fx-shortcodes.css` soltanto quando il foglio `fx-shortcodes` è accodato; dipendenze `githeme-style` e `fx-shortcodes`, hook `wp_enqueue_scripts` a priorità 20. Nessuna nuova opzione Customizer e nessun richiamo delle API del plugin necessario al tema.
+[FX Shortcodes](https://getbutterfly.com/classicpress-plugins/fx-shortcodes/) è un’integrazione facoltativa. Il tema continua a funzionare senza il plugin. `githeme_enqueue_fx_shortcodes_style()` carica `assets/css/fx-shortcodes.css` soltanto quando il foglio `fx-shortcodes` è accodato; dipendenze `githeme-style` e `fx-shortcodes`, hook `wp_enqueue_scripts` a priorità 20. Nessuna nuova opzione Customizer e nessun richiamo delle API del plugin necessario al tema.
 
 ## Componenti supportati
 
@@ -12,7 +12,7 @@ Il tema continua a funzionare senza il plugin. `githeme_enqueue_fx_shortcodes_st
 | Details | Sfondo `--color-background`, bordo `--color-border`, testo ereditato, hover/focus discreto da `currentColor`; comportamento nativo di apertura/chiusura. |
 | Separator | Colore predefinito `--color-secondary`; dimensioni, allineamento e varianti del plugin restano disponibili. |
 
-Group è organizzativo e non ha un'identità grafica dedicata. Nessuna integrazione grafica dedicata con FX Builder o FX Builder Widgets.
+Group svolge una funzione organizzativa e non ha stili dedicati. FX Builder e FX Builder Widgets si possono usare indipendentemente da FX Shortcodes.
 
 ## Precedenza delle personalizzazioni
 
@@ -25,6 +25,12 @@ Il tema riutilizza `githeme_button_text_color()` su primario e secondario, scegl
 Focus visibile, controlli Details nativi, nessuna dipendenza JavaScript aggiuntiva e rispetto del movimento ridotto. Questa integrazione non è una dichiarazione di conformità WCAG dei contenuti del plugin.
 
 Il test [tests/fx-shortcodes.php](../../tests/fx-shortcodes.php) verifica in memoria il caricamento condizionale, l'ordine/cache dei CSS e il contrasto automatico, anche quando i plugin vengono saltati. Le prove browser devono includere componenti predefiniti e personalizzati alle viewport indicate in [Sviluppo](development.md). Non modificare il plugin per adattare la presentazione del tema.
+
+## Righe larghe facoltative di FX Builder
+
+In **Row Settings → Width**, scegli **Default**, poi aggiungi `githeme-wide` in **Additional CSS class(es)**. La riga resta centrata nello spazio disponibile e può estendersi fino alla larghezza massima configurata nel Customizer (`--width-layout`). Si restringe sugli schermi piccoli. Le righe Default senza la classe mantengono la larghezza editoriale e le righe **Full Width** conservano il layout del builder. Colonne, spaziature, padding e breakpoint rimangono sotto il controllo di FX Builder.
+
+L’opzione CSS richiede un browser con supporto per `:has()`. In sua assenza, la riga resta nel normale contenitore di larghezza editoriale. Non occorre un’impostazione dedicata nel Customizer.
 
 ## Confine del rendering
 

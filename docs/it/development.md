@@ -1,32 +1,26 @@
 # Sviluppo e verifiche
 
-Materiale tecnico del checkout completo; gli strumenti di test non sono dipendenze del tema in produzione. Le istruzioni operative per Codex restano in [AGENTS.md](../../AGENTS.md).
+Questa guida spiega come preparare un checkout di sviluppo, eseguire i test e verificare le modifiche in un’installazione di prova.
 
 ## Ambiente e compatibilità
 
-I requisiti minimi dichiarati sono ClassicPress 2.7 e PHP 8.2. Il manutentore ha accettato ClassicPress 2.7 dopo una verifica manuale dei controlli Customizer, distinta dai test automatici. I test funzionali automatizzati su 2.7.0 non sono stati completati per indisponibilità del database isolato; non è dichiarata una matrice completa di compatibilità.
+I requisiti minimi sono ClassicPress 2.7 e PHP 8.2. Usa un’installazione ClassicPress temporanea per i test funzionali. La copertura di browser e plugin dipende dalla suite e dall’ambiente.
 
-Le verifiche delle modifiche al Customizer sono state effettuate su un checkout di sviluppo ClassicPress e in un ambiente browser isolato. Le versioni e gli hash dei singoli collaudi appartengono ai rispettivi commit e alle PR ClassicPress, non ai requisiti del tema.
-
-Per i comandi che seguono, la radice di lavoro è un checkout ClassicPress con sorgenti in `src/` e tema in `src/wp-content/themes/githeme/`, salvo diversa indicazione. Adattare `--path` e il percorso del tema a un'altra struttura.
+Salvo diversa indicazione, i comandi partono dalla radice di un checkout ClassicPress con sorgenti in `src/` e tema in `src/wp-content/themes/githeme/`. Adatta `--path` e il percorso del tema in altre configurazioni.
 
 ## Checkout, ZIP e controlli del progetto
 
-Lo ZIP installabile generato dal workflow di release contiene il tema e le licenze dei font. Esclude `tests/`, `docs/` e `.github/` tramite `.gitattributes`.
+Usa un checkout completo del [repository GiTheme](https://github.com/xxsimoxx/githeme) e gli strumenti richiesti da ogni suite. I test di integrazione PHP usano WP-CLI. I test JavaScript usano Node.js, quelli browser usano Python, Selenium, Firefox e WebDriver BiDi.
 
-Per eseguire i test utilizzare un checkout completo del [repository di sviluppo](https://github.com/xxsimoxx/githeme), che include gli script PHP, JavaScript e Selenium. I comandi di verifica descritti qui richiedono quel checkout e gli strumenti di sviluppo indicati; non sono eseguibili dal solo ZIP installabile. Questi strumenti non sono dipendenze del tema in produzione.
+Il workflow di release crea lo ZIP installabile con `git archive`. L’archivio include componenti runtime, README, screenshot e licenze incluse. Le esclusioni in `.gitattributes` comprendono test, guide, workflow e istruzioni per i contributori.
 
-Lo ZIP usa `git archive` nel workflow `.github/workflows/zip.yml`, attivato alla pubblicazione di una release. Le esclusioni effettive sono in `.gitattributes`, compresi `AGENTS.md`, `docs/` e i file operativi elencati. Il README, lo screenshot, i componenti runtime e le licenze dei font rimangono inclusi. I riferimenti ai test in questi documenti sono destinati al checkout completo, non al contenuto ridotto dello ZIP. Non sono state modificate regole di packaging o workflow.
-
-Il workflow `.github/workflows/cpcs.yml` esegue i ClassicPress Directory Coding Standards su push/PR ed esclude `tests/`. Non equivale all'esecuzione delle suite funzionali seguenti. Non installare dipendenze automaticamente per eseguire i controlli.
+Il workflow CPCS esegue i ClassicPress Directory Coding Standards su push e pull request, escludendo `tests/`. Esegui separatamente i test funzionali.
 
 ## Test browser: prerequisiti e sicurezza
 
-Selenium/Firefox e WebDriver BiDi devono essere già configurati in un ambiente separato. Prima dell'uso leggere README/AGENTS di quell'ambiente; definire `BROWSER_TOOLS` con il suo percorso effettivo e `TEST_URL` con l'URL HTTPS locale autorizzato. Il suo `env.sh` deve definire `CODEX_BROWSER_ROOT` e `TMPDIR` coerenti con i controlli degli script. Non utilizzare profili personali, non registrare credenziali o cookie. Il launcher anonimo non deve essere usato per aggirare i controlli delle sessioni autenticate.
+Usa un profilo Firefox dedicato e un sito di prova locale. Imposta `BROWSER_TOOLS` sulla directory del runner, carica il relativo `env.sh` per configurare `CODEX_BROWSER_ROOT` e `TMPDIR`, e imposta `TEST_URL` sull’URL HTTPS locale dove accettato. Alcuni script richiedono percorsi fissi per gli artifact, uno specifico driver o un host particolare. Controlla i prerequisiti di ogni script. I dettagli del runner locale sono in [AGENTS.md](../../AGENTS.md#ambiente-locale-per-i-test-browser).
 
-Gli script attuali contengono vincoli espliciti a un volume esterno e a un ambiente macOS dedicato: non sono runner portabili senza verifica. `navigation-readonly-browser.py` contiene anche URL e risoluzione loopback fissati nel sorgente; non accetta `--url`. Il suo comando seguente documenta la procedura esistente, non una promessa di esecuzione su host arbitrari. Conservare i dettagli della singola installazione fuori dalla documentazione generale.
-
-I test che scrivono opzioni o menu richiedono autorizzazione esplicita, snapshot completi di esistenza, valori, tipi, chiavi e autoload, pulizia indipendente e verifica finale tramite nuovo processo WP-CLI. Non mettere operazioni necessarie dentro `assert`: Python ottimizzato deve mantenere test e ripristino operativi. Non creare contenuti permanenti o eliminare contenuti preesistenti per preparare fixture. Screenshot, log e snapshot rimangono fuori dai repository.
+Per i test autenticati usa una sessione separata e autorizzata. Tieni credenziali e cookie di sessione fuori dalle acquisizioni. Per test che scrivono opzioni o menu, usa un sito temporaneo o acquisisci snapshot completi di esistenza, valori, tipi, chiavi e autoload. Ripristina con una procedura indipendente e verifica in un nuovo processo WP-CLI. Tieni le operazioni essenziali di test e ripristino fuori dai controlli Python `assert`. Conserva screenshot, log e snapshot fuori dal repository. Prepara le fixture senza alterare i contenuti esistenti.
 
 ## Test delle impostazioni
 
@@ -38,7 +32,7 @@ wp --path=src eval-file src/wp-content/themes/githeme/tests/global-settings.php
 
 Il test usa le API reali e valori sovrascritti soltanto in memoria: non salva impostazioni e non crea contenuti. Verifica valori limite, ordine delle larghezze, input invalidi, avvisi non bloccanti, font selezionati, CSS dell'editor e classi header. La verifica di anteprima/pubblicazione del Customizer e delle richieste font effettive usa separatamente un browser autenticato.
 
-Accessibilità WCAG 2.2 AA, prestazioni e SEO tecnico sono obiettivi di sviluppo, non certificazioni della versione iniziale.
+Per i limiti delle verifiche di accessibilità, vedi [Accessibilità](accessibility.md).
 
 ## Test della homepage
 
@@ -92,7 +86,7 @@ Il test browser richiede Selenium già disponibile, il profilo dedicato e autori
   --url "$TEST_URL" --wp-path src
 ```
 
-Crea due menu temporanei usando pagine pubblicate esistenti, senza modificarle. Verifica menu assente, semplice e annidato, etichette lunghe, entrambi gli header, mouse, Tab/Shift+Tab, Enter/Space, Escape, focus al cambio di larghezza e viewport strette. A viewport costante prova variazioni di logo, contenitore, disposizione, famiglia tipografica e caricamento tardivo di un font locale; campiona il layout su più frame per verificare stabilità e ritorno alla modalità orizzontale. Queste variazioni avvengono soltanto nel DOM e vengono eliminate ricaricando la pagina. La prova senza JavaScript usa una preferenza del solo profilo dedicato; al termine ripristina e verifica la preferenza JavaScript originale del profilo. Rimuove esclusivamente i menu creati dal test e ripristina le opzioni originali, verificando anche tipi, assenza e autoload in un nuovo processo WP-CLI. Screenshot, snapshot e risultati restano negli artifact dell’ambiente esterno. L’opzione `--baseline` registra il comportamento precedente senza richiedere il collasso aggiuntivo a 1024/820 px.
+Crea due menu temporanei usando pagine pubblicate esistenti, senza modificarle. Verifica menu assente, semplice e annidato, etichette lunghe, entrambi gli header, mouse, Tab/Shift+Tab, Enter/Space, Escape, focus al cambio di larghezza e viewport strette. A viewport costante prova variazioni di logo, contenitore, disposizione, famiglia tipografica e caricamento tardivo di un font locale; campiona il layout su più frame per verificare stabilità e ritorno alla modalità orizzontale. Queste variazioni avvengono soltanto nel DOM e vengono eliminate ricaricando la pagina. La prova senza JavaScript usa una preferenza del solo profilo dedicato; al termine ripristina e verifica la preferenza JavaScript originale del profilo. Rimuove esclusivamente i menu creati dal test e ripristina le opzioni originali, verificando anche tipi, assenza e autoload in un nuovo processo WP-CLI. Screenshot, snapshot e risultati restano negli artifact dell’ambiente esterno.
 
 Sono test di viewport e tastiera in Firefox desktop, non prove su smartphone reali o certificazioni di accessibilità; resta necessaria la verifica con screen reader.
 
@@ -117,7 +111,7 @@ Usare questo test quando non è autorizzata alcuna modifica al database; il prec
 
 ## Verifiche della testata persistente
 
-Dalla radice ClassicPress eseguire `wp --path=src eval-file src/wp-content/themes/githeme/tests/sticky-header.php`. Verifica registrazione nativa, callback condizionali, default/intervalli rem, input non validi, lettura dei pixel delle prime prove, fallback del logo e caricamento condizionale degli asset con soli override in memoria. Un argomento facoltativo con la directory di output genera fixture PHP di testata e controlli fuori dal repository; la directory deve già esistere.
+Dalla radice ClassicPress eseguire `wp --path=src eval-file src/wp-content/themes/githeme/tests/sticky-header.php`. Verifica registrazione nativa, callback condizionali, default/intervalli rem, input non validi, conversione dei valori precedenti in pixel, fallback del logo e caricamento condizionale degli asset con soli override in memoria. Un argomento facoltativo con la directory di output genera fixture PHP di testata e controlli fuori dal repository; la directory deve già esistere.
 
 `tests/sticky-header-browser.py` controlla sul frontend Standard l'assenza degli asset aggiuntivi e i sorgenti serviti, oltre alle fixture DOM per modalità persistenti, disposizioni inline/stacked, larghezze desktop/mobile, RTL, offset della barra, sostituzioni ripetute del menu, focus, JavaScript disabilitato e movimento ridotto. `tests/customizer-header-browser.py` verifica visibilità sincrona, conservazione di checkbox/logo/altezza, inserimento tardivo del campo modalità e dimensioni rem con font radice di 16/20 px. Incorpora i font del tema soltanto nel documento di prova, evitando errori CORS dei font dovuti all'origine opaca delle fixture.
 
@@ -139,19 +133,32 @@ Per la regressione frontend includere homepage, pagina e articolo, cinque compon
 
 Le suite PHP `tests/gallery-slider.php`, `tests/gallery-widget.php`, `tests/featured-posts.php`, `tests/category-archives.php`, `tests/footer.php` e `tests/page-title-integration.php` si eseguono con `wp eval-file` nel checkout ClassicPress. Usano letture e fixture in memoria; richiedono contenuti locali esistenti secondo gli script. `tests/page-title.php` è invece un test isolato eseguibile direttamente con PHP.
 
-Le corrispondenti verifiche browser e quelle per tipografia e `githeme-wide` usano Firefox/Selenium già disponibili e gli artifact esterni. Le fixture DOM non equivalgono all'aggiunta e al salvataggio di un widget in amministrazione. La persistenza di Featured Posts e Gallery Slider richiede anche una verifica amministrativa reale: modifica del widget, salvataggio, ricaricamento, controllo del frontend e ripristino delle impostazioni originali. Le fixture DOM non equivalgono a questa verifica.
+Per slider, galleria Masonry e lightbox, esporta le fixture con WP-CLI e avvia la suite Selenium corrispondente. Imposta `ARTIFACTS` su una directory esterna esistente accettata dal runner. Le esportazioni richiedono allegati immagine già presenti.
+
+```sh
+THEME=src/wp-content/themes/githeme
+wp --path=src eval-file "$THEME/tests/gallery-slider.php" json > "$ARTIFACTS/slider.json"
+wp --path=src eval-file "$THEME/tests/gallery-masonry.php"
+wp --path=src eval-file "$THEME/tests/lightbox.php" json masonry > "$ARTIFACTS/lightbox.json"
+. "$BROWSER_TOOLS/env.sh"
+"$CODEX_BROWSER_ROOT/venv/bin/python" "$THEME/tests/gallery-slider-browser.py" --fixtures "$ARTIFACTS/slider.json" --javascript
+"$CODEX_BROWSER_ROOT/venv/bin/python" "$THEME/tests/lightbox-browser.py" "$ARTIFACTS/lightbox.json"
+"$CODEX_BROWSER_ROOT/venv/bin/python" "$THEME/tests/lightbox-browser.py" --grid-lanes "$ARTIFACTS/lightbox.json"
+```
+
+Ometti `masonry` dall’esportazione del lightbox per verificare gallerie native e slider. L’opzione `--grid-lanes` modifica solo il profilo Firefox temporaneo e richiede una build compatibile. Senza `--javascript`, la suite dello slider esegue la prova senza script.
+
+Per verificare le categorie e i form dei widget, esegui `wp eval-file tests/gallery-category.php json` con il tema attivo in un’installazione temporanea che definisce `GITHEME_DISPOSABLE_GALLERY_TEST` nella configurazione. Esporta lo standard output in `category.json` e passalo a `tests/gallery-category-browser.py`. Aggiungi `--masonry` per verificare il form Masonry. La suite PHP crea e rimuove record di allegati e termini temporanei.
+
+Le fixture DOM verificano presentazione e interazione. Per verificare la persistenza modifica un widget in amministrazione, salva, ricarica e controlla l’output sul frontend. Al termine ripristina le eventuali impostazioni originali.
 
 ## Compatibilità del Customizer
 
-Le impostazioni globali di GiTheme utilizzano `refresh`; i menu usano il Selective Refresh nativo di ClassicPress. Il tema non modifica il core né introduce workaround che alterano la firma dei contesti dei menu. Il JavaScript di navigazione gestisce la sostituzione del markup del menu durante l’anteprima.
-
-Alcuni problemi del Customizer aggiornato sono documentati e corretti nelle PR ClassicPress [#2826](https://github.com/ClassicPress/ClassicPress/pull/2826), [#2827](https://github.com/ClassicPress/ClassicPress/pull/2827) e [#2828](https://github.com/ClassicPress/ClassicPress/pull/2828). Si tratta di interventi al core, non di requisiti o patch inclusi in GiTheme.
-
-Le verifiche su ClassicPress 2.7 e sul ramo di sviluppo sono distinte: non implicano una matrice di compatibilità completa per tutte le combinazioni di plugin, browser e versioni del core.
+Le impostazioni globali del tema usano il trasporto `refresh`. I menu già presenti in anteprima usano il Selective Refresh nativo di ClassicPress. La navigazione si riallinea dopo la sostituzione del markup. La prima assegnazione o la rimozione di un menu può richiedere un aggiornamento completo. Verifica anteprima, pubblicazione e valori salvati sull’installazione di destinazione.
 
 ## Verifiche delle integrazioni facoltative
 
-Controllare CSS e formattazione FX Builder, parser FX Shortcodes nei diversi contesti e aggiornamento dei widget nel Customizer riscritto. La regressione di riferimento non sostituisce ogni combinazione dei plugin. FX Builder Widgets può esporre pubblicamente il proprio tipo di contenuto e archivio: verificarne l’uso e la pubblicazione nel sito di destinazione, senza introdurre dipendenze nel tema.
+Controllare CSS e formattazione FX Builder, parser FX Shortcodes nei diversi contesti e aggiornamento dei widget nel Customizer. Verifica le combinazioni di plugin usate sul sito di destinazione. FX Builder Widgets può esporre pubblicamente il proprio tipo di contenuto e archivio: verificarne l’uso e la pubblicazione nel sito di destinazione, senza introdurre dipendenze nel tema.
 
 ## Criteri per i contributori
 

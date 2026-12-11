@@ -1,6 +1,6 @@
 # Configurazione
 
-Materiale tecnico separato dal README; valori verificati nelle definizioni correnti di `inc/settings.php`, `inc/customizer.php` e `inc/sticky-header.php`. Per i confini dell'integrazione e l'editor vedere [Architettura](architecture.md); per gli avvisi vedere [Accessibilità](accessibility.md).
+Usa questa guida per configurare GiTheme. Vedi [Architettura](architecture.md) per integrazioni ed editor e [Accessibilità](accessibility.md) per interazione e contrasto.
 
 ## Impostazioni globali
 
@@ -149,15 +149,47 @@ Gli ID stabili delle aree sono `homepage-hero` e `homepage-content`. Funzionano 
 
 Non viene aggiunto `front-page.php`: restano valide la gerarchia nativa e i template assegnati alle pagine che utilizzano header e footer standard del tema. Template esterni che sostituiscono completamente header/footer devono gestire autonomamente il rendering. Non sono introdotti ordinamenti proprietari, nuove opzioni Customizer o sistemi di sezioni.
 
-## Widget, archivi e titolo delle pagine
+## Widget Articoli in evidenza
 
-Il [README](../../README.md) descrive i widget nativi GiTheme – Featured Posts e GiTheme – Gallery Slider, le modalità di selezione, gli archivi di categoria a 12 articoli per pagina e lo shortcode `[gallery layout="slider"]`. I widget riutilizzano card e gallerie esistenti, senza opzioni estetiche aggiuntive. Le righe Default di FX Builder possono usare `githeme-wide` per raggiungere `--width-layout`; non cambia la larghezza `--width-wide` né il rendering Full Width del plugin.
+Aggiungi **GiTheme – Articoli in evidenza** da **Aspetto → Widget** a Homepage Hero, Homepage Content, Footer o a un’altra area registrata. Il titolo è facoltativo. Il widget riusa le schede degli archivi categoria e dispone fino a tre colonne secondo la larghezza disponibile. Funziona senza plugin o impostazioni grafiche dedicate.
 
-“Hide page title” usa il post meta `_githeme_hide_page_title` soltanto sulle pagine. Non altera titolo salvato, document title o heading del contenuto; autosave e revisioni non riscrivono la preferenza. La tipografia editoriale responsive e i margini condivisi con il Classic Editor rispettano la dimensione base e la scala configurate, senza cambiare i livelli semantici.
+| Selezione | Comportamento |
+|---|---|
+| **Ultimi articoli pubblicati** | Mostra gli articoli pubblicati più recenti. Il numero predefinito è 3 e l’intervallo è 1–50. |
+| **Articoli di una categoria** | Include le sottocategorie. Si applica lo stesso numero di articoli. |
+| **ID degli articoli selezionati manualmente** | Usa gli ID separati da virgole nell’ordine indicato. Il conteggio automatico viene ignorato. |
+
+Sono mostrati solo gli articoli pubblicati. ID duplicati, mancanti, non pubblicati o riferiti ad altri tipi di contenuto vengono ignorati. Una selezione vuota non produce output. In modalità categoria, l’etichetta della scheda usa la categoria assegnata più profonda nel ramo selezionato, o la categoria selezionata se necessario. Nelle altre modalità usa la categoria assegnata più profonda in assoluto. A parità di profondità si usa l’ID di termine più basso. Le schede mantengono il riassunto nativo e omettono l’area immagine se manca un’immagine in evidenza.
+
+## Archivi di categoria
+
+Gli archivi di categoria usano schede responsive, in genere su tre colonne su desktop, due su tablet e una su mobile, in base alla larghezza disponibile. Ogni scheda mostra titolo, immagine in evidenza in formato 16:9 quando presente e riassunto nativo, con precedenza per quello manuale. Se manca l’immagine, la relativa area viene omessa.
+
+Sull’immagine compare la sottocategoria assegnata più specifica nell’archivio corrente, o la categoria corrente in sua assenza. Colori e tipografia seguono le impostazioni del tema. La paginazione nativa centrata mostra 12 articoli per pagina. Gli altri tipi di archivio mantengono la loro presentazione.
+
+## Visibilità del titolo per pagina
+
+Nell’editor della pagina, seleziona **Nascondi il titolo della pagina** nel riquadro **Titolo della pagina** per omettere il titolo del template. I titoli sono visibili per impostazione predefinita. L’opzione riguarda solo le pagine e lascia intatti il titolo salvato, quello del browser e i titoli del contenuto o del builder. Autosalvataggi e revisioni preservano la preferenza. Il tema la memorizza nel metadato `_githeme_hide_page_title`.
+
+## Galleria nativa a scorrimento
+
+Nell’editor classico o in un widget **Testo** nativo, anche in Homepage Hero, usa:
+
+```text
+[gallery layout="slider" ids="12,34,56"]
+```
+
+Sostituisci gli ID di esempio con quelli degli allegati immagine. Il widget nativo **Galleria** mostra una galleria standard. Per lo slider usa un widget Testo o [GiTheme – Galleria a scorrimento](#widget-galleria-a-scorrimento). La dimensione predefinita è `large`. I valori espliciti come `size="medium"` e `size="full"` sono rispettati. Le gallerie standard usano il valore nativo `thumbnail`.
+
+Se tutte le dimensioni native sono disponibili e il browser supporta le unità dei container CSS, le immagini condividono un’altezza responsive, con larghezze proporzionali e senza ritagli. L’immagine sorgente più piccola limita l’altezza comune, quindi una foto a bassa risoluzione può ridurre l’altezza di tutta la galleria. Con dimensioni mancanti o senza supporto per le unità dei container, le immagini mantengono le altezze naturali.
+
+Lo slider usa lo scorrimento orizzontale e CSS Scroll Snap. Lo script viene caricato una sola volta per pagina quando una galleria usa lo slider. I pulsanti Precedente e Successiva appaiono quando occorre scorrere e lo script porta in vista i link delle immagini che ricevono il focus. Usa Tab e Maiusc+Tab per link e pulsanti, le frecce nell’area di scorrimento focalizzabile, oppure touch, trackpad o barra nativa. Lo scorrimento da pulsante è fluido salvo la preferenza di movimento ridotto. Le correzioni del focus sono immediate e non c’è riproduzione automatica. Senza JavaScript l’area resta utilizzabile e può servire scorrere a mano per portare completamente in vista l’immagine focalizzata.
+
+Il layout richiede l’estensione DOM di PHP e markup riconoscibile. Gallerie vuote, immagini singole, feed e markup sostitutivo incompatibile mantengono l’output nativo.
 
 ## Widget Galleria a scorrimento
 
-Imposta **Selezione** nel widget **GiTheme – Galleria a scorrimento** dalla schermata Widget o dal Customizer.
+Aggiungi **GiTheme – Galleria a scorrimento** a qualsiasi area registrata da **Aspetto → Widget** o dal Customizer. Imposta un titolo facoltativo e scegli **Selezione**. Il widget può essere usato insieme a FX Builder Widgets.
 
 | Modalità | Impostazioni e comportamento |
 |---|---|

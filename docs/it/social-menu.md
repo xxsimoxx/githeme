@@ -4,6 +4,18 @@ GiTheme mette a disposizione una posizione di menu facoltativa, denominata `soci
 
 Il menu utilizza il normale walker di ClassicPress: ordine delle voci, gerarchia, URL, destinazioni e attributi dei collegamenti rimangono quelli nativi. Ai collegamenti riconosciuti viene associata un'icona SVG e un'etichetta accessibile agli screen reader; i collegamenti non riconosciuti mantengono il testo visibile. Nel menu social i collegamenti non sono sottolineati, ma restano visibili i bordi al passaggio del puntatore e gli indicatori di focus da tastiera. Sul frontend non è richiesto JavaScript.
 
+## Configurare il menu Social
+
+Da **Aspetto → Menu**, crea un menu nativo con link personalizzati e assegnalo a **Social**. Appare in una riga dedicata del footer che va a capo, con o senza widget nel footer. Un menu vuoto o non assegnato non genera output. Non servono impostazioni dedicate nel Customizer.
+
+## Servizi riconosciuti
+
+Sono riconosciuti Facebook, Instagram, LinkedIn, YouTube, X/Twitter, Threads, TikTok, Pinterest, Mastodon, WhatsApp, Telegram, GitHub, WordPress, Vimeo, Spotify, Behance, email (`mailto:`), telefono (`tel:`) e Google Maps. Per Google Maps sono riconosciuti `maps.app.goo.gl`, `maps.google.com`, il percorso `/maps` su `google.com` e `www.google.com` e il percorso `/maps` su `goo.gl`. Gli altri URL di Google mantengono le etichette testuali. Google Maps usa un segnaposto generico.
+
+Le istanze Mastodon predefinite sono `mastodon.social`, `mastodon.online`, `mstdn.social`, `mas.to`, `fosstodon.org` e `hachyderm.io`. Usa il filtro qui sotto per aggiungerne altre.
+
+Il menu usa il colore dei link configurato sullo sfondo del footer e calcola un colore di primo piano a contrasto quando necessario. Il contorno del focus è calcolato per la superficie del footer e le icone ereditano il colore del link tramite `currentColor`.
+
 ## Personalizzare le icone con `githeme_social_links_icons`
 
 Il filtro `githeme_social_links_icons` riceve e restituisce un array associativo di regole per il riconoscimento dei servizi. Le regole vengono applicate all'URL originale della voce di menu, prima della resa del titolo: il filtro non analizza l'HTML generato e non effettua richieste di rete o ricerche dei servizi.
@@ -80,5 +92,3 @@ I test pertinenti alla funzione sono distribuiti tra:
 
 - `tests/social-menu.php`: riconoscimento degli URL, collegamenti telefonici, accessibilità, footer vuoto, rendering del menu e interazione con i filtri del Customizer;
 - `tests/social-menu-browser.py`: comportamento visivo del footer, adattamento responsive, decorazione dei collegamenti, hover e focus da tastiera.
-
-Le verifiche dei difetti interni del Customizer di ClassicPress e la relativa cronologia diagnostica non fanno parte della documentazione funzionale del menu social. Per il contesto delle correzioni al core, vedere le PR [#2826](https://github.com/ClassicPress/ClassicPress/pull/2826), [#2827](https://github.com/ClassicPress/ClassicPress/pull/2827) e [#2828](https://github.com/ClassicPress/ClassicPress/pull/2828).

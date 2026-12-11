@@ -1,6 +1,6 @@
 # Configuration
 
-Technical reference separate from the README; values checked against current definitions in `inc/settings.php`, `inc/customizer.php`, and `inc/sticky-header.php`. See [Architecture](architecture.md) for integration boundaries and editor behavior, and [Accessibility](accessibility.md) for warnings.
+Use this reference to configure GiTheme. See [Architecture](architecture.md) for integration and editor behavior, and [Accessibility](accessibility.md) for interaction and contrast checks.
 
 ## Global settings
 
@@ -136,15 +136,47 @@ Stable area IDs are `homepage-hero` and `homepage-content`. They use `register_s
 
 No `front-page.php` is added: native hierarchy and assigned page templates using the theme's standard header and footer remain valid. External templates that replace the entire header/footer must handle rendering themselves. No proprietary ordering, new Customizer options, or section systems are introduced.
 
-## Widgets, archives, and page titles
+## Featured Posts widget
 
-The [README](../README.md) describes the native GiTheme – Featured Posts and GiTheme – Gallery Slider widgets, selection modes, category archives with 12 posts per page, and `[gallery layout="slider"]` shortcode. Widgets reuse existing cards and galleries without additional visual options. FX Builder Default rows can use `githeme-wide` to reach `--width-layout`; this does not change `--width-wide` or the plugin's Full Width rendering.
+Add **GiTheme – Featured Posts** under **Appearance → Widgets** to Homepage Hero, Homepage Content, Footer, or another registered widget area. The title is optional. The widget uses the category archive cards and fits up to three columns to the available width. It needs no plugin or separate appearance settings.
 
-“Hide page title” uses the `_githeme_hide_page_title` post meta only for pages. It does not change the saved title, document title, or content headings; autosaves and revisions do not rewrite the preference. Responsive editorial typography and margins shared with the Classic Editor respect configured base size and scale without changing semantic heading levels.
+| Selection | Behavior |
+|---|---|
+| **Latest published posts** | Shows the latest published posts. The count defaults to 3 and accepts 1–50. |
+| **Posts in a category** | Includes descendants of the selected category. The same count applies. |
+| **Manual post IDs** | Uses comma-separated post IDs in the entered order and ignores the automatic count. |
+
+Only published posts are shown. Duplicate, missing, unpublished, and non-post IDs are skipped. No results produce no widget output. In category mode, the card label uses the deepest assigned category in the selected branch, or the selected category if needed. Other modes choose the deepest assigned category. Equal depths use the lowest term ID. All modes preserve native excerpts and omit the image area when a featured image is missing.
+
+## Category archives
+
+Category archives use responsive cards, typically three columns on desktop, two on tablet, and one on mobile, based on the available container width. Cards show the title, a 16:9 featured image when available, and the native excerpt, with preference for a manual excerpt. Cards without a featured image omit that area.
+
+The image overlay names the most specific assigned subcategory within the current archive, or the current category if none applies. Colors and typography follow the theme settings. Centered native pagination shows 12 posts per page. Other archive types keep their own presentation.
+
+## Per-page title visibility
+
+In the page editor, select **Hide page title** in the **Page title** box to omit that page's template heading. Titles are visible by default. This setting applies only to pages and leaves the saved title, browser title, content headings, and builder headings in place. Autosaves and revisions preserve the preference. The theme stores it as `_githeme_hide_page_title` post meta.
+
+## Native gallery slider
+
+In the classic editor or a native **Text** widget, including one in Homepage Hero, use:
+
+```text
+[gallery layout="slider" ids="12,34,56"]
+```
+
+Replace the example IDs with image attachment IDs. The native **Gallery** widget displays a standard gallery. Use a Text widget or [GiTheme – Gallery Slider](#gallery-slider-widget) for a slider. The size defaults to `large`. Explicit sizes such as `size="medium"` or `size="full"` are preserved. Ordinary galleries use ClassicPress's default `thumbnail` size.
+
+When all native image dimensions are known and the browser supports CSS container units, images have a shared responsive height, proportional widths, and no cropping. The smallest source image caps the common height, so a low-resolution image can reduce the height of the whole gallery. With missing dimensions or no container-unit support, images keep their natural heights.
+
+The slider uses horizontal scrolling and CSS Scroll Snap. Its script is loaded once per page when a slider is enhanced. Previous and Next appear when scrolling is needed and the script brings focused image links into view. Use Tab and Shift+Tab for links and buttons, arrow keys on the focusable scroll area, or touch, trackpad, or the native scrollbar. Button navigation is smooth unless reduced motion is requested. Focus corrections are immediate and there is no autoplay. Without JavaScript, the scroll area remains usable and a focused image may need manual scrolling to become fully visible.
+
+Enhancement requires PHP's DOM extension and recognizable native gallery markup. Empty galleries, single images, feeds, and incompatible replacement markup keep native output.
 
 ## Gallery Slider widget
 
-Set **Selection** in **GiTheme – Gallery Slider** from Widgets or the Customizer.
+Add **GiTheme – Gallery Slider** to any registered area from **Appearance → Widgets** or the Customizer. Set an optional title and choose **Selection**. The widget works alongside FX Builder Widgets.
 
 | Mode | Settings and behavior |
 |---|---|

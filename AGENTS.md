@@ -24,7 +24,7 @@
 - Contenuti delle singole pagine nell'editor classico; impostazioni globali di presentazione nel Customizer tramite `theme_mod`.
 - Usare soltanto API pubbliche; esaminare il Customizer del branch locale attivo senza presumere compatibilità JavaScript storica.
 - Controlli semplici, preferibilmente una sola impostazione per controllo, default espliciti e validazione/sanitizzazione appropriate.
-- Le segnalazioni di contrasto sono informative e non impediscono il salvataggio. Calcoli PHP/JS indipendenti dall’interfaccia, costanti e soglie definite in PHP ed esportate a JS, con test di parità. Pannello server-rendered e aggiornamenti da eventi DOM standard degli input di cui il tema possiede il markup. Annunci polite aggregati dopo una pausa, mai focus automatico. Non utilizzare il proxy incompleto di wp.customize: documentare le API mancanti senza patch al core o polyfill nel tema.
+- Le segnalazioni di contrasto sono informative e non impediscono il salvataggio. Calcoli PHP/JS indipendenti dall’interfaccia, costanti e soglie definite in PHP ed esportate a JS, con test di parità. Pannello server-rendered e aggiornamenti da eventi DOM standard degli input di cui il tema possiede il markup. Annunci polite aggregati dopo una pausa, mai focus automatico. Usare API pubbliche e normali eventi DOM per il Customizer. Evitare patch al core e polyfill nel tema.
 - Il testo dei pulsanti sceglie bianco o nero secondo il contrasto migliore. Usare font locali con licenze incluse; dichiarare solo la famiglia selezionata e lasciare il caricamento dei file al loro effettivo utilizzo.
 - Larghezze: validare contenuto ≤ estesa ≤ layout considerando le modifiche simultanee. I limiti difensivi di rendering non devono riscrivere i valori salvati.
 - Header in linea o centrato con menu sotto: mantenere un solo menu nel DOM.
@@ -48,3 +48,9 @@
 - Titolo visibile per default e sempre presente senza logo; motto indipendente, nascosto sulle nuove attivazioni. Inizializzare una sola volta il flag del motto preesistente in amministrazione/attivazione per preservare le configurazioni legacy, senza riscrivere titolo o motto.
 - Controlli checkbox: usare contenitore e associazioni native (customize-inside-control-row, for/id, aria-describedby), binding pubblico link() e valore HTML stabile 1. Nessun override CSS per compensare markup incompleto.
 - Il contrasto informativo include testo/link rispetto agli sfondi di header e footer; nessun blocco del salvataggio e nessuna correzione automatica dei colori.
+
+## Ambiente locale per i test browser
+
+- Usa il runner esistente in `/Volumes/Simo/Development/codex-browser-tools`. Leggi il suo README e AGENTS prima di usarlo. Carica `env.sh` per configurare `CODEX_BROWSER_ROOT` e `TMPDIR`, con profili temporanei o dedicati e artifact esterni al repository.
+- Il sito locale del runner è `https://githeme:8890/`. `tests/navigation-readonly-browser.py` usa quell’URL e la risoluzione loopback definiti nello script. I runner con percorsi fissi richiedono le fixture nelle directory previste dal sorgente.
+- Per le prove autenticate usa solo il profilo dedicato e una sessione autorizzata. Il launcher anonimo è riservato alle prove anonime. Conserva le precauzioni e i comandi delle [guide di sviluppo](docs/it/development.md).

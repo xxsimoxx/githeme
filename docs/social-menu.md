@@ -4,6 +4,18 @@ GiTheme provides an optional menu location named `social`, displayed in a dedica
 
 The menu uses ClassicPress's standard walker: item order, hierarchy, URLs, targets, and link attributes retain their native behavior. Recognized links receive an SVG icon and a screen-reader-accessible label; unrecognized links retain their visible text. Links in the social menu have no underline, while pointer-hover borders and keyboard-focus indicators remain visible. No frontend JavaScript is required.
 
+## Set up the Social menu
+
+Under **Appearance → Menus**, create a native menu with custom links and assign it to **Social**. It appears in its own wrapping footer row, with or without footer widgets. An empty or unassigned menu produces no footer output. The menu needs no dedicated Customizer setting.
+
+## Recognized services
+
+Facebook, Instagram, LinkedIn, YouTube, X/Twitter, Threads, TikTok, Pinterest, Mastodon, WhatsApp, Telegram, GitHub, WordPress, Vimeo, Spotify, Behance, email (`mailto:`), telephone (`tel:`), and Google Maps are recognized. Google Maps matches `maps.app.goo.gl`, `maps.google.com`, the `/maps` path on `google.com` and `www.google.com`, and the `/maps` path on `goo.gl`. Unrelated Google URLs keep their text labels. Google Maps uses a generic location pin.
+
+Default Mastodon instances are `mastodon.social`, `mastodon.online`, `mstdn.social`, `mas.to`, `fosstodon.org`, and `hachyderm.io`. Add other instances with the filter below.
+
+The menu uses the configured link color on the footer background and calculates a contrasting foreground when needed. The focus outline is calculated for the footer surface, and icons inherit the link color through `currentColor`.
+
 ## Customize icons with `githeme_social_links_icons`
 
 The `githeme_social_links_icons` filter receives and returns an associative array of service-matching rules. Rules are applied to the menu item's original URL before its title is rendered: the filter does not inspect generated HTML, make network requests, or discover services.
@@ -80,5 +92,3 @@ Relevant tests include:
 
 - `tests/social-menu.php`: URL matching, telephone links, accessibility, empty footer, menu rendering, and interaction with Customizer filters;
 - `tests/social-menu-browser.py`: footer presentation, responsive behavior, link decoration, hover, and keyboard focus.
-
-Tests of internal ClassicPress Customizer defects and their diagnostic history are outside this feature documentation. For the related core fixes, see PRs [#2826](https://github.com/ClassicPress/ClassicPress/pull/2826), [#2827](https://github.com/ClassicPress/ClassicPress/pull/2827), and [#2828](https://github.com/ClassicPress/ClassicPress/pull/2828).
