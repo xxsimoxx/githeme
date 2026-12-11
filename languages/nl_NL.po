@@ -2,7 +2,7 @@
 # Distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: GiTheme 1.1.0\n"
+"Project-Id-Version: GiTheme 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/xxsimoxx/githeme/issues\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-12-10 15:44+0100\n"
