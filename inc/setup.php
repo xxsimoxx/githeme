@@ -48,6 +48,19 @@ function githeme_enqueue_fx_shortcodes_style() {
 }
 add_action( 'wp_enqueue_scripts', 'githeme_enqueue_fx_shortcodes_style', 20 );
 
+/** FAQ4u enqueues its stylesheet during shortcode rendering. */
+function githeme_enqueue_faq4u_style() {
+	if ( wp_style_is( 'faq4u-styles', 'enqueued' ) ) {
+		wp_enqueue_style(
+			'githeme-faq4u',
+			get_template_directory_uri() . '/assets/css/faq4u.css',
+			array( 'githeme-style', 'faq4u-styles' ),
+			wp_get_theme( get_template() )->get( 'Version' )
+		);
+	}
+}
+add_action( 'wp_footer', 'githeme_enqueue_faq4u_style', 19 );
+
 function githeme_register_widget_areas() {
 	foreach ( array(
 		'homepage-hero'    => __( 'Homepage Hero', 'githeme' ),

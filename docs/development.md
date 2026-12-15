@@ -155,3 +155,9 @@ Check FX Builder CSS and formatting, FX Shortcodes parsing in different contexts
 ## Contributor guidelines
 
 Preserve native APIs, contextual escaping, and validation; avoid mandatory dependencies or site-specific customizations. Make focused fixes with relevant tests, without purely cosmetic refactoring. Do not change environments, plugins, data, or workflows to make a test pass without authorization. Distinguish core/tool limitations from theme defects and retain them in reports.
+
+## Development changelog
+
+### Unreleased
+
+- Add optional [Faq4u integration](faq4u.md). FAQ accordions follow the theme’s palette, typography, and content width. The compatibility stylesheet loads only where Faq4u enqueues its frontend styles.

@@ -40,7 +40,7 @@ La superficie derivata usa secondario e sfondo (6%/94%). Il footer utilizza inve
 
 ## Asset ed editor
 
-`githeme_enqueue_assets()` usa le API native. CSS frontend, navigazione, foglio dell'editor classico e integrazione FX usano la versione di `style.css` per la cache; gli asset informativi del Customizer usano `filemtime()`. Anche lo script dello slider usa la versione del tema ed è accodato solo dal rendering di una galleria effettivamente migliorata, senza duplicazioni fra shortcode e widget.
+`githeme_enqueue_assets()` usa le API native. CSS frontend, navigazione, foglio dell'editor classico e fogli delle integrazioni facoltative usano la versione di `style.css` per la cache; gli asset informativi del Customizer usano `filemtime()`. Anche lo script dello slider usa la versione del tema ed è accodato solo dal rendering di una galleria effettivamente migliorata, senza duplicazioni fra shortcode e widget.
 
 `githeme_editor_settings()` aggiunge font e proprietà a `content_style` tramite `tiny_mce_before_init` e `teeny_mce_before_init`, conservando l'eventuale stile precedente. Il CSS generato usa virgolette singole per i nomi delle famiglie di font aggiunti a `content_style`. Il foglio `assets/css/editor.css` non carica il layout del frontend nell'editor.
 
@@ -76,9 +76,9 @@ combinazioni logo/titolo/motto e la validazione delle nuove impostazioni.
 
 ## Plugin facoltativi
 
-Il tema usa `the_content()` e le normali API widget; funziona senza FX Builder, FX Shortcodes e FX Builder Widgets. Non richiama direttamente le loro API. I contenuti creati con un plugin possono comunque dipendere dal plugin per il rendering.
+Il tema usa `the_content()` e le normali API widget; funziona senza FX Builder, FX Shortcodes, FX Builder Widgets e Faq4u. Non richiama direttamente le loro API. I contenuti creati con un plugin possono comunque dipendere dal plugin per il rendering.
 
-La sola integrazione grafica dedicata riguarda i cinque componenti descritti in [FX Shortcodes](fx-shortcodes.md). Group, FX Builder e FX Builder Widgets non hanno integrazioni grafiche dedicate nel tema.
+I fogli dedicati coprono cinque componenti di [FX Shortcodes](fx-shortcodes.md) e gli accordion di [Faq4u](faq4u.md). Le righe di FX Builder possono usare la larghezza di layout del tema tramite la classe documentata.
 
 ## Licenze
 

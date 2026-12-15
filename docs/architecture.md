@@ -40,7 +40,7 @@ The derived surface blends secondary and background (6%/94%). The footer uses it
 
 ## Assets and editor
 
-`githeme_enqueue_assets()` uses native APIs. Frontend CSS, navigation, Classic Editor stylesheet, and FX integration use the `style.css` version for caching; Customizer informational assets use `filemtime()`. The slider script also uses the theme version and is enqueued only when an enhanced gallery is actually rendered, without duplication between shortcode and widget.
+`githeme_enqueue_assets()` uses native APIs. Frontend CSS, navigation, Classic Editor stylesheet, and optional plugin integration styles use the `style.css` version for caching; Customizer informational assets use `filemtime()`. The slider script also uses the theme version and is enqueued only when an enhanced gallery is actually rendered, without duplication between shortcode and widget.
 
 `githeme_editor_settings()` appends fonts and properties to `content_style` through `tiny_mce_before_init` and `teeny_mce_before_init`, preserving existing styles. Generated CSS uses single quotes for font family names when appended to `content_style`. `assets/css/editor.css` does not load the frontend layout into the editor.
 
@@ -72,9 +72,9 @@ Checkboxes use `WP_Customize_Control`, the native `customize-inside-control-row`
 
 ## Optional plugins
 
-The theme uses `the_content()` and standard widget APIs; it works without FX Builder, FX Shortcodes, and FX Builder Widgets. It does not directly call their APIs. Content created with a plugin may still require that plugin to render.
+The theme uses `the_content()` and standard widget APIs; it works without FX Builder, FX Shortcodes, FX Builder Widgets, and Faq4u. It does not directly call their APIs. Content created with a plugin may still require that plugin to render.
 
-The only dedicated visual integration covers the five components in [FX Shortcodes](fx-shortcodes.md). Group, FX Builder, and FX Builder Widgets have no dedicated visual integration in the theme.
+Dedicated styles cover five [FX Shortcodes](fx-shortcodes.md) components and [Faq4u](faq4u.md) accordions. FX Builder rows can opt into the theme’s layout width using the documented row class.
 
 ## Licenses
 

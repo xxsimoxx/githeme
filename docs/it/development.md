@@ -163,3 +163,9 @@ Controllare CSS e formattazione FX Builder, parser FX Shortcodes nei diversi con
 ## Criteri per i contributori
 
 Preservare API native, escaping contestuale e validazione; niente dipendenze obbligatorie o personalizzazioni per singoli siti. Correzioni circoscritte e test pertinenti, senza refactoring soltanto estetici. Non cambiare ambiente, plugin, dati o workflow per far passare un test senza autorizzazione. I limiti del core o degli strumenti devono essere distinti dai difetti del tema e conservati nei rapporti.
+
+## Changelog di sviluppo
+
+### Non ancora pubblicato
+
+- Aggiunta l’[integrazione facoltativa con Faq4u](faq4u.md). Gli accordion delle FAQ seguono palette, tipografia e larghezza del contenuto del tema. Il foglio di compatibilità viene caricato solo dove Faq4u accoda i propri stili frontend.

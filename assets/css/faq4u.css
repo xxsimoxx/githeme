@@ -1,0 +1,75 @@
+/* Optional FAQ4u presentation. Keep the native accordion and toolbar layout. */
+.faq4u-container,
+.faq4u-notice {
+	--f4u-bg: var(--color-background);
+	--f4u-surface: var(--color-surface);
+	--f4u-border: var(--color-border);
+	--f4u-border-strong: var(--color-text);
+	--f4u-text: var(--color-text);
+	--f4u-muted: var(--color-text);
+	--f4u-accent: var(--color-link);
+	--f4u-accent-soft: var(--color-background);
+	font-family: inherit;
+	line-height: inherit;
+}
+
+.entry-content > .faq4u-container { margin-inline: auto; }
+
+.faq4u-container .faq4u-section-title {
+	font-size: var(--githeme-prose-h2, calc(var(--font-size-base) * var(--heading-3)));
+}
+
+.faq4u-container :is(.faq4u-question, .faq4u-answer-inner, .faq4u-search-input) {
+	font-size: inherit;
+}
+
+.faq4u-container :is(.faq4u-cat-pill, .faq4u-text-btn, .faq4u-section-desc) { font-size: .9em; }
+.faq4u-container :is(.faq4u-section-badge, .faq4u-permalink) { font-size: .875em; }
+.faq4u-container .faq4u-pill-count { font-size: .85em; }
+.faq4u-container .faq4u-section-badge { font-family: inherit; }
+.faq4u-container :is(.faq4u-answer-inner, .faq4u-text-btn, .faq4u-sep, .faq4u-section-badge) { color: var(--f4u-text); }
+.faq4u-container .faq4u-section-badge { border-color: var(--f4u-border); }
+.faq4u-container .faq4u-answer-inner code { background: var(--f4u-bg); }
+.faq4u-container .faq4u-item:not([open]) { border-color: var(--f4u-border); }
+.faq4u-container .faq4u-item[open] { box-shadow: none; }
+
+.faq4u-container :is(.faq4u-cat-pill, .faq4u-text-btn, .faq4u-search-input, .faq4u-question) { min-height: 44px; }
+.faq4u-container .faq4u-search-wrap { min-width: 0; }
+.faq4u-container .faq4u-search-input::placeholder { color: var(--f4u-text); opacity: 1; }
+.faq4u-container .faq4u-cat-pill:not(.is-active) { border-color: var(--f4u-border); }
+.faq4u-container .faq4u-cat-pill.is-active {
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+	color: var(--color-button-text);
+}
+.faq4u-container .faq4u-cat-pill .faq4u-pill-count {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	color: inherit;
+}
+.faq4u-container .faq4u-text-btn { text-decoration: none; }
+.faq4u-container .faq4u-permalink { color: var(--f4u-text); text-decoration: underline; }
+.faq4u-container :is(.faq4u-search-input, .faq4u-question):focus-visible {
+	outline: 3px solid var(--f4u-text);
+	outline-offset: -3px;
+}
+
+@media (hover: hover) {
+	.faq4u-container :is(.faq4u-question, .faq4u-cat-pill:not(.is-active), .faq4u-text-btn):hover {
+		background-color: var(--f4u-surface);
+		background-color: color-mix(in srgb, currentColor 10%, transparent);
+	}
+
+	.faq4u-container .faq4u-question:hover { border-radius: .375rem; }
+	.faq4u-container .faq4u-cat-pill:not(.is-active):hover { border-color: currentColor; }
+	.faq4u-container :is(.faq4u-cat-pill.is-active, .faq4u-text-btn):hover {
+		text-decoration: underline;
+		text-underline-offset: .2em;
+	}
+	.faq4u-container .faq4u-permalink:hover { text-decoration-thickness: .15em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.faq4u-container :is(.faq4u-cat-pill, .faq4u-item),
+	.faq4u-container .faq4u-icon::before,
+	.faq4u-container .faq4u-icon::after { transition: none; }
+}

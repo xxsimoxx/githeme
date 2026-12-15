@@ -23,6 +23,8 @@ a frontend framework, a build step, or required plugins.
   an optional social links menu in the footer.
 - **Optional FX integration.** Selected FX Shortcodes follow the theme’s visual
   styles, and FX Builder rows can use the configured maximum layout width.
+- **Optional Faq4u integration.** FAQ accordions follow the theme’s palette,
+  typography, and content width.
 - **Progressive enhancement.** Modern CSS and minimal, conditionally loaded JavaScript. Essential content and navigation remain available without JavaScript.
 
 ## Requirements
@@ -50,6 +52,7 @@ a frontend framework, a build step, or required plugins.
 | Accessibility | [Read](https://github.com/xxsimoxx/githeme/blob/main/docs/accessibility.md) | [Leggi](https://github.com/xxsimoxx/githeme/blob/main/docs/it/accessibility.md) |
 | Development and testing | [Read](https://github.com/xxsimoxx/githeme/blob/main/docs/development.md) | [Leggi](https://github.com/xxsimoxx/githeme/blob/main/docs/it/development.md) |
 | FX Shortcodes and Builder | [Read](https://github.com/xxsimoxx/githeme/blob/main/docs/fx-shortcodes.md) | [Leggi](https://github.com/xxsimoxx/githeme/blob/main/docs/it/fx-shortcodes.md) |
+| Faq4u | [Read](https://github.com/xxsimoxx/githeme/blob/main/docs/faq4u.md) | [Leggi](https://github.com/xxsimoxx/githeme/blob/main/docs/it/faq4u.md) |
 | Social menu | [Read](https://github.com/xxsimoxx/githeme/blob/main/docs/social-menu.md) | [Leggi](https://github.com/xxsimoxx/githeme/blob/main/docs/it/social-menu.md) |
 
 ## Available languages
