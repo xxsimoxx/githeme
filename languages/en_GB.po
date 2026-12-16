@@ -378,70 +378,86 @@ msgstr "Identity left, navigation right"
 msgid "Identity centered, navigation below"
 msgstr "Identity centred, navigation below"
 
+#: inc/customizer.php:205
+msgid "Navigation style"
+msgstr "Navigation style"
+
+#: inc/customizer.php:207
+msgid "Classic"
+msgstr "Classic"
+
+#: inc/customizer.php:208
+msgid "Underline"
+msgstr "Underline"
+
 #: inc/customizer.php:209
+msgid "Filled"
+msgstr "Filled"
+
+#: inc/customizer.php:223
 msgid "Color contrast"
 msgstr "Colour contrast"
 
-#: inc/customizer.php:210
+#: inc/customizer.php:224
 msgid "Text / background"
 msgstr "Text / background"
 
-#: inc/customizer.php:211
+#: inc/customizer.php:225
 msgid "Links / background"
 msgstr "Links / background"
 
-#: inc/customizer.php:212
+#: inc/customizer.php:226
 msgid "Button text / primary"
 msgstr "Button text / primary"
 
-#: inc/customizer.php:213 inc/settings.php:288
+#: inc/customizer.php:227 inc/settings.php:292
 msgid "Header text / background"
 msgstr "Header text / background"
 
-#: inc/customizer.php:214 inc/settings.php:289
+#: inc/customizer.php:228 inc/settings.php:293
 msgid "Header links / background"
 msgstr "Header links / background"
 
-#: inc/customizer.php:215 inc/settings.php:290
+#: inc/customizer.php:229 inc/settings.php:294
 msgid "Footer text / background"
 msgstr "Footer text / background"
 
-#: inc/customizer.php:216 inc/settings.php:291
+#: inc/customizer.php:230 inc/settings.php:295
 msgid "Footer links / background"
 msgstr "Footer links / background"
 
-#: inc/customizer.php:217
+#: inc/customizer.php:231
 msgid "Adequate"
 msgstr "Adequate"
 
-#: inc/customizer.php:218
+#: inc/customizer.php:232
 msgid "Insufficient"
 msgstr "Insufficient"
 
-#: inc/customizer.php:219
+#: inc/customizer.php:233
 msgid "Not calculated"
 msgstr "Not calculated"
 
-#: inc/customizer.php:220
+#: inc/customizer.php:234
 msgid "Enter a valid hexadecimal color (#RGB or #RRGGBB)."
 msgstr "Enter a valid hexadecimal colour (#RGB or #RRGGBB)."
 
-#: inc/customizer.php:221
+#: inc/customizer.php:235
 msgid "Results update as you edit. Screen reader updates are grouped after a short pause. Contrast advice does not block saving."
 msgstr "Results update as you edit. Screen reader updates are grouped after a short pause. Contrast advice does not block saving."
 
 #. translators: 1: contrast pair label, 2: status, 3: formatted contrast ratio or validation help. Keep the numbered placeholders unchanged. Used in JavaScript screen reader announcements.
-#: inc/customizer.php:223
+#: inc/customizer.php:237
 msgid "%1$s: %2$s. %3$s"
 msgstr "%1$s: %2$s. %3$s"
 
 #. translators: 1: contrast ratio, 2: minimum required ratio. Keep the numbered placeholders unchanged. Also used in JavaScript.
-#: inc/customizer.php:225
+#: inc/customizer.php:239
 msgid "%1$s:1 · minimum %2$s:1"
 msgstr "%1$s:1 · minimum %2$s:1"
 
 #. translators: 1: foreground hex color, 2: background hex color. Keep the numbered placeholders unchanged. Also used in JavaScript.
-#: inc/customizer.php:227
+#: inc/customizer.php:241
 msgid "%1$s on %2$s"
 msgstr "%1$s on %2$s"
 
@@ -479,17 +495,17 @@ msgid "Hide page title"
 msgstr "Hide page title"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:281
+#: inc/settings.php:285
 msgid "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:285
+#: inc/settings.php:289
 msgid "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 
 #. translators: 1: contrast pair, 2: ratio, 3: threshold.
-#: inc/settings.php:296
+#: inc/settings.php:300
 msgid "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 msgstr "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 

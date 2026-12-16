@@ -29,6 +29,7 @@ Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`
 | Layout massimo | `76rem` | `60–100rem`, passo `1` |
 | Altezza massima logo | `5rem` | `2–8rem`, passo `0,25` |
 | Disposizione della testata | Identità a sinistra, menu a destra | In linea oppure identità centrata con menu sotto |
+| Stile di navigazione | Classico | Classico, Sottolineato, Con riempimento |
 | Comportamento della testata | Standard | Standard, Persistente, Persistente compatta |
 | Testata persistente sui dispositivi mobili | Disabilitata | Booleano; visibile in Persistente e Persistente compatta |
 | Logo compatto | Nessuno | Immagine facoltativa della libreria; visibile solo in Persistente compatta |
@@ -37,6 +38,16 @@ Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`
 Le dimensioni restano relative alle preferenze del browser; lo zoom non è limitato. La scala dei titoli usa rapporti coerenti per tutti i livelli, condivisi con l'editor classico. Le larghezze sono massime, non dimensioni fisse: `contenuto ≤ estesa ≤ layout`. Gli elementi diretti del contenuto con classe `alignwide` o `alignfull` possono utilizzare rispettivamente la larghezza estesa o quella disponibile nel layout.
 
 Valori incoerenti delle larghezze generano errori di validazione nel Customizer, anche quando più impostazioni cambiano insieme. Valori preesistenti non validi sono limitati soltanto nel rendering, segnalati nella sezione e nella schermata Temi e **mai riscritti automaticamente**.
+
+## Stile di navigazione
+
+In **Customizer → Testata → Stile di navigazione** puoi scegliere come il menu principale evidenzia la pagina corrente.
+
+- **Classico** è lo stile predefinito e conserva la resa delle installazioni esistenti. La voce corrente ha una parentesi laterale nel colore primario e uno sfondo tenue. Al passaggio del puntatore compare una tinta derivata dal colore del link.
+- **Sottolineato** identifica la voce corrente con una linea di 2 px nel colore primario. Al passaggio del puntatore, le altre voci ricevono una linea più sottile di 1 px e lo sfondo resta trasparente. La voce corrente conserva la linea più spessa durante l’hover e il focus da tastiera.
+- **Con riempimento** usa il colore primario per lo sfondo della voce corrente e il colore del testo dei pulsanti per l’etichetta. Entrambi i colori restano visibili durante l’hover e il focus. Le altre voci mantengono l’hover dello stile Classico.
+
+Lo stesso stile si applica al menu desktop e mobile, inclusi i sottomenu, con testata standard, persistente e persistente compatta. Tutti e tre gli stili conservano il contorno del focus da tastiera e il maggior peso tipografico degli antenati della voce corrente. L’anteprima si ricarica al cambio di stile.
 
 ## Testata persistente
 

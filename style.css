@@ -143,6 +143,26 @@ label { display: inline-block; }
 	.primary-menu a:hover {
 		background-color: color-mix(in srgb, currentColor 12%, transparent);
 	}
+	.githeme-navigation-underline .primary-menu a:hover {
+		background-color: transparent;
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+}
+:is(.githeme-navigation-underline, .githeme-navigation-filled) .primary-menu :is(.current-menu-item > a, a[aria-current="page"]) {
+	border-inline-start-color: transparent;
+}
+.githeme-navigation-underline .primary-menu :is(.current-menu-item > a, a[aria-current="page"]) {
+	background-color: transparent;
+	text-decoration-line: underline;
+	text-decoration-color: var(--color-primary);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+.githeme-navigation-filled .primary-menu :is(.current-menu-item > a, a[aria-current="page"]) {
+	background-color: var(--color-primary);
+	color: var(--color-button-text);
 }
 .primary-menu .menu-item-has-children > a::after {
 	content: "";

@@ -16,7 +16,8 @@ a frontend framework, a build step, or required plugins.
 - **Locally hosted fonts.** Choose the system stack, Source Sans 3, Source Serif 4,
   or Atkinson Hyperlegible Next.
 - **Flexible headers and homepages.** Choose an optional sticky or compact header,
-  and add native widgets to two optional static-homepage areas.
+  pick Classic, Underline, or Filled navigation, and add native widgets to two
+  optional static-homepage areas.
 - **Native galleries, extended.** Use a horizontal slider or responsive Masonry
   Gallery, select widget images by ID or media category, and add an optional lightbox.
 - **Content discovery.** Responsive category cards, a Featured Posts widget, and

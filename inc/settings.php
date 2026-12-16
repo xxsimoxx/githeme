@@ -31,6 +31,7 @@ function githeme_defaults() {
 		'githeme_width_layout'    => 76,
 		'githeme_logo_height'     => 5,
 		'githeme_header_layout'   => 'inline',
+		'githeme_navigation_style' => 'classic',
 		'githeme_header_mode'     => 'standard',
 		'githeme_sticky_mobile'   => false,
 		'githeme_compact_logo'    => 0,
@@ -49,6 +50,8 @@ function githeme_setting_choices( $id ) {
 			return array( 'standard', 'sticky', 'compact' );
 		case 'githeme_header_layout':
 			return array( 'inline', 'stacked' );
+		case 'githeme_navigation_style':
+			return array( 'classic', 'underline', 'filled' );
 	}
 	return array();
 }
@@ -69,6 +72,7 @@ function githeme_initial_tagline_visibility( $mods, $description, $activating = 
 		return true; // An already active theme previously displayed this tagline.
 	}
 	$old_settings = array_diff_key( githeme_defaults(), array_flip( array( 'githeme_show_title', 'githeme_show_tagline', 'githeme_color_header_background', 'githeme_color_footer_background' ) ) );
+	unset( $old_settings['githeme_navigation_style'] );
 	foreach ( array_keys( githeme_inherited_color_roles() ) as $role ) {
 		unset( $old_settings[ 'githeme_color_' . $role ] );
 	}

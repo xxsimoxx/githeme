@@ -196,6 +196,20 @@ function githeme_customize_register( $manager ) {
 	$manager->add_control( 'githeme_logo_height', array( 'type' => 'number', 'section' => 'githeme_header', 'label' => __( 'Maximum logo height (rem)', 'githeme' ), 'description' => __( 'Original proportions are preserved. Width is limited by the available space.', 'githeme' ), 'input_attrs' => array( 'min' => 2, 'max' => 8, 'step' => 0.25 ) ) );
 	$manager->add_setting( 'githeme_header_layout', array( 'type' => 'theme_mod', 'default' => $defaults['githeme_header_layout'], 'transport' => 'refresh', 'sanitize_callback' => 'githeme_sanitize_choice', 'validate_callback' => 'githeme_validate_choice' ) );
 	$manager->add_control( 'githeme_header_layout', array( 'type' => 'select', 'section' => 'githeme_header', 'label' => __( 'Header arrangement', 'githeme' ), 'choices' => array( 'inline' => __( 'Identity left, navigation right', 'githeme' ), 'stacked' => __( 'Identity centered, navigation below', 'githeme' ) ) ) );
+	$manager->add_setting( 'githeme_navigation_style', array( 'type' => 'theme_mod', 'default' => $defaults['githeme_navigation_style'], 'transport' => 'refresh', 'sanitize_callback' => 'githeme_sanitize_choice', 'validate_callback' => 'githeme_validate_choice' ) );
+	$manager->add_control(
+		'githeme_navigation_style',
+		array(
+			'type'    => 'select',
+			'section' => 'githeme_header',
+			'label'   => __( 'Navigation style', 'githeme' ),
+			'choices' => array(
+				'classic'   => __( 'Classic', 'githeme' ),
+				'underline' => __( 'Underline', 'githeme' ),
+				'filled'    => __( 'Filled', 'githeme' ),
+			),
+		)
+	);
 }
 add_action( 'customize_register', 'githeme_customize_register' );
 

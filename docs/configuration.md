@@ -29,6 +29,7 @@ The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. 
 | Maximum layout | `76rem` | `60–100rem`, step `1` |
 | Maximum logo height | `5rem` | `2–8rem`, step `0.25` |
 | Header arrangement | Identity left, menu right | Inline, or centered identity with menu below |
+| Navigation style | Classic | Classic, Underline, Filled |
 | Header behavior | Standard | Standard, Sticky, Compact sticky |
 | Enable sticky header on mobile | Disabled | Boolean; visible in Sticky and Compact sticky |
 | Compact logo | None | Optional image attachment; visible only in Compact sticky |
@@ -37,6 +38,16 @@ The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. 
 Sizes remain relative to browser preferences; zoom is unrestricted. Heading scale uses consistent ratios across all levels, shared with the Classic Editor. Widths are maximums, not fixed dimensions: `content ≤ wide ≤ layout`. Direct content elements with `alignwide` or `alignfull` can use the wide width or available layout width respectively.
 
 Inconsistent width values trigger Customizer validation errors, including when multiple settings change together. Previously saved invalid values are bounded only during rendering, reported in the section and Themes screen, and **never rewritten automatically**.
+
+## Navigation style
+
+Under **Customizer → Header → Navigation style**, choose how the primary menu marks the current page.
+
+- **Classic** is the default and preserves the appearance of existing installations. The current item has a primary-color marker on its leading edge and a subtle background. Hover adds a tint based on the link color.
+- **Underline** marks the current item with a 2 px underline in the primary color. Hover underlines other items with a thinner 1 px line and leaves the background transparent. The current item keeps its thicker underline during hover and keyboard focus.
+- **Filled** uses the primary color for the current item’s background and the theme’s button text color for its label. Both colors stay in place during hover and focus. Other items keep the Classic hover tint.
+
+The same style applies to desktop and mobile menus, including submenus, in Standard, Sticky, and Compact sticky headers. All three styles retain the keyboard focus outline and use heavier type for ancestors of the current item. The preview refreshes when the style changes.
 
 ## Sticky header
 

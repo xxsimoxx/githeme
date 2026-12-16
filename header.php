@@ -32,7 +32,7 @@ $githeme_sticky_header = 'standard' !== $githeme_header_mode;
 			<?php endif; ?>
 		</div>
 		<?php if ( has_nav_menu( 'primary' ) ) : ?>
-			<nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'githeme' ); ?>">
+			<nav class="primary-navigation githeme-navigation-<?php echo esc_attr( githeme_get_choice( 'githeme_navigation_style' ) ); ?>" aria-label="<?php esc_attr_e( 'Primary menu', 'githeme' ); ?>">
 				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" hidden><?php esc_html_e( 'Menu', 'githeme' ); ?></button>
 				<?php
 				wp_nav_menu(
