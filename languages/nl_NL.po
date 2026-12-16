@@ -204,6 +204,26 @@ msgstr "GiTheme – Masonry-galerij"
 msgid "A masonry gallery with images selected by category or attachment IDs."
 msgstr "Een masonry-galerij met afbeeldingen geselecteerd op categorie of bijlage-ID."
 
+#: inc/class-githeme-presets-control.php:23
+msgid "Applying a preset replaces the current theme appearance settings."
+msgstr "Als je een voorinstelling toepast, worden de huidige weergave-instellingen van het thema vervangen."
+
+#: inc/class-githeme-presets-control.php:23
+msgid "You can further customize the settings before publishing your changes."
+msgstr "Je kunt de instellingen verder aanpassen voordat je de wijzigingen publiceert."
+
+#: inc/class-githeme-presets-control.php:39
+msgid "Apply preset"
+msgstr "Voorinstelling toepassen"
+
+#: inc/class-githeme-presets-control.php:40
+msgid "Preset applied. Review your changes before publishing."
+msgstr "Voorinstelling toegepast. Controleer je wijzigingen voordat je ze publiceert."
+
+#: inc/class-githeme-presets-control.php:40
+msgid "The preset could not be applied because some controls are unavailable."
+msgstr "De voorinstelling kon niet worden toegepast omdat sommige bedieningselementen niet beschikbaar zijn."
+
 #: inc/customizer.php:21
 msgid "Enter a hexadecimal color such as #14569a."
 msgstr "Voer een hexadecimale kleur in, zoals #14569a."
@@ -383,6 +403,7 @@ msgid "Navigation style"
 msgstr "Navigatiestijl"
 
 #: inc/customizer.php:207
+#: inc/presets.php:44
 msgid "Classic"
 msgstr "Klassiek"
 
@@ -493,6 +514,46 @@ msgstr "Paginatitel"
 #: inc/page-title.php:21
 msgid "Hide page title"
 msgstr "Paginatitel verbergen"
+
+#: inc/presets.php:45
+msgid "The original GiTheme appearance."
+msgstr "Het oorspronkelijke uiterlijk van GiTheme."
+
+#: inc/presets.php:49
+msgid "Editorial"
+msgstr "Redactioneel"
+
+#: inc/presets.php:50
+msgid "Serif typography with warm paper tones and deep green accents."
+msgstr "Schreefletters, warme papiertinten en donkergroene accenten."
+
+#: inc/presets.php:66
+msgid "High Contrast"
+msgstr "Hoog contrast"
+
+#: inc/presets.php:67
+msgid "Larger text and a narrower reading column with burgundy accents."
+msgstr "Grotere tekst, een smallere leeskolom en bordeauxrode accenten."
+
+#: inc/presets.php:83
+msgid "Vibrant"
+msgstr "Levendig"
+
+#: inc/presets.php:84
+msgid "Violet and tangerine accents, a wider reading column, and a sticky header."
+msgstr "Paarse en mandarijnoranje accenten, een bredere leeskolom en een vastgezette header."
+
+#: inc/presets.php:100
+msgid "Dark"
+msgstr "Donker"
+
+#: inc/presets.php:101
+msgid "Espresso surfaces, copper accents, and sans-serif typography."
+msgstr "Espressokleurige vlakken, koperkleurige accenten en schreefloze letters."
+
+#: inc/presets.php:132
+msgid "Presets"
+msgstr "Voorinstellingen"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
 #: inc/settings.php:285

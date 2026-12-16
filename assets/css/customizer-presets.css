@@ -1,0 +1,32 @@
+[data-githeme-presets] > ul > li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) max-content;
+	align-items: center;
+	gap: 0.25rem 0.5rem;
+	margin-block-end: 1rem;
+}
+
+[data-githeme-presets] [data-githeme-preset] {
+	justify-self: start;
+	max-inline-size: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+[data-githeme-presets] .githeme-preset-swatches {
+	display: flex;
+	gap: 0.15rem;
+}
+
+[data-githeme-presets] .githeme-preset-swatches > span {
+	box-sizing: border-box;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+	border: 1px solid currentColor;
+}
+
+[data-githeme-presets] > ul > li > p {
+	grid-column: 1 / -1;
+	margin: 0;
+	overflow-wrap: anywhere;
+}

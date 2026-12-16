@@ -2,6 +2,20 @@
 
 Use this reference to configure GiTheme. See [Architecture](architecture.md) for integration and editor behavior, and [Accessibility](accessibility.md) for interaction and contrast checks.
 
+## Appearance presets
+
+Open **Appearance → Customize → Presets** to see each preset's description and palette.
+
+- **Classic** restores the original GiTheme defaults.
+- **Editorial** combines Source Serif 4, warm paper tones, deep green accents, and Underline navigation.
+- **High Contrast** uses Atkinson Hyperlegible Next, larger text, a narrower reading column, burgundy accents, and Filled navigation.
+- **Vibrant** pairs Source Sans 3 with violet and tangerine accents, a wider reading column, Filled navigation, and a sticky header on desktop.
+- **Dark** uses Source Sans 3, espresso surfaces, copper accents, and Underline navigation.
+
+Select a preset and choose **Apply preset** to update the controls and the preview. Applying it replaces GiTheme's appearance and layout settings, including colors, typography, widths, and header and navigation options. The preset can restore a default or an inherited color. It preserves the site title, tagline and their visibility, logos, site icon, header image, assigned menus, widgets, Custom CSS, and site content.
+
+Adjust individual controls before publishing with the Customizer's **Publish** button. You can reopen the Customizer after publishing and continue to change those settings.
+
 ## Global settings
 
 The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. Site Identity retains native controls and the theme's two visibility options. Registration: `githeme_customize_register()`; sticky-header registration: `githeme_customize_sticky_header()`; defaults: `githeme_defaults()`.

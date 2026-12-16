@@ -11,6 +11,7 @@ require_once get_template_directory() . '/inc/settings.php';
 require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/social-menu.php';
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/presets.php';
 require_once get_template_directory() . '/inc/sticky-header.php';
 require_once get_template_directory() . '/inc/lightbox.php';
 require_once get_template_directory() . '/inc/gallery.php';

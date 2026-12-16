@@ -204,6 +204,26 @@ msgstr "GiTheme – Galleria Masonry"
 msgid "A masonry gallery with images selected by category or attachment IDs."
 msgstr "Una galleria Masonry con immagini selezionate per categoria o ID degli allegati."
 
+#: inc/class-githeme-presets-control.php:23
+msgid "Applying a preset replaces the current theme appearance settings."
+msgstr "L’applicazione di un preset sostituisce le impostazioni grafiche correnti del tema."
+
+#: inc/class-githeme-presets-control.php:23
+msgid "You can further customize the settings before publishing your changes."
+msgstr "Puoi personalizzare ulteriormente le impostazioni prima di pubblicare le modifiche."
+
+#: inc/class-githeme-presets-control.php:39
+msgid "Apply preset"
+msgstr "Applica preset"
+
+#: inc/class-githeme-presets-control.php:40
+msgid "Preset applied. Review your changes before publishing."
+msgstr "Preset applicato. Controlla le modifiche prima di pubblicarle."
+
+#: inc/class-githeme-presets-control.php:40
+msgid "The preset could not be applied because some controls are unavailable."
+msgstr "Impossibile applicare il preset perché alcuni controlli non sono disponibili."
+
 #: inc/customizer.php:21
 msgid "Enter a hexadecimal color such as #14569a."
 msgstr "Inserisci un colore esadecimale, ad esempio #14569a."
@@ -383,6 +403,7 @@ msgid "Navigation style"
 msgstr "Stile di navigazione"
 
 #: inc/customizer.php:207
+#: inc/presets.php:44
 msgid "Classic"
 msgstr "Classico"
 
@@ -493,6 +514,46 @@ msgstr "Titolo della pagina"
 #: inc/page-title.php:21
 msgid "Hide page title"
 msgstr "Nascondi il titolo della pagina"
+
+#: inc/presets.php:45
+msgid "The original GiTheme appearance."
+msgstr "L’aspetto originale di GiTheme."
+
+#: inc/presets.php:49
+msgid "Editorial"
+msgstr "Editoriale"
+
+#: inc/presets.php:50
+msgid "Serif typography with warm paper tones and deep green accents."
+msgstr "Tipografia con grazie, tonalità calde della carta e accenti verde scuro."
+
+#: inc/presets.php:66
+msgid "High Contrast"
+msgstr "Alto contrasto"
+
+#: inc/presets.php:67
+msgid "Larger text and a narrower reading column with burgundy accents."
+msgstr "Testo più grande, colonna di lettura più stretta e accenti bordeaux."
+
+#: inc/presets.php:83
+msgid "Vibrant"
+msgstr "Vivace"
+
+#: inc/presets.php:84
+msgid "Violet and tangerine accents, a wider reading column, and a sticky header."
+msgstr "Accenti viola e mandarino, una colonna di lettura più ampia e una testata persistente."
+
+#: inc/presets.php:100
+msgid "Dark"
+msgstr "Scuro"
+
+#: inc/presets.php:101
+msgid "Espresso surfaces, copper accents, and sans-serif typography."
+msgstr "Superfici color caffè, accenti rame e tipografia senza grazie."
+
+#: inc/presets.php:132
+msgid "Presets"
+msgstr "Preset"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
 #: inc/settings.php:285

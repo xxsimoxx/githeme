@@ -205,6 +205,26 @@ msgstr ""
 msgid "A masonry gallery with images selected by category or attachment IDs."
 msgstr ""
 
+#: inc/class-githeme-presets-control.php:23
+msgid "Applying a preset replaces the current theme appearance settings."
+msgstr ""
+
+#: inc/class-githeme-presets-control.php:23
+msgid "You can further customize the settings before publishing your changes."
+msgstr ""
+
+#: inc/class-githeme-presets-control.php:39
+msgid "Apply preset"
+msgstr ""
+
+#: inc/class-githeme-presets-control.php:40
+msgid "Preset applied. Review your changes before publishing."
+msgstr ""
+
+#: inc/class-githeme-presets-control.php:40
+msgid "The preset could not be applied because some controls are unavailable."
+msgstr ""
+
 #: inc/customizer.php:21
 msgid "Enter a hexadecimal color such as #14569a."
 msgstr ""
@@ -384,6 +404,7 @@ msgid "Navigation style"
 msgstr ""
 
 #: inc/customizer.php:207
+#: inc/presets.php:44
 msgid "Classic"
 msgstr ""
 
@@ -499,6 +520,46 @@ msgstr ""
 
 #: inc/page-title.php:21
 msgid "Hide page title"
+msgstr ""
+
+#: inc/presets.php:45
+msgid "The original GiTheme appearance."
+msgstr ""
+
+#: inc/presets.php:49
+msgid "Editorial"
+msgstr ""
+
+#: inc/presets.php:50
+msgid "Serif typography with warm paper tones and deep green accents."
+msgstr ""
+
+#: inc/presets.php:66
+msgid "High Contrast"
+msgstr ""
+
+#: inc/presets.php:67
+msgid "Larger text and a narrower reading column with burgundy accents."
+msgstr ""
+
+#: inc/presets.php:83
+msgid "Vibrant"
+msgstr ""
+
+#: inc/presets.php:84
+msgid "Violet and tangerine accents, a wider reading column, and a sticky header."
+msgstr ""
+
+#: inc/presets.php:100
+msgid "Dark"
+msgstr ""
+
+#: inc/presets.php:101
+msgid "Espresso surfaces, copper accents, and sans-serif typography."
+msgstr ""
+
+#: inc/presets.php:132
+msgid "Presets"
 msgstr ""
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.

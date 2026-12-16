@@ -28,6 +28,20 @@ a frontend framework, a build step, or required plugins.
   typography, and content width.
 - **Progressive enhancement.** Modern CSS and minimal, conditionally loaded JavaScript. Essential content and navigation remain available without JavaScript.
 
+### Appearance presets
+
+GiTheme includes five carefully designed appearance presets to help you get started:
+
+- **Classic** — A clean, versatile and professional appearance.
+- **Editorial** — Refined serif typography, warm paper tones and deep green accents.
+- **High Contrast** — Atkinson Hyperlegible Next, larger text, a narrower reading column and warm, high-contrast colors.
+- **Vibrant** — Contemporary typography with violet and tangerine accents.
+- **Dark** — Elegant espresso surfaces with warm copper accents.
+
+Each preset configures the theme's existing Customizer settings rather than introducing a separate stylesheet or layout. All settings remain fully customizable after applying a preset.
+
+Choose a starting point, then make it your own.
+
 ## Requirements
 
 - **ClassicPress 2.7** or later.

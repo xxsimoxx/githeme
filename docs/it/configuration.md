@@ -2,6 +2,20 @@
 
 Usa questa guida per configurare GiTheme. Vedi [Architettura](architecture.md) per integrazioni ed editor e [Accessibilità](accessibility.md) per interazione e contrasto.
 
+## Preset grafici
+
+Apri **Aspetto → Personalizza → Preset** per vedere la descrizione e la palette di ciascun preset.
+
+- **Classico** ripristina le impostazioni predefinite di GiTheme.
+- **Editoriale** abbina Source Serif 4, tonalità calde della carta, accenti verde scuro e navigazione sottolineata.
+- **Alto contrasto** usa Atkinson Hyperlegible Next, testo più grande, una colonna di lettura più stretta, accenti bordeaux e navigazione con riempimento.
+- **Vivace** abbina Source Sans 3 ad accenti viola e mandarino, una colonna di lettura più ampia, navigazione con riempimento e testata persistente su desktop.
+- **Scuro** usa Source Sans 3, superfici color caffè, accenti rame e navigazione sottolineata.
+
+Seleziona un preset e scegli **Applica preset** per aggiornare i controlli e l’anteprima. L’applicazione sostituisce le impostazioni grafiche e strutturali di GiTheme, comprese quelle di colori, tipografia, larghezze, testata e navigazione. Il preset può ripristinare un valore predefinito o un colore ereditato. Conserva titolo, motto e relativa visibilità, loghi, icona del sito, immagine della testata, menu assegnati, widget, CSS personalizzato e contenuti.
+
+Puoi regolare i singoli controlli prima di usare **Pubblica** nel Customizer. Dopo la pubblicazione puoi riaprire il Customizer e continuare a modificare le impostazioni.
+
 ## Impostazioni globali
 
 Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`. Identità del sito conserva i controlli nativi e le due opzioni di visibilità del tema. Registrazione: `githeme_customize_register()`; registrazione della testata persistente: `githeme_customize_sticky_header()`; predefiniti: `githeme_defaults()`.
