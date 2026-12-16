@@ -61,6 +61,14 @@ msgstr "Menu principale"
 msgid "Menu"
 msgstr "Menu"
 
+#: inc/class-githeme-contrast-color-control.php:32
+msgid "Inherited"
+msgstr "Ereditato"
+
+#: inc/class-githeme-contrast-color-control.php:36
+msgid "Clear the color to inherit the corresponding global color."
+msgstr "Cancella il colore per ereditare il colore globale corrispondente."
+
 #: inc/class-githeme-contrast-control.php:31
 msgid "WCAG AA reference for normal-size text. These results do not assess logos, icons, component borders or the whole site."
 msgstr "Riferimento WCAG AA per il testo di dimensioni normali. Questi risultati non valutano loghi, icone, bordi dei componenti o il sito nel suo insieme."
@@ -176,6 +184,10 @@ msgstr "Data crescente"
 msgid "Date descending"
 msgstr "Data decrescente"
 
+#: inc/class-githeme-gallery-widget.php:89
+msgid "Maximum columns"
+msgstr "Numero massimo di colonne"
+
 #: inc/class-githeme-gallery-widget.php:97
 msgid "Enable lightbox"
 msgstr "Attiva lightbox"
@@ -183,10 +195,6 @@ msgstr "Attiva lightbox"
 #: inc/class-githeme-gallery-widget.php:98
 msgid "Gallery name (optional)"
 msgstr "Nome della galleria (facoltativo)"
-
-#: inc/class-githeme-gallery-widget.php:89
-msgid "Maximum columns"
-msgstr "Numero massimo di colonne"
 
 #: inc/class-githeme-masonry-gallery-widget.php:12
 msgid "GiTheme – Masonry Gallery"
@@ -263,169 +271,185 @@ msgid "Header background"
 msgstr "Sfondo della testata"
 
 #: inc/customizer.php:138
+msgid "Header text color"
+msgstr "Colore del testo della testata"
+
+#: inc/customizer.php:139
+msgid "Header link color"
+msgstr "Colore dei link della testata"
+
+#: inc/customizer.php:140
 msgid "Footer background"
 msgstr "Sfondo del piè di pagina"
 
-#: inc/customizer.php:156
+#: inc/customizer.php:141
+msgid "Footer text color"
+msgstr "Colore del testo del piè di pagina"
+
+#: inc/customizer.php:142
+msgid "Footer link color"
+msgstr "Colore dei link del piè di pagina"
+
+#: inc/customizer.php:160
 msgid "Show site title"
 msgstr "Mostra il titolo del sito"
 
-#: inc/customizer.php:157
+#: inc/customizer.php:161
 msgid "Show tagline"
 msgstr "Mostra il motto"
 
-#: inc/customizer.php:162
+#: inc/customizer.php:166
 msgid "Without a logo, the site title is always displayed."
 msgstr "In assenza di un logo, il titolo del sito viene sempre mostrato."
 
-#: inc/customizer.php:162
+#: inc/customizer.php:166
 msgid "Visibility is independent of the logo. Existing configured taglines stay enabled until you uncheck this option and publish."
 msgstr "La visibilità è indipendente dal logo. I motti già configurati rimangono visibili finché non deselezioni questa opzione e pubblichi le modifiche."
 
-#: inc/customizer.php:166
+#: inc/customizer.php:170
 msgid "Typography"
 msgstr "Tipografia"
 
-#: inc/customizer.php:169
+#: inc/customizer.php:173
 msgid "Font family"
 msgstr "Famiglia di caratteri"
 
-#: inc/customizer.php:170
+#: inc/customizer.php:174
 msgid "System font stack"
 msgstr "Caratteri di sistema"
 
-#: inc/customizer.php:171
+#: inc/customizer.php:175
 msgid "Included fonts are served locally. Only the selected family is used."
 msgstr "I caratteri inclusi sono serviti localmente. Viene utilizzata solo la famiglia selezionata."
 
-#: inc/customizer.php:174
+#: inc/customizer.php:178
 msgid "Base text size (rem)"
 msgstr "Dimensione base del testo (rem)"
 
-#: inc/customizer.php:174
+#: inc/customizer.php:178
 msgid "1 rem follows the browser default, usually 16 px. Browser zoom and user font preferences remain available."
 msgstr "1 rem corrisponde alla dimensione predefinita del browser, solitamente 16 px. Lo zoom del browser e le preferenze dell’utente sui caratteri restano disponibili."
 
-#: inc/customizer.php:176
+#: inc/customizer.php:180
 msgid "Heading scale"
 msgstr "Scala dei titoli"
 
-#: inc/customizer.php:178
+#: inc/customizer.php:182
 msgid "Dimensions are maximums in rem; all containers shrink to the available space. Required order: content ≤ wide ≤ layout."
 msgstr "Le dimensioni sono valori massimi in rem; tutti i contenitori si adattano allo spazio disponibile. Ordine richiesto: contenuto ≤ larghezza estesa ≤ layout."
 
-#: inc/customizer.php:182
+#: inc/customizer.php:186
 msgid "Widths and layout"
 msgstr "Larghezze e layout"
 
-#: inc/customizer.php:184
+#: inc/customizer.php:188
 msgid "Content width (rem)"
 msgstr "Larghezza del contenuto (rem)"
 
-#: inc/customizer.php:186
+#: inc/customizer.php:190
 msgid "Wide width (rem)"
 msgstr "Larghezza estesa (rem)"
 
-#: inc/customizer.php:188
+#: inc/customizer.php:192
 msgid "Maximum layout width (rem)"
 msgstr "Larghezza massima del layout (rem)"
 
-#: inc/customizer.php:190
+#: inc/customizer.php:194
 msgid "Header"
 msgstr "Testata"
 
-#: inc/customizer.php:192
+#: inc/customizer.php:196
 msgid "Maximum logo height (rem)"
 msgstr "Altezza massima del logo (rem)"
 
-#: inc/customizer.php:192
+#: inc/customizer.php:196
 msgid "Original proportions are preserved. Width is limited by the available space."
 msgstr "Le proporzioni originali vengono mantenute. La larghezza è limitata allo spazio disponibile."
 
-#: inc/customizer.php:194
+#: inc/customizer.php:198
 msgid "Header arrangement"
 msgstr "Disposizione della testata"
 
-#: inc/customizer.php:194
+#: inc/customizer.php:198
 msgid "Identity left, navigation right"
 msgstr "Identità a sinistra, navigazione a destra"
 
-#: inc/customizer.php:194
+#: inc/customizer.php:198
 msgid "Identity centered, navigation below"
 msgstr "Identità centrata, navigazione sotto"
 
-#: inc/customizer.php:205
+#: inc/customizer.php:209
 msgid "Color contrast"
 msgstr "Contrasto dei colori"
 
-#: inc/customizer.php:206
+#: inc/customizer.php:210
 msgid "Text / background"
 msgstr "Testo / sfondo"
 
-#: inc/customizer.php:207
+#: inc/customizer.php:211
 msgid "Links / background"
 msgstr "Link / sfondo"
 
-#: inc/customizer.php:208
+#: inc/customizer.php:212
 msgid "Button text / primary"
 msgstr "Testo dei pulsanti / colore primario"
 
-#: inc/customizer.php:209 inc/settings.php:265
+#: inc/customizer.php:213 inc/settings.php:288
 msgid "Header text / background"
 msgstr "Testo della testata / sfondo"
 
-#: inc/customizer.php:210 inc/settings.php:266
+#: inc/customizer.php:214 inc/settings.php:289
 msgid "Header links / background"
 msgstr "Link della testata / sfondo"
 
-#: inc/customizer.php:211 inc/settings.php:267
+#: inc/customizer.php:215 inc/settings.php:290
 msgid "Footer text / background"
 msgstr "Testo del piè di pagina / sfondo"
 
-#: inc/customizer.php:212 inc/settings.php:268
+#: inc/customizer.php:216 inc/settings.php:291
 msgid "Footer links / background"
 msgstr "Link del piè di pagina / sfondo"
 
-#: inc/customizer.php:213
+#: inc/customizer.php:217
 msgid "Adequate"
 msgstr "Adeguato"
 
-#: inc/customizer.php:214
+#: inc/customizer.php:218
 msgid "Insufficient"
 msgstr "Insufficiente"
 
-#: inc/customizer.php:215
+#: inc/customizer.php:219
 msgid "Not calculated"
 msgstr "Non calcolato"
 
-#: inc/customizer.php:216
+#: inc/customizer.php:220
 msgid "Enter a valid hexadecimal color (#RGB or #RRGGBB)."
 msgstr "Inserisci un colore esadecimale valido (#RGB o #RRGGBB)."
 
-#: inc/customizer.php:217
+#: inc/customizer.php:221
 msgid "Results update as you edit. Screen reader updates are grouped after a short pause. Contrast advice does not block saving."
 msgstr "I risultati si aggiornano durante le modifiche. Gli annunci per i lettori di schermo vengono raggruppati dopo una breve pausa. Le indicazioni sul contrasto non impediscono il salvataggio."
 
 #. translators: 1: contrast pair label, 2: status, 3: formatted contrast ratio or validation help. Keep the numbered placeholders unchanged. Used in JavaScript screen reader announcements.
-#: inc/customizer.php:219
+#: inc/customizer.php:223
 msgid "%1$s: %2$s. %3$s"
 msgstr "%1$s: %2$s. %3$s"
 
 #. translators: 1: contrast ratio, 2: minimum required ratio. Keep the numbered placeholders unchanged. Also used in JavaScript.
-#: inc/customizer.php:221
+#: inc/customizer.php:225
 msgid "%1$s:1 · minimum %2$s:1"
 msgstr "%1$s:1 · minimo %2$s:1"
 
 #. translators: 1: foreground hex color, 2: background hex color. Keep the numbered placeholders unchanged. Also used in JavaScript.
-#: inc/customizer.php:223
+#: inc/customizer.php:227
 msgid "%1$s on %2$s"
 msgstr "%1$s su %2$s"
 
-#: inc/lightbox.php:18 inc/gallery.php:174
+#: inc/gallery.php:174 inc/lightbox.php:18
 msgid "Previous image"
 msgstr "Immagine precedente"
 
-#: inc/lightbox.php:19 inc/gallery.php:175
+#: inc/gallery.php:175 inc/lightbox.php:19
 msgid "Next image"
 msgstr "Immagine successiva"
 
@@ -443,7 +467,6 @@ msgstr "Chiudi il visualizzatore di immagini"
 
 #. translators: %1$s: current image number; %2$s: total images in the gallery.
 #: inc/lightbox.php:21
-#, php-format
 msgid "Image %1$s of %2$s"
 msgstr "Immagine %1$s di %2$s"
 
@@ -456,17 +479,17 @@ msgid "Hide page title"
 msgstr "Nascondi il titolo della pagina"
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:258
+#: inc/settings.php:281
 msgid "Text/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Il contrasto tra testo e sfondo è %1$s:1, inferiore all’obiettivo di %2$s:1. Il salvataggio è consentito."
 
 #. translators: 1: contrast ratio, 2: minimum ratio for normal-size text.
-#: inc/settings.php:262
+#: inc/settings.php:285
 msgid "Link/background contrast is %1$s:1, below the %2$s:1 target. Saving is allowed."
 msgstr "Il contrasto tra link e sfondo è %1$s:1, inferiore all’obiettivo di %2$s:1. Il salvataggio è consentito."
 
 #. translators: 1: contrast pair, 2: ratio, 3: threshold.
-#: inc/settings.php:273
+#: inc/settings.php:296
 msgid "%1$s: contrast %2$s:1, below %3$s:1. Saving is allowed."
 msgstr "%1$s: contrasto %2$s:1, inferiore a %3$s:1. Il salvataggio è consentito."
 
@@ -474,27 +497,27 @@ msgstr "%1$s: contrasto %2$s:1, inferiore a %3$s:1. Il salvataggio è consentito
 msgid "Social"
 msgstr "Social"
 
-#: inc/setup.php:53
+#: inc/setup.php:66
 msgid "Homepage Hero"
 msgstr "Pagina iniziale – Area introduttiva"
 
-#: inc/setup.php:54
+#: inc/setup.php:67
 msgid "Homepage Content"
 msgstr "Homepage – Contenuto aggiuntivo"
 
-#: inc/setup.php:61
+#: inc/setup.php:74
 msgid "Optional widgets before the static homepage content. Widgets can use the full available width."
 msgstr "Widget facoltativi prima del contenuto della homepage statica. I widget possono utilizzare tutta la larghezza disponibile."
 
-#: inc/setup.php:62
+#: inc/setup.php:75
 msgid "Optional widgets after the static homepage content."
 msgstr "Widget facoltativi dopo il contenuto della homepage statica."
 
-#: inc/setup.php:72
+#: inc/setup.php:85
 msgid "Footer"
 msgstr "Piè di pagina"
 
-#: inc/setup.php:74
+#: inc/setup.php:87
 msgid "Optional widgets displayed in the site footer."
 msgstr "Widget facoltativi visualizzati nel piè di pagina del sito."
 

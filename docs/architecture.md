@@ -32,11 +32,11 @@ There is no `front-page.php` or `home.php`: native template hierarchy applies. A
 
 `githeme_custom_properties_css()` generates `:root` properties from validated settings without accepting arbitrary CSS strings from controls. `githeme_rendered_widths()` applies defensive bounds without rewriting stored values. CSS Grid, Flexbox, and relative units keep the layout responsive.
 
-The **24 supported public CSS properties** cover the global palette, derived colors, typography, and maximum layout widths. Their complete reference, examples, and compatibility boundary are in [Configuration — Public CSS custom properties](configuration.md#public-css-custom-properties).
+The **28 supported public CSS properties** cover the global palette, derived colors, typography, and maximum layout widths. Their complete reference, examples, and compatibility boundary are in [Configuration — Public CSS custom properties](configuration.md#public-css-custom-properties).
 
 Other generated properties, including navigation and social focus colors, header-muted text, and logo height, are component-specific rather than a general-purpose public API. Stylesheet-local variables used by menus, prose, galleries, and layout are implementation details.
 
-The derived surface blends secondary and background (6%/94%). The footer uses its independent color instead. Muted text blends text/background and falls back to the original text color if the blend fails the normal-text threshold; this cannot fix an insufficient original palette.
+The derived surface blends secondary and background (6%/94%). The footer uses its independent color instead. Muted text blends text/background and falls back to the original text color if the blend fails the normal-text threshold; this cannot fix an insufficient original palette. `githeme_palette()` resolves the independent header and footer text and link colors. An empty value follows the corresponding global color.
 
 ## Assets and editor
 

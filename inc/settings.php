@@ -17,6 +17,10 @@ function githeme_defaults() {
 		'githeme_color_link'      => '#14569a',
 		'githeme_color_header_background' => '#ffffff',
 		'githeme_color_footer_background' => '#ffffff',
+		'githeme_color_header_text' => '',
+		'githeme_color_header_link' => '',
+		'githeme_color_footer_text' => '',
+		'githeme_color_footer_link' => '',
 		'githeme_show_title'      => true,
 		'githeme_show_tagline'    => false,
 		'githeme_font_family'     => 'system',
@@ -65,6 +69,9 @@ function githeme_initial_tagline_visibility( $mods, $description, $activating = 
 		return true; // An already active theme previously displayed this tagline.
 	}
 	$old_settings = array_diff_key( githeme_defaults(), array_flip( array( 'githeme_show_title', 'githeme_show_tagline', 'githeme_color_header_background', 'githeme_color_footer_background' ) ) );
+	foreach ( array_keys( githeme_inherited_color_roles() ) as $role ) {
+		unset( $old_settings[ 'githeme_color_' . $role ] );
+	}
 	return (bool) array_intersect_key( (array) $mods, $old_settings ) || ! empty( $mods['custom_logo'] ) || ! empty( $mods['nav_menu_locations'] );
 }
 
@@ -127,6 +134,16 @@ function githeme_get_number( $id ) {
 }
 
 /** Return validated hex palette values with a deterministic fallback. */
+/** Surface colors that inherit from the global palette when unset. */
+function githeme_inherited_color_roles() {
+	return array(
+		'header_text' => 'text',
+		'header_link' => 'link',
+		'footer_text' => 'text',
+		'footer_link' => 'link',
+	);
+}
+
 function githeme_palette() {
 	$defaults = githeme_defaults();
 	$colors   = array();
@@ -135,6 +152,11 @@ function githeme_palette() {
 		$value           = get_theme_mod( $id, $defaults[ $id ] );
 		$colors[ $name ] = is_string( $value ) ? sanitize_hex_color( $value ) : null;
 		$colors[ $name ] = null === githeme_hex_channels( $colors[ $name ] ) ? $defaults[ $id ] : $colors[ $name ];
+	}
+	foreach ( githeme_inherited_color_roles() as $role => $global ) {
+		$id              = 'githeme_color_' . $role;
+		$value           = get_theme_mod( $id, $defaults[ $id ] );
+		$colors[ $role ] = null === githeme_hex_channels( $value ) ? $colors[ $global ] : sanitize_hex_color( $value );
 	}
 	return $colors;
 }
@@ -223,11 +245,12 @@ function githeme_contrast_report( $colors ) {
 		'text'   => array( $colors['text'] ?? null, $colors['background'] ?? null ),
 		'link'   => array( $colors['link'] ?? null, $colors['background'] ?? null ),
 		'button' => array( $button, $colors['primary'] ?? null ),
-		'header_text' => array( $colors['text'] ?? null, $colors['header_background'] ?? null ),
-		'header_link' => array( $colors['link'] ?? null, $colors['header_background'] ?? null ),
-		'footer_text' => array( $colors['text'] ?? null, $colors['footer_background'] ?? null ),
-		'footer_link' => array( $colors['link'] ?? null, $colors['footer_background'] ?? null ),
 	);
+	foreach ( githeme_inherited_color_roles() as $role => $global ) {
+		$foreground = $colors[ $role ] ?? '';
+		$surface    = str_replace( '_' . $global, '_background', $role );
+		$pairs[ $role ] = array( '' === $foreground ? ( $colors[ $global ] ?? null ) : $foreground, $colors[ $surface ] ?? null );
+	}
 	$report = array();
 	foreach ( $pairs as $key => $pair ) {
 		$ratio          = githeme_contrast_ratio( $pair[0], $pair[1] );
@@ -336,9 +359,9 @@ function githeme_custom_properties_css() {
 		$muted = $colors['text'];
 	}
 	// Keep the motto muted only when it passes on its own header surface.
-	$header_muted = githeme_mix_colors( $colors['text'], $colors['header_background'], 0.85 );
+	$header_muted = githeme_mix_colors( $colors['header_text'], $colors['header_background'], 0.85 );
 	if ( githeme_contrast_ratio( $header_muted, $colors['header_background'] ) < githeme_contrast_rules()['normalTextMinimum'] ) {
-		$header_muted = $colors['text'];
+		$header_muted = $colors['header_text'];
 	}
 	$properties = array(
 		'color-primary'    => $colors['primary'],
@@ -350,7 +373,11 @@ function githeme_custom_properties_css() {
 		'color-navigation-submenu-focus' => githeme_navigation_focus_color( $colors['primary'], $colors['background'] ),
 		'color-header-background' => $colors['header_background'],
 		'color-footer-background' => $colors['footer_background'],
-		'color-social-link' => githeme_contrast_ratio( $colors['link'], $colors['footer_background'] ) >= githeme_contrast_rules()['normalTextMinimum'] ? $colors['link'] : githeme_button_text_color( $colors['footer_background'] ),
+		'color-header-text' => $colors['header_text'],
+		'color-header-link' => $colors['header_link'],
+		'color-footer-text' => $colors['footer_text'],
+		'color-footer-link' => $colors['footer_link'],
+		'color-social-link' => githeme_contrast_ratio( $colors['footer_link'], $colors['footer_background'] ) >= githeme_contrast_rules()['normalTextMinimum'] ? $colors['footer_link'] : githeme_button_text_color( $colors['footer_background'] ),
 		'color-social-focus' => githeme_navigation_focus_color( $colors['primary'], $colors['footer_background'] ),
 		'color-button-text' => githeme_button_text_color( $colors['primary'] ),
 		'color-button-hover-text' => githeme_button_text_color( $colors['secondary'] ),

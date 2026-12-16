@@ -14,7 +14,11 @@ Le sezioni Colors, Typography, Widths and layout e Header utilizzano `theme_mod`
 | Sfondo | `#ffffff` | Colore esadecimale |
 | Link | `#14569a` | Colore esadecimale |
 | Sfondo header | `#ffffff` | Colore esadecimale |
+| Colore del testo della testata | Ereditato dal testo globale | Colore esadecimale o campo vuoto |
+| Colore dei link della testata | Ereditato dai link globali | Colore esadecimale o campo vuoto |
 | Sfondo footer | `#ffffff` | Colore esadecimale |
+| Colore del testo del piè di pagina | Ereditato dal testo globale | Colore esadecimale o campo vuoto |
+| Colore dei link del piè di pagina | Ereditato dai link globali | Colore esadecimale o campo vuoto |
 | Mostra titolo | Visibile | Booleano; sempre visibile senza logo |
 | Mostra motto | Nascosto sulle nuove attivazioni | Booleano indipendente dal logo |
 | Font | Stack di sistema | Sistema, Source Sans 3, Source Serif 4, Atkinson Hyperlegible Next |
@@ -48,7 +52,7 @@ Senza JavaScript, o senza IntersectionObserver per la contrazione, la testata pe
 
 ## Proprietà CSS personalizzate pubbliche
 
-GiTheme espone **24 proprietà CSS personalizzate pubbliche** per colori, tipografia e layout. Sono destinate a child theme, CSS personalizzato e integrazioni di terze parti. Nomi e significato costituiscono l'interfaccia CSS supportata dal tema; le proprietà specifiche dei componenti e quelle interne sono dettagli implementativi e possono cambiare tra le versioni.
+GiTheme espone **28 proprietà CSS personalizzate pubbliche** per colori, tipografia e layout. Sono destinate a child theme, CSS personalizzato e integrazioni di terze parti. Nomi e significato costituiscono l'interfaccia CSS supportata dal tema; le proprietà specifiche dei componenti e quelle interne sono dettagli implementativi e possono cambiare tra le versioni.
 
 `githeme_custom_properties_css()` genera i valori dalle impostazioni validate del tema e li dichiara su `:root`. Le proprietà sono disponibili anche nell'editor classico tramite `content_style`. Il Customizer resta la fonte delle impostazioni: è preferibile utilizzare queste proprietà anziché duplicare valori `theme_mod` o calcoli della palette.
 
@@ -61,6 +65,10 @@ GiTheme espone **24 proprietà CSS personalizzate pubbliche** per colori, tipogr
 | `--color-link` | Colore globale dei link. |
 | `--color-header-background` | Colore indipendente dello sfondo dell'header. |
 | `--color-footer-background` | Colore indipendente dello sfondo del footer. |
+| `--color-header-text` | Colore effettivo del testo della testata. |
+| `--color-header-link` | Colore effettivo dei link della testata. |
+| `--color-footer-text` | Colore effettivo del testo del piè di pagina. |
+| `--color-footer-link` | Colore effettivo dei link del piè di pagina. |
 | `--color-surface` | Superficie tenue derivata dalla miscela 6% secondario e 94% sfondo. |
 | `--color-muted` | Testo secondario derivato da testo e sfondo; torna al colore del testo se il contrasto è insufficiente. |
 | `--color-border` | Colore dei bordi derivato da testo e sfondo. |
@@ -105,13 +113,11 @@ L'editor classico riceve famiglia, dimensione, scala, colori e larghezza tramite
 
 ## Header, footer e identità
 
-Colors include sfondi indipendenti per header e footer, entrambi bianchi per impostazione
-predefinita (`githeme_color_header_background`, `githeme_color_footer_background`).
-Sono theme_mod validati come gli altri colori e diventano `--color-header-background`
-e `--color-footer-background`; il footer non usa più la superficie derivata dal secondario.
-La superficie derivata resta disponibile per hover e altri elementi. Testo e link
-continuano a usare la palette globale: il pannello informativo calcola separatamente
-anche i loro contrasti su header e footer, senza bloccare il salvataggio.
+In **Colors**, sfondo, testo e link si configurano separatamente per header e footer. Gli sfondi sono bianchi per impostazione predefinita. Il testo e i link seguono i rispettivi colori globali quando il campo è vuoto e mostra **Ereditato**. Imposta un colore esplicito per rendere indipendente quel ruolo. Per ripristinare l’ereditarietà, cancella il colore con il selettore o svuota il campo. Il valore resta vuoto, quindi le successive modifiche al colore globale si riflettono anche in quella sezione. Le configurazioni esistenti continuano a usare i propri colori globali finché non viene scelto un colore locale.
+
+Il titolo del sito usa il colore del testo dell’header. Il motto usa una variante attenuata derivata dal testo dell’header e dal suo sfondo. Il menu usa il colore dei link dell’header anche nelle modalità sticky e compatta. Testo e link dei widget del footer seguono i colori del footer, mentre i componenti con una superficie propria conservano le proprie coppie. Le icone social usano il colore dei link del footer quando offre contrasto sufficiente e passano al bianco o al nero altrimenti.
+
+L’anteprima si ricarica al cambio dei colori. Il pannello informativo confronta i colori effettivi di testo e link, ereditati o espliciti, con lo sfondo della rispettiva sezione. Gli avvisi di contrasto consentono comunque il salvataggio.
 
 In Site Identity, «Show site title» e «Show tagline» sono indipendenti. Il titolo è
 visibile per default ed è sempre mostrato quando non c’è un logo; il motto è nascosto

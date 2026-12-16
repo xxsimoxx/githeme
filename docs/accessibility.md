@@ -16,7 +16,7 @@ Sticky is off on mobile by default. Short viewports return to normal flow; the m
 
 ## Contrast and informational warnings
 
-The “Color contrast” informational control in Colors displays textual status, ratio, and threshold for text/background, links/background, normal button text/primary, and text/links against header and footer backgrounds. The 4.5:1 reference applies to normal-sized text: it does not verify logos, icons, component borders, plugin styles, or whole-site conformance. Hover/focus states and link identification need separate checks. Comparisons use the unrounded ratio; displayed values have two decimal places.
+The “Color contrast” informational control in Colors displays textual status, ratio, and threshold for text/background, links/background, normal button text/primary, and effective text and link colors against their respective header and footer backgrounds. These four checks use the global colors when the local fields are empty. The 4.5:1 reference applies to normal-sized text: it does not verify logos, icons, component borders, plugin styles, or whole-site conformance. Hover/focus states and link identification need separate checks. Comparisons use the unrounded ratio; displayed values have two decimal places.
 
 The PHP panel remains readable in server-delivered HTML if the theme script is unavailable. Its static note advises reloading after saving; when the script is available, this is replaced by an explanation of immediate updates. This informational fallback does not make the core Customizer fully usable without JavaScript.
 

@@ -32,11 +32,11 @@ Non esistono `front-page.php` o `home.php`: resta valida la gerarchia nativa. La
 
 `githeme_custom_properties_css()` genera proprietà su `:root` da valori validati, senza utilizzare stringhe CSS arbitrarie provenienti dai controlli. `githeme_rendered_widths()` applica limiti difensivi senza riscrivere i valori salvati. CSS Grid, Flexbox e dimensioni relative mantengono il layout responsive.
 
-Le **24 proprietà CSS pubbliche supportate** comprendono palette globale, colori derivati, tipografia e larghezze massime del layout. Il riferimento completo, gli esempi e i confini di compatibilità sono in [Configurazione — Proprietà CSS personalizzate pubbliche](configuration.md#proprietà-css-personalizzate-pubbliche).
+Le **28 proprietà CSS pubbliche supportate** comprendono palette globale, colori derivati, tipografia e larghezze massime del layout. Il riferimento completo, gli esempi e i confini di compatibilità sono in [Configurazione — Proprietà CSS personalizzate pubbliche](configuration.md#proprietà-css-personalizzate-pubbliche).
 
 Le altre proprietà generate, tra cui colori del focus di navigazione e menu Social, testo attenuato dell'header e altezza del logo, sono specifiche dei componenti e non costituiscono un'API pubblica generale. Le variabili locali dei fogli di stile per menu, testi editoriali, gallerie e layout sono dettagli implementativi.
 
-La superficie derivata usa secondario e sfondo (6%/94%). Il footer utilizza invece il proprio colore indipendente. Il testo attenuato usa una miscela testo/sfondo e torna al testo originale se la miscela non raggiunge la soglia normale; ciò non corregge una palette originale insufficiente.
+La superficie derivata usa secondario e sfondo (6%/94%). Il footer utilizza invece il proprio colore indipendente. Il testo attenuato usa una miscela testo/sfondo e torna al testo originale se la miscela non raggiunge la soglia normale; ciò non corregge una palette originale insufficiente. `githeme_palette()` risolve i colori indipendenti di testo e link di header e footer. Un valore vuoto segue il corrispondente colore globale.
 
 ## Asset ed editor
 

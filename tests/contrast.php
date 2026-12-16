@@ -48,6 +48,24 @@ foreach ( array( '#ffffff', '#111111', 'invalid' ) as $surface ) {
 	$reports[] = array( 'colors' => $colors, 'report' => githeme_contrast_report( $colors ), 'buttonText' => githeme_button_text_color( $colors['primary'] ) );
 	$check( 'invalid' === $surface ? null === end( $reports )['report']['header_text']['ratio'] : null !== end( $reports )['report']['header_text']['ratio'], 'Surface calculation' );
 }
+$surface_palette = array(
+	'text'              => '#123456',
+	'link'              => '#456789',
+	'primary'           => '#112233',
+	'background'        => '#ffffff',
+	'header_background' => '#eeeeee',
+	'footer_background' => '#111111',
+);
+$overrides = array( 'header_text' => '#234', 'header_link' => '#345', 'footer_text' => '#def', 'footer_link' => '#abc' );
+foreach ( array( array(), array_map( static function () { return ''; }, $overrides ), $overrides ) as $surface_colors ) {
+	$colors = array_merge( $surface_palette, $surface_colors );
+	$report = githeme_contrast_report( $colors );
+	foreach ( githeme_inherited_color_roles() as $role => $global ) {
+		$expected = ( $colors[ $role ] ?? '' ) ?: $colors[ $global ];
+		$check( $expected === $report[ $role ]['foreground'], 'Effective color for ' . $role );
+	}
+	$reports[] = array( 'colors' => $colors, 'report' => $report, 'buttonText' => githeme_button_text_color( $colors['primary'] ) );
+}
 $check(
 	'fail' === githeme_contrast_report(
 		array(
@@ -61,6 +79,35 @@ $check( '#ffffff' === githeme_button_text_color( '#000' ) && '#000000' === githe
 require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
 $manager = new WP_Customize_Manager();
 do_action( 'customize_register', $manager );
+$mods = $surface_palette;
+$palette_filter = static function () use ( &$mods ) {
+	$result = array();
+	foreach ( $mods as $role => $value ) {
+		$result[ 'githeme_color_' . $role ] = $value;
+	}
+	return $result;
+};
+add_filter( 'pre_option_theme_mods_githeme', $palette_filter );
+try {
+	foreach ( githeme_inherited_color_roles() as $role => $global ) {
+		$id      = 'githeme_color_' . $role;
+		$setting = $manager->get_setting( $id );
+		$check( '' === $setting->default && 'refresh' === $setting->transport, 'Inherited refresh setting' );
+		$check( '' === $setting->sanitize( '' ) && ! is_wp_error( $setting->validate( '' ) ), 'Clearing restores inheritance' );
+		$check( is_wp_error( $setting->validate( 'invalid' ) ) && null === $setting->sanitize( 'invalid' ), 'Invalid override' );
+		$check( $mods[ $global ] === githeme_palette()[ $role ], 'Legacy palette inherits ' . $role );
+		$mods[ $role ] = $overrides[ $role ];
+		$check( $overrides[ $role ] === $setting->sanitize( $mods[ $role ] ), 'Hex override is accepted' );
+		$check( $mods[ $role ] === githeme_palette()[ $role ], 'Independent override ' . $role );
+		$check( str_contains( githeme_custom_properties_css(), '--color-' . str_replace( '_', '-', $role ) . ':' . $mods[ $role ] . ';' ), 'Resolved property ' . $role );
+		$mods[ $role ] = '';
+		$mods[ $global ] = '#789abc';
+		$check( '#789abc' === githeme_palette()[ $role ], 'Reset follows changed global color' );
+		$check( ! githeme_initial_tagline_visibility( array( $id => $overrides[ $role ] ), 'Test', true ), 'New color is not a legacy identity signal' );
+	}
+} finally {
+	remove_filter( 'pre_option_theme_mods_githeme', $palette_filter );
+}
 $control = $manager->get_control( 'githeme_contrast' );
 $check( $control instanceof Githeme_Contrast_Control && array() === $control->settings, 'Advice must have no setting to save or validate' );
 $check( is_wp_error( $manager->get_setting( 'githeme_color_text' )->validate( "#fff\n" ) ), 'Validation must use the same strict color syntax as the calculation' );

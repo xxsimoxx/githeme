@@ -135,7 +135,11 @@ function githeme_customize_register( $manager ) {
 		'background' => __( 'Background color', 'githeme' ),
 		'link'       => __( 'Link color', 'githeme' ),
 		'header_background' => __( 'Header background', 'githeme' ),
+		'header_text'       => __( 'Header text color', 'githeme' ),
+		'header_link'       => __( 'Header link color', 'githeme' ),
 		'footer_background' => __( 'Footer background', 'githeme' ),
+		'footer_text'       => __( 'Footer text color', 'githeme' ),
+		'footer_link'       => __( 'Footer link color', 'githeme' ),
 	) as $name => $label ) {
 		$id = 'githeme_color_' . $name;
 		$manager->add_setting( $id, array( 'type' => 'theme_mod', 'default' => $defaults[ $id ], 'transport' => 'refresh', 'sanitize_callback' => 'githeme_sanitize_color', 'validate_callback' => 'githeme_validate_color' ) );
@@ -232,7 +236,8 @@ function githeme_enqueue_contrast_assets() {
 	wp_enqueue_script( 'githeme-contrast', $uri . '/assets/js/contrast.js', array(), (string) filemtime( $path . '/assets/js/contrast.js' ), true );
 	$defaults = githeme_defaults();
 	$colors   = array();
-	foreach ( array( 'text', 'background', 'link', 'primary', 'secondary', 'header_background', 'footer_background' ) as $name ) {
+	$color_names = array_merge( array( 'text', 'background', 'link', 'primary', 'secondary', 'header_background', 'footer_background' ), array_keys( githeme_inherited_color_roles() ) );
+	foreach ( $color_names as $name ) {
 		$colors[ $name ] = $defaults[ 'githeme_color_' . $name ];
 	}
 	wp_add_inline_script(

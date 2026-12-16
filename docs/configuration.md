@@ -14,7 +14,11 @@ The Colors, Typography, Widths and layout, and Header sections use `theme_mod`. 
 | Background | `#ffffff` | Hex color |
 | Link | `#14569a` | Hex color |
 | Header background | `#ffffff` | Hex color |
+| Header text color | Inherited from global text | Hex color or empty |
+| Header link color | Inherited from global links | Hex color or empty |
 | Footer background | `#ffffff` | Hex color |
+| Footer text color | Inherited from global text | Hex color or empty |
+| Footer link color | Inherited from global links | Hex color or empty |
 | Show title | Visible | Boolean; always visible without a logo |
 | Show tagline | Hidden on new activations | Boolean, independent of logo |
 | Font | System stack | System, Source Sans 3, Source Serif 4, Atkinson Hyperlegible Next |
@@ -48,7 +52,7 @@ Without JavaScript, or without IntersectionObserver for contraction, sticky rema
 
 ## Public CSS custom properties
 
-GiTheme exposes **24 public CSS custom properties** for colors, typography, and layout. They are intended for child themes, custom CSS, and third-party integrations. Their names and meanings form the theme's supported CSS interface; component-specific and internal properties are implementation details and may change between releases.
+GiTheme exposes **28 public CSS custom properties** for colors, typography, and layout. They are intended for child themes, custom CSS, and third-party integrations. Their names and meanings form the theme's supported CSS interface; component-specific and internal properties are implementation details and may change between releases.
 
 `githeme_custom_properties_css()` generates these values from validated theme settings and publishes them on `:root`. They also reach the Classic Editor through `content_style`. The Customizer remains the source of truth: use these properties rather than duplicating `theme_mod` values or palette calculations.
 
@@ -61,6 +65,10 @@ GiTheme exposes **24 public CSS custom properties** for colors, typography, and 
 | `--color-link` | Global link color. |
 | `--color-header-background` | Independent header background color. |
 | `--color-footer-background` | Independent footer background color. |
+| `--color-header-text` | Effective header text color. |
+| `--color-header-link` | Effective header link color. |
+| `--color-footer-text` | Effective footer text color. |
+| `--color-footer-link` | Effective footer link color. |
 | `--color-surface` | Subtle surface color, derived by blending 6% secondary with 94% background. |
 | `--color-muted` | Secondary text color, derived from text and background; falls back to text if its contrast is insufficient. |
 | `--color-border` | Border color derived from text and background. |
@@ -105,7 +113,11 @@ The Classic Editor receives family, size, scale, colors, and width through `tiny
 
 ## Header, footer, and identity
 
-Colors includes independent header and footer backgrounds, both white by default (`githeme_color_header_background`, `githeme_color_footer_background`). These are validated `theme_mod` values like other colors and become `--color-header-background` and `--color-footer-background`; the footer no longer uses the surface derived from the secondary color. That derived surface remains available for hover and other elements. Text and links continue to use the global palette: the informational panel also calculates their contrast against header and footer separately, without blocking saving.
+In **Colors**, set background, text, and link colors separately for the header and footer. Both backgrounds default to white. Text and links follow the corresponding global colors when the field is empty and displays **Inherited**. Set an explicit color to make that role independent. To restore inheritance, clear the color in the picker or empty the field. The value stays empty, so later changes to the global color still reach that section. Existing configurations keep their global colors until you choose a local color.
+
+The site title uses the header text color. The tagline uses a muted color derived from the header text and background. The menu uses the header link color in standard, sticky, and compact layouts. Footer widget text and links follow the footer colors, while components with their own surfaces keep their own color pairs. Social icons use the footer link color when it provides sufficient contrast and fall back to black or white otherwise.
+
+The preview refreshes when colors change. The informational panel compares effective text and link colors, whether inherited or explicit, against the background of their respective section. Contrast advice still allows saving.
 
 In Site Identity, “Show site title” and “Show tagline” are independent. The title is visible by default and always shown when there is no logo; the tagline is hidden by default on new activations. An existing configuration with a nonempty tagline retains its visibility: the choice is initialized once in theme settings during administration/activation without rewriting `blogname` or `blogdescription`. To hide it, uncheck the option and publish; saving another control does not hide it. An explicitly stored value always takes precedence. An empty tagline produces no empty container.
 
