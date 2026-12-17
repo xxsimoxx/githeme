@@ -165,11 +165,3 @@ Check FX Builder CSS and formatting, FX Shortcodes parsing in different contexts
 ## Contributor guidelines
 
 Preserve native APIs, contextual escaping, and validation; avoid mandatory dependencies or site-specific customizations. Make focused fixes with relevant tests, without purely cosmetic refactoring. Do not change environments, plugins, data, or workflows to make a test pass without authorization. Distinguish core/tool limitations from theme defects and retain them in reports.
-
-## Development changelog
-
-### 1.3.0 (December 17, 2026)
-
-- Add optional Faq4u styling, independent header and footer text and link colors, three navigation styles, and five appearance presets.
-- Improve navigation hover, effective color contrast checks, and Gallery Slider cleanup and Selective Refresh support. Fix contrast report updates with the legacy Color Picker.
-- Update the screenshot, bilingual documentation, and translations. See the [full release notes](releases/1.3.0.md).

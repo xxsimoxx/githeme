@@ -173,11 +173,3 @@ Controllare CSS e formattazione FX Builder, parser FX Shortcodes nei diversi con
 ## Criteri per i contributori
 
 Preservare API native, escaping contestuale e validazione; niente dipendenze obbligatorie o personalizzazioni per singoli siti. Correzioni circoscritte e test pertinenti, senza refactoring soltanto estetici. Non cambiare ambiente, plugin, dati o workflow per far passare un test senza autorizzazione. I limiti del core o degli strumenti devono essere distinti dai difetti del tema e conservati nei rapporti.
-
-## Changelog di sviluppo
-
-### 1.3.0 (17 dicembre 2026)
-
-- Aggiunti il supporto grafico facoltativo per Faq4u, i colori indipendenti di testo e link di header e footer, tre stili di navigazione e cinque preset grafici.
-- Migliorati lo stato hover della navigazione, le verifiche di contrasto sui colori effettivi e la gestione delle risorse e del Selective Refresh del Gallery Slider. Corretto l’aggiornamento del report di contrasto con il selettore colore legacy.
-- Aggiornati lo screenshot, la documentazione bilingue e le traduzioni. Vedi le [note di rilascio complete in inglese](../releases/1.3.0.md).
