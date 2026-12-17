@@ -14,7 +14,7 @@ Facebook, Instagram, LinkedIn, YouTube, X/Twitter, Threads, TikTok, Pinterest, M
 
 Default Mastodon instances are `mastodon.social`, `mastodon.online`, `mstdn.social`, `mas.to`, `fosstodon.org`, and `hachyderm.io`. Add other instances with the filter below.
 
-The menu uses the configured link color on the footer background and calculates a contrasting foreground when needed. The focus outline is calculated for the footer surface, and icons inherit the link color through `currentColor`.
+The menu uses the effective footer link color, either customized or inherited from the global link color, on the footer background and calculates a contrasting foreground when needed. The focus outline is calculated for the footer surface, and icons inherit the link color through `currentColor`.
 
 ## Customize icons with `githeme_social_links_icons`
 
@@ -84,7 +84,7 @@ Initially assigning or removing a menu, or starting with an empty footer, may re
 
 GiTheme color settings are registered by `githeme_customize_register()` (`inc/customizer.php`) with `transport => 'refresh'`, like other global presentation settings.
 
-Social-menu link and focus colors are derived by `githeme_custom_properties_css()` from link, primary, and footer colors. After a successful full preview refresh, these colors are recalculated. The theme does not implement a separate JavaScript palette or instantaneous CSS updates.
+Social-menu link and focus colors are derived by `githeme_custom_properties_css()` from the effective footer link color, the primary color, and the footer background. After a successful full preview refresh, these colors are recalculated. The theme does not implement a separate JavaScript palette or instantaneous CSS updates.
 
 ## Checks and tests
 

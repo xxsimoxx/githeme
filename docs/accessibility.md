@@ -32,6 +32,8 @@ WOFF2 fonts are local and unmodified, licensed under SIL OFL 1.1, with sources d
 
 Atkinson Hyperlegible Next is one available option; it is not imposed, and choosing it does not establish content accessibility. The system stack, Source Sans 3, and Source Serif 4 are also available.
 
+The **High Contrast** preset uses Atkinson Hyperlegible Next, a 1.125 rem base text size, a narrower reading column, and a light palette with burgundy accents. It provides a starting point. WCAG conformance requires assessing the complete site, including its content, customizations, and active plugins.
+
 ## Reduced motion
 
 Navigation does not depend on animation. The optional FX stylesheet removes button transitions under `prefers-reduced-motion: reduce`; the Details indicator does not require a transition. Plugins and external content may have their own behavior to check.

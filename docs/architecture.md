@@ -12,6 +12,8 @@ A classic PHP theme for ClassicPress, without a framework, mandatory build step,
 | `inc/customizer.php` | Registration, validation, warnings, and informational assets. |
 | `inc/sticky-header.php`, `assets/css/sticky-header.css`, `assets/js/sticky-header.js` | Optional header settings, sticky surface, and compact-state enhancement. |
 | `assets/js/customizer-header.js` | Immediate visibility of the theme's three dependent header controls. |
+| `inc/presets.php` | PHP preset definitions and Customizer section registration. |
+| `inc/class-githeme-presets-control.php`, `assets/css/customizer-presets.css`, `assets/js/customizer-presets.js` | Preset chooser, controls-pane styles, and application through the existing controls. |
 | `inc/class-githeme-*-control.php` | Customizer controls with their own markup and public binding. |
 | `inc/gallery.php`, `assets/js/gallery-slider.js` | Optional native gallery wrapper and progressive navigation. |
 | `inc/category.php`, `category.php` | Main category query and dedicated grid. |
@@ -49,6 +51,12 @@ The derived surface blends secondary and background (6%/94%). The footer uses it
 Navigation keeps a single list in the DOM, a native button with `aria-expanded` and `aria-controls`, and mouse- and keyboard-accessible submenus. On desktop, panels are out of flow: only top-level items determine required space, not the width of open submenus. Escape closes desktop panels and restores focus to the parent link when focus came from within a panel. Further levels stay nested inside the panel rather than opening offscreen flyouts. The indicator switches from hamburger to close without changing the accessible name “Menu”. Escape closes compact navigation and restores focus to its button. Centered identity with navigation below can use the full row; inline layout also accounts for site-identity width. Without JavaScript, the menu can wrap and every link remains usable.
 
 Recalculations are batched with `requestAnimationFrame`: `ResizeObserver` watches header, identity, and menu, while changes to layout classes and inline variables are detected separately. Completion of local font loading triggers another check even after initial rendering. The script does not observe menu attributes it changes itself.
+
+The `githeme_navigation_style` theme mod selects Classic, Underline, or Filled. A class on the same `nav` element selects the CSS variant. Classic retains the current item's side bracket, Underline uses a line below the label, and Filled uses the primary color with the button text color. All variants share markup, geometry, and focus handling.
+
+## Appearance presets
+
+`githeme_presets()` combines preset values defined in PHP with appearance and layout settings selected from `githeme_defaults()`. Classic uses those defaults directly. Apply preset updates the existing controls and dispatches their DOM events. The Customizer handles preview refresh and publishing. Only individual settings are saved, and the preset choice is temporary in the controls pane.
 
 ## Optional sticky header
 

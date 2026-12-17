@@ -14,7 +14,7 @@ Sono riconosciuti Facebook, Instagram, LinkedIn, YouTube, X/Twitter, Threads, Ti
 
 Le istanze Mastodon predefinite sono `mastodon.social`, `mastodon.online`, `mstdn.social`, `mas.to`, `fosstodon.org` e `hachyderm.io`. Usa il filtro qui sotto per aggiungerne altre.
 
-Il menu usa il colore dei link configurato sullo sfondo del footer e calcola un colore di primo piano a contrasto quando necessario. Il contorno del focus è calcolato per la superficie del footer e le icone ereditano il colore del link tramite `currentColor`.
+Il menu usa il colore effettivo dei link del footer, personalizzato oppure ereditato dal colore globale dei link, sullo sfondo del footer e calcola un colore di primo piano a contrasto quando necessario. Il contorno del focus è calcolato per la superficie del footer e le icone ereditano il colore del link tramite `currentColor`.
 
 ## Personalizzare le icone con `githeme_social_links_icons`
 
@@ -84,7 +84,7 @@ L'assegnazione iniziale o la rimozione di un menu, così come un footer inizialm
 
 Le impostazioni dei colori di GiTheme sono registrate in `githeme_customize_register()` (`inc/customizer.php`) con `transport => 'refresh'`, come le altre impostazioni globali di presentazione.
 
-I colori dei collegamenti e del focus del menu social vengono ricavati in `githeme_custom_properties_css()` dai colori di collegamenti, primario e footer. Dopo un aggiornamento completo riuscito dell'anteprima, i colori vengono ricalcolati. Il tema non implementa una palette JavaScript separata né un aggiornamento CSS istantaneo.
+I colori dei collegamenti e del focus del menu social vengono ricavati in `githeme_custom_properties_css()` dal colore effettivo dei link del footer, dal primario e dallo sfondo del footer. Dopo un aggiornamento completo riuscito dell'anteprima, i colori vengono ricalcolati. Il tema non implementa una palette JavaScript separata né un aggiornamento CSS istantaneo.
 
 ## Verifiche e test
 

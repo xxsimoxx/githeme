@@ -32,6 +32,8 @@ I font WOFF2 sono locali e non modificati, con licenze SIL OFL 1.1 e provenienza
 
 Atkinson Hyperlegible Next è una delle scelte disponibili; non è imposto e la sua selezione non costituisce una verifica dell'accessibilità dei contenuti. Restano disponibili stack di sistema, Source Sans 3 e Source Serif 4.
 
+Il preset **Alto contrasto** usa Atkinson Hyperlegible Next, testo base da 1,125 rem, una colonna di lettura più stretta e una palette chiara con accenti bordeaux. Offre un punto di partenza. La conformità WCAG richiede una verifica del sito completo, compresi contenuti, personalizzazioni e plugin attivi.
+
 ## Movimento ridotto
 
 Non sono necessarie animazioni per usare la navigazione. Il foglio opzionale FX elimina le transizioni dei pulsanti con `prefers-reduced-motion: reduce`; l'indicatore Details non richiede una transizione. Plugin e contenuti esterni possono avere preferenze proprie da verificare.

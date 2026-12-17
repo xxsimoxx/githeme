@@ -144,6 +144,16 @@ For category and widget-form tests, run `wp eval-file tests/gallery-category.php
 
 DOM fixtures cover presentation and interaction. To verify persistence, edit a widget in administration, save, reload, and inspect its frontend output. Restore any original settings after the check.
 
+## Manual preset and navigation-style checks
+
+Run these checks in a test Customizer. Use an isolated site for publishing and persistence checks.
+
+1. Select each of the five presets and confirm that selection leaves values unchanged until you choose **Apply preset**. Check the preview, controls, and contrast report. Switch from Dark to Classic to verify defaults and inherited colors. Check that site identity, menus, and widgets are preserved.
+2. Edit one control after applying a preset, publish, and reopen the Customizer to verify persistence. In a separate run, discard changes and check that the published configuration remains in effect.
+3. Try Classic, Underline, and Filled on desktop and mobile, with standard and sticky headers, submenus, and long labels. Check the current item, its ancestors, hover, and keyboard focus with light and dark palettes. Check preview and persistence, and compare Classic with an unset style.
+
+These checks are manual. The navigation tests listed above cover shared menu behavior.
+
 ## Customizer compatibility
 
 Global theme settings use the `refresh` transport. Menus already present in preview use ClassicPress’s native Selective Refresh. Navigation resynchronizes after the markup is replaced. Initial menu assignment or removal may need a full preview refresh. Verify preview, publication, and saved values on the target installation.

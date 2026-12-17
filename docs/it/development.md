@@ -152,6 +152,16 @@ Per verificare le categorie e i form dei widget, esegui `wp eval-file tests/gall
 
 Le fixture DOM verificano presentazione e interazione. Per verificare la persistenza modifica un widget in amministrazione, salva, ricarica e controlla l’output sul frontend. Al termine ripristina le eventuali impostazioni originali.
 
+## Verifiche manuali dei preset e degli stili di navigazione
+
+Esegui le prove in un Customizer di test. Per la pubblicazione e la persistenza usa un sito isolato.
+
+1. Seleziona ognuno dei cinque preset e verifica che la selezione lasci intatti i valori fino ad **Applica preset**. Controlla anteprima, controlli e indicazioni sul contrasto. Passa da Scuro a Classico per verificare il ripristino dei default e dei colori ereditati. Controlla che identità del sito, menu e widget siano conservati.
+2. Modifica un controllo dopo l’applicazione, pubblica e riapri il Customizer per verificare la persistenza. In una seconda prova, abbandona le modifiche e verifica che resti la configurazione pubblicata.
+3. Prova Classico, Sottolineato e Con riempimento su desktop e mobile, con testata standard e persistente, sottomenu ed etichette lunghe. Controlla voce corrente, antenati, hover e focus da tastiera con palette chiare e scure. Verifica anteprima e persistenza e confronta Classico con l’impostazione assente.
+
+Queste verifiche sono manuali. I test di navigazione elencati sopra coprono i comportamenti condivisi del menu.
+
 ## Compatibilità del Customizer
 
 Le impostazioni globali del tema usano il trasporto `refresh`. I menu già presenti in anteprima usano il Selective Refresh nativo di ClassicPress. La navigazione si riallinea dopo la sostituzione del markup. La prima assegnazione o la rimozione di un menu può richiedere un aggiornamento completo. Verifica anteprima, pubblicazione e valori salvati sull’installazione di destinazione.

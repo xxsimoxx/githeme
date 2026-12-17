@@ -12,6 +12,8 @@ Tema classico PHP per ClassicPress, senza framework, build obbligatoria, Gutenbe
 | `inc/customizer.php` | Registrazione, validazione, avvisi e asset informativi. |
 | `inc/sticky-header.php`, `assets/css/sticky-header.css`, `assets/js/sticky-header.js` | Impostazioni facoltative della testata, superficie persistente e stato compatto. |
 | `assets/js/customizer-header.js` | Visibilità immediata dei tre controlli dipendenti della testata. |
+| `inc/presets.php` | Definizioni PHP dei preset e registrazione della sezione nel Customizer. |
+| `inc/class-githeme-presets-control.php`, `assets/css/customizer-presets.css`, `assets/js/customizer-presets.js` | Selettore dei preset, stili del pannello e applicazione tramite i controlli esistenti. |
 | `inc/class-githeme-*-control.php` | Controlli Customizer con markup proprio e binding pubblico. |
 | `inc/gallery.php`, `assets/js/gallery-slider.js` | Wrapper opzionale della galleria nativa e navigazione progressiva. |
 | `inc/category.php`, `category.php` | Query principale delle categorie e griglia dedicata. |
@@ -49,6 +51,12 @@ La superficie derivata usa secondario e sfondo (6%/94%). Il footer utilizza inve
 Il menu conserva un unico elenco nel DOM, il pulsante nativo con `aria-expanded` e `aria-controls`, e i sottomenu disponibili con mouse e tastiera. Su desktop i pannelli sono fuori dal flusso: soltanto le voci principali determinano lo spazio necessario, non la larghezza dei sottomenu aperti. Escape chiude anche un pannello desktop e riporta il focus al collegamento genitore quando proviene dal pannello. I livelli ulteriori restano annidati nel pannello, senza flyout fuori schermo. L’indicatore passa da hamburger a chiusura senza modificare il nome accessibile “Menu”. Escape chiude la navigazione compatta e riporta il focus al pulsante. Il layout centrato con menu sotto considera disponibile l’intera riga; quello in linea considera anche lo spazio dell’identità del sito. Senza JavaScript il menu può andare a capo e tutti i collegamenti restano utilizzabili.
 
 I ricalcoli sono raggruppati tramite `requestAnimationFrame`: `ResizeObserver` osserva header, identità e menu, mentre le variazioni delle classi di layout e delle variabili inline vengono rilevate separatamente. Il completamento del caricamento dei font locali richiede un nuovo controllo anche dopo il rendering iniziale. Non vengono osservati gli attributi che lo script stesso modifica nel menu.
+
+Il theme_mod `githeme_navigation_style` seleziona Classico, Sottolineato o Con riempimento. Una classe sullo stesso elemento `nav` sceglie la variante CSS. Classico mantiene la parentesi laterale della voce corrente, Sottolineato usa una linea inferiore e Con riempimento usa il colore primario con il testo dei pulsanti. Tutte le varianti condividono markup, geometria e gestione del focus.
+
+## Preset grafici
+
+`githeme_presets()` combina i valori dei preset definiti in PHP con le impostazioni grafiche e strutturali selezionate da `githeme_defaults()`. Classico usa direttamente questi valori predefiniti. Applica preset aggiorna i controlli esistenti e ne emette gli eventi DOM. Il Customizer gestisce il refresh dell’anteprima e la pubblicazione. Vengono salvate solo le singole impostazioni, mentre la scelta del preset resta temporanea nel pannello.
 
 ## Testata persistente facoltativa
 

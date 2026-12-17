@@ -12,7 +12,7 @@ a frontend framework, a build step, or required plugins.
 - **Accessibility-minded by design.** Semantic page structure, a skip link, visible focus,
   keyboard-friendly navigation, and reduced-motion support where applicable.
 - **A shared visual system.** Set colors, content widths, typography, and independent
-  header and footer backgrounds. The Customizer gives contrast feedback.
+  header and footer backgrounds, text colors, and link colors. The Customizer gives contrast feedback.
 - **Locally hosted fonts.** Choose the system stack, Source Sans 3, Source Serif 4,
   or Atkinson Hyperlegible Next.
 - **Flexible headers and homepages.** Choose an optional sticky or compact header,
@@ -54,7 +54,7 @@ Choose a starting point, then make it your own.
 1. Download the installable ZIP from [GitHub Releases](https://github.com/xxsimoxx/githeme/releases).
 2. In ClassicPress, upload and activate it under **Appearance → Themes**.
 3. Assign a menu to **Primary menu** under **Appearance → Menus**.
-4. Open the **Customizer** to set your logo, colors, and typography.
+4. Open the **Customizer** to set your logo, colors, and typography. Optionally, apply an **Appearance preset** as a starting point.
 5. For a static homepage, choose a published page under **Settings → Reading**,
    then add **Homepage Hero** or **Homepage Content** widgets if needed.
 
