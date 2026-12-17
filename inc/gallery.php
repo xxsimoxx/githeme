@@ -170,20 +170,71 @@ function githeme_gallery_slider_wrap( $output, $dimensions ) {
 	// Rendering may happen in content or widgets, after wp_enqueue_scripts.
 	wp_enqueue_script( 'githeme-gallery-slider', get_template_directory_uri() . '/assets/js/gallery-slider.js', array(), wp_get_theme( get_template() )->get( 'Version' ), true );
 	if ( ! wp_scripts()->get_data( 'githeme-gallery-slider', 'data' ) ) {
-		wp_localize_script( 'githeme-gallery-slider', 'githemeGalleryLabels', array(
-			'previous' => __( 'Previous image', 'githeme' ),
-			'next'     => __( 'Next image', 'githeme' ),
-		) );
+		wp_localize_script( 'githeme-gallery-slider', 'githemeGalleryLabels', githeme_gallery_slider_labels() );
 	}
 	$presentation = '';
 	if ( $dimensions ) {
 		// Metadata only: keep the native fragment untouched, including srcset.
-		$style = '--githeme-gallery-source-height:' . $dimensions['height'] . 'px;--githeme-gallery-max-ratio:' . number_format( $dimensions['ratio'], 8, '.', '' ) . ';';
+		$style        = '--githeme-gallery-source-height:' . $dimensions['height'] . 'px;--githeme-gallery-max-ratio:' . number_format( $dimensions['ratio'], 8, '.', '' ) . ';';
 		$presentation = ' data-githeme-gallery-uniform style="' . esc_attr( $style ) . '"';
 	}
-	$id = wp_unique_id( 'githeme-gallery-slider-' );
+	// Partials come from separate requests and can coexist with earlier markup.
+	$id = 'githeme-gallery-slider-' . ( is_customize_preview() ? wp_generate_uuid4() : wp_unique_id() );
 	return '<div class="githeme-gallery-slider"' . $presentation . '><div id="' . esc_attr( $id ) . '" class="githeme-gallery-slider__viewport" role="group" aria-label="' . esc_attr__( 'Scrollable image gallery', 'githeme' ) . '" tabindex="0">' . $output . '</div></div>';
 }
+
+function githeme_gallery_slider_labels() {
+	return array(
+		'previous' => __( 'Previous image', 'githeme' ),
+		'next'     => __( 'Next image', 'githeme' ),
+	);
+}
+
+/** Reconcile slider instances after preview updates and load the first one on demand. */
+function githeme_gallery_slider_preview_loader() {
+	if ( ! is_customize_preview() ) {
+		return;
+	}
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	$config  = wp_json_encode(
+		array(
+			'url'    => add_query_arg( 'ver', $version, get_template_directory_uri() . '/assets/js/gallery-slider.js' ),
+			'labels' => githeme_gallery_slider_labels(),
+		),
+		JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+	);
+	wp_print_inline_script_tag(
+		'((config) => {
+			const selector = ".githeme-gallery-slider__viewport";
+			let loading = false;
+			const sync = () => {
+				if (window.githemeRefreshGallerySliders) {
+					window.githemeRefreshGallerySliders();
+					return;
+				}
+				if (loading || !document.querySelector(selector)) return;
+				loading = true;
+				window.githemeGalleryLabels = config.labels;
+				const script = document.createElement("script");
+				script.src = config.url;
+				script.addEventListener("error", () => { loading = false; script.remove(); }, { once: true });
+				document.head.append(script);
+			};
+			const ready = () => {
+				window.wp?.customize?.selectiveRefresh?.bind?.("partial-content-rendered", sync);
+				// Removal can occur without a rendered placement, for example when deleting a widget.
+				const containsSlider = node => node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector));
+				new MutationObserver(records => {
+					if (records.some(record => record.target.closest?.(selector)
+						|| [...record.addedNodes, ...record.removedNodes].some(containsSlider))) sync();
+				}).observe(document.body, { childList: true, subtree: true });
+			};
+			if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
+			else ready();
+		})(' . $config . ');'
+	);
+}
+add_action( 'wp_footer', 'githeme_gallery_slider_preview_loader', 30 );
 
 function githeme_register_gallery_slider_widget() {
 	register_widget( 'Githeme_Gallery_Slider_Widget' );

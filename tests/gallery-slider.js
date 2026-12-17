@@ -47,13 +47,17 @@ console.log(`${checks} gallery focus assertions passed.`);
 
 // Exercise the actual controls with deterministic, variable-width DOM geometry.
 for (const rtl of [false, true]) {
-	let position = 0, client = 300, resize, reduced = true;
+	let position = 0, client = 300, resize, reduced = true, viewports;
 	const frames = [], moves = [];
 	class Node {
 		constructor() { this.attributes = {}; this.listeners = {}; this.children = []; this.disabled = false; this.isConnected = true; }
 		setAttribute(k, v) { this.attributes[k] = v; }
 		getAttribute(k) { return this.attributes[k]; }
-		addEventListener(k, v) { this.listeners[k] = v; }
+		addEventListener(k, v, options) {
+			this.listeners[k] = v;
+			options?.signal?.addEventListener('abort', () => this.removeEventListener(k), { once: true });
+		}
+		removeEventListener(k) { delete this.listeners[k]; }
 		append(...nodes) { nodes.forEach(n => { this.children.push(n); n.parent = this; }); }
 		remove() { this.parent.children = this.parent.children.filter(n => n !== this); }
 	}
@@ -71,11 +75,13 @@ for (const rtl of [false, true]) {
 	viewport.getBoundingClientRect = () => ({ left: 100, top: 0 });
 	Object.defineProperties(viewport, { clientWidth: { get: () => client }, scrollWidth: { get: () => 498 } });
 	viewport.scrollBy = options => { moves.push(options); position = rtl ? Math.max(-198, Math.min(0, position + options.left)) : Math.max(0, Math.min(198, position + options.left)); };
-	const document = { readyState: 'complete', activeElement: viewport, querySelectorAll: () => [viewport],
+	viewports = [viewport];
+	const document = { readyState: 'complete', activeElement: viewport, querySelectorAll: () => viewports,
 		addEventListener() {}, createElement: () => new Node(), createElementNS: () => new Node() };
-	const window = { githemeGalleryLabels: { previous: 'Previous image', next: 'Next image' }, addEventListener: (name, callback) => { resize = callback; } };
-	vm.runInNewContext(source, { document, window, Element: Node, getComputedStyle: () => ({ direction: rtl ? 'rtl' : 'ltr', paddingTop: '8px', scrollPaddingLeft: '8px', scrollPaddingRight: '8px' }),
-		requestAnimationFrame: callback => frames.push(callback), matchMedia: () => ({ matches: reduced }) });
+	const window = { githemeGalleryLabels: { previous: 'Previous image', next: 'Next image' }, addEventListener: (name, callback) => { resize = callback; }, removeEventListener: () => { resize = undefined; } };
+	vm.runInNewContext(source, { document, window, Element: Node, AbortController, getComputedStyle: () => ({ direction: rtl ? 'rtl' : 'ltr', paddingTop: '8px', scrollPaddingLeft: '8px', scrollPaddingRight: '8px' }),
+		requestAnimationFrame: callback => frames.push(callback), cancelAnimationFrame: id => { frames[id - 1] = () => {}; },
+		matchMedia: () => ({ matches: reduced }) });
 	const flush = () => { while (frames.length) frames.shift()(); };
 	const [previous, next] = wrapper.children;
 	assert.equal(wrapper.children.length, 2); ++checks;
@@ -110,6 +116,23 @@ for (const rtl of [false, true]) {
 	client = 300; reduced = false; resize(); flush();
 	document.activeElement = wrapper.children[1]; wrapper.children[1].listeners.click();
 	assert.equal(moves[moves.length - 1].behavior, 'smooth'); ++checks;
+	window.githemeRefreshGallerySliders();
+	assert.equal(wrapper.children.length, 2); ++checks;
+	const removedButton = wrapper.children[1];
+	viewport.isConnected = false;
+	viewports = [];
+	window.githemeRefreshGallerySliders();
+	assert.equal(wrapper.children.length, 0); ++checks;
+	assert.equal(resize, undefined); ++checks;
+	assert.equal(removedButton.listeners.click, undefined); ++checks;
+	assert.equal(viewport.listeners.scroll, undefined); ++checks;
+	assert.ok(images.every(image => !image.listeners.load)); ++checks;
+	flush();
+	viewport.isConnected = true;
+	viewports = [viewport];
+	window.githemeRefreshGallerySliders();
+	assert.equal(wrapper.children.length, 2); ++checks;
+
 }
 console.log(`${checks} total gallery focus/control assertions passed.`);
 
@@ -144,7 +167,7 @@ for (const rtl of [false, true]) {
 	const document = { readyState: 'complete', activeElement: viewport, querySelectorAll: () => [viewport], addEventListener() {},
 		createElement: () => new Node(), createElementNS: () => new Node() };
 	const window = { githemeGalleryLabels: { previous: 'Previous image', next: 'Next image' }, addEventListener() {} };
-	vm.runInNewContext(source, { document, window, Element: Node, getComputedStyle: () => ({ direction: rtl ? 'rtl' : 'ltr', paddingTop: '8px', scrollPaddingLeft: '8px', scrollPaddingRight: '8px' }),
+	vm.runInNewContext(source, { document, window, Element: Node, AbortController, getComputedStyle: () => ({ direction: rtl ? 'rtl' : 'ltr', paddingTop: '8px', scrollPaddingLeft: '8px', scrollPaddingRight: '8px' }),
 		requestAnimationFrame: callback => frames.push(callback), matchMedia: () => ({ matches: true }) });
 	const next = wrapper.children[1]; document.activeElement = next; next.listeners.click();
 	assert.equal(requested, rtl ? -1192 : 1192); ++checks;

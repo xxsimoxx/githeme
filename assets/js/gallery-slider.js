@@ -28,12 +28,13 @@
 		});
 	});
 
-	function enhance(viewport) {
-		const wrapper = viewport.closest('.githeme-gallery-slider');
-		const images = [...viewport.querySelectorAll(':scope > .gallery > .gallery-item .gallery-icon img')];
+	const instances = new Map();
+	const selector = '.githeme-gallery-slider__viewport';
+
+	function enhance(viewport, wrapper, images) {
 		const labels = window.githemeGalleryLabels;
 		if (!wrapper || images.length < 2 || !viewport.id || !labels?.previous || !labels?.next) return;
-		let previous, next, pending = false, controlTop;
+		let previous, next, frame, controlTop, observer, buttons;
 
 		function button(direction) {
 			const element = document.createElement('button');
@@ -75,9 +76,16 @@
 					: rtl ? rect.right - right + padding : rect.left - left - padding;
 				viewport.scrollBy({ left: delta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 				schedule();
-			});
-			element.addEventListener('blur', schedule);
+			}, { signal: buttons.signal });
+			element.addEventListener('blur', schedule, { signal: buttons.signal });
 			return element;
+		}
+
+		function removeButtons() {
+			buttons?.abort();
+			previous?.remove();
+			next?.remove();
+			previous = next = buttons = undefined;
 		}
 
 		function disable(element, unavailable) {
@@ -90,17 +98,19 @@
 		}
 
 		function update() {
-			pending = false;
+			frame = undefined;
+			if (viewport.isConnected === false) return;
 			const focused = document.activeElement === previous || document.activeElement === next;
 			if (viewport.scrollWidth <= viewport.clientWidth + 1 || !viewport.clientWidth) {
 				if (previous && !focused) {
-					previous.remove(); next.remove(); previous = next = undefined;
+					removeButtons();
 				} else if (previous) {
 					disable(previous, true); disable(next, true);
 				}
 				return;
 			}
 			if (!previous) {
+				buttons = new AbortController();
 				previous = button('previous'); next = button('next');
 				wrapper.append(previous, next);
 			}
@@ -119,19 +129,48 @@
 		}
 
 		function schedule() {
-			if (!pending) { pending = true; requestAnimationFrame(update); }
+			if (frame === undefined) frame = requestAnimationFrame(update);
 		}
 		viewport.addEventListener('scroll', schedule, { passive: true });
 		images.forEach(image => image.addEventListener('load', schedule));
 		if ('ResizeObserver' in window) {
-			const observer = new ResizeObserver(schedule);
+			observer = new ResizeObserver(schedule);
 			observer.observe(viewport);
 			images.forEach(image => observer.observe(image));
 		} else window.addEventListener('resize', schedule, { passive: true });
 		update();
+		return () => {
+			if (frame !== undefined) cancelAnimationFrame(frame);
+			if (observer) observer.disconnect();
+			else window.removeEventListener('resize', schedule);
+			viewport.removeEventListener('scroll', schedule);
+			images.forEach(image => image.removeEventListener('load', schedule));
+			removeButtons();
+		};
 	}
 
-	const initialize = () => document.querySelectorAll('.githeme-gallery-slider__viewport').forEach(enhance);
+	const initialize = () => {
+		for (const [viewport, instance] of instances) {
+			if (viewport.isConnected === false) {
+				instance.destroy();
+				instances.delete(viewport);
+			}
+		}
+		document.querySelectorAll(selector).forEach(viewport => {
+			const wrapper = viewport.closest('.githeme-gallery-slider');
+			const images = [...viewport.querySelectorAll(':scope > .gallery > .gallery-item .gallery-icon img')];
+			const previous = instances.get(viewport);
+			if (previous && previous.wrapper === wrapper && images.length === previous.images.length
+				&& images.every((image, index) => image === previous.images[index])) return;
+			if (previous) {
+				previous.destroy();
+				instances.delete(viewport);
+			}
+			const destroy = enhance(viewport, wrapper, images);
+			if (destroy) instances.set(viewport, { wrapper, images, destroy });
+		});
+	};
+	window.githemeRefreshGallerySliders = initialize;
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
 	else initialize();
 })();
