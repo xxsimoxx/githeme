@@ -1,4 +1,4 @@
-/* Progressive controls-pane UI. Only theme-owned markup and native DOM events. */
+/* Progressive controls-pane UI for the theme's color controls. */
 (function () {
 	'use strict';
 	function init() {
@@ -50,6 +50,15 @@
 		fields.forEach(input => {
 			input.addEventListener('input', () => render(true));
 			input.addEventListener('change', () => render(true));
+			const customize = window.wp?.customize;
+			if (typeof customize !== 'function') return;
+			customize(input.dataset.customizeSettingLink, (setting) => {
+				// Callable settings receive Iris and jQuery changes. Iris can write
+				// the input after the setting callback, so read it at the end of the task.
+				if (typeof setting === 'function' && typeof setting.bind === 'function') {
+					setting.bind(() => queueMicrotask(() => render(true)));
+				}
+			});
 		});
 		panel.dataset.githemeEnhanced = 'true';
 	}
