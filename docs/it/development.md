@@ -176,6 +176,8 @@ Preservare API native, escaping contestuale e validazione; niente dipendenze obb
 
 ## Changelog di sviluppo
 
-### Non ancora pubblicato
+### 1.3.0 (17 dicembre 2026)
 
-- Aggiunta l’[integrazione facoltativa con Faq4u](faq4u.md). Gli accordion delle FAQ seguono palette, tipografia e larghezza del contenuto del tema. Il foglio di compatibilità viene caricato solo dove Faq4u accoda i propri stili frontend.
+- Aggiunti il supporto grafico facoltativo per Faq4u, i colori indipendenti di testo e link di header e footer, tre stili di navigazione e cinque preset grafici.
+- Migliorati lo stato hover della navigazione, le verifiche di contrasto sui colori effettivi e la gestione delle risorse e del Selective Refresh del Gallery Slider. Corretto l’aggiornamento del report di contrasto con il selettore colore legacy.
+- Aggiornati lo screenshot, la documentazione bilingue e le traduzioni. Vedi le [note di rilascio complete in inglese](../releases/1.3.0.md).

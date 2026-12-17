@@ -168,6 +168,8 @@ Preserve native APIs, contextual escaping, and validation; avoid mandatory depen
 
 ## Development changelog
 
-### Unreleased
+### 1.3.0 (December 17, 2026)
 
-- Add optional [Faq4u integration](faq4u.md). FAQ accordions follow the theme’s palette, typography, and content width. The compatibility stylesheet loads only where Faq4u enqueues its frontend styles.
+- Add optional Faq4u styling, independent header and footer text and link colors, three navigation styles, and five appearance presets.
+- Improve navigation hover, effective color contrast checks, and Gallery Slider cleanup and Selective Refresh support. Fix contrast report updates with the legacy Color Picker.
+- Update the screenshot, bilingual documentation, and translations. See the [full release notes](releases/1.3.0.md).
